@@ -12,6 +12,7 @@ authority: J1
 origin: decomposer
 state: ready
 depends-on: []
+sprint: SPRINT-197
 ---
 
 # TASK-753 — Remove doc drift in GUIDE.md and the second-session TRY-IT

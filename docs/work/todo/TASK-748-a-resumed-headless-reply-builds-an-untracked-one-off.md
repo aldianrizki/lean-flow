@@ -12,6 +12,8 @@ tier: P
 origin: manual
 state: ready
 depends-on: []
+authority: J1
+sprint: SPRINT-197
 ---
 
 # TASK-748 — Rule whether a resumed headless reply may build an untracked one-off

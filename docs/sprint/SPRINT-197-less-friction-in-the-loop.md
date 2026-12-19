@@ -1,0 +1,135 @@
+---
+sprint: 197
+slug: less-friction-in-the-loop
+owner: Maintainer
+last_updated: 2026-12-19
+status: active
+update_trigger: sprint execute/close events
+---
+
+# SPRINT-197 — Less Friction in the Loop
+
+> **Theme:** the last two sprints and the owner named the friction: a headless reply that builds on a route nobody
+> picked, a draft check that improvised instead of following the shipped route, migrate popups an owner could not
+> answer, lanes that write a handoff at every rotation, and a slash menu that hides the generator's jobs. This sprint
+> fixes each one in the skill text, so an installer gets the fix too, and proves each fix without a manual owner run
+> wherever a proof can be automatic (L-344, promoted at this promote).
+
+## Scope
+
+**In:** the resumed-reply route ruling (TASK-748) · the intake draft check in one hop (TASK-749) · migrate's
+single-option and command-less questions (TASK-750) · a lane that owns its sprint and clears between tasks (TASK-751) ·
+the missing slash-menu hint (TASK-752) · GUIDE and TRY-IT drift (TASK-753).
+**Out (deferred):** TASK-746 (host rows, deprioritised; its TRY-IT box is met by T6) · TASK-723 and TASK-724 (blocked on
+measurements) · a lane token-cost re-measure (`.out-of-scope/lane-cost-re-measure-after-workflow-change.md`) · the 11
+medium TD rows · publishing (owner's say-so).
+
+## Members
+
+- docs/work/todo/TASK-748-a-resumed-headless-reply-builds-an-untracked-one-off.md
+- docs/work/todo/TASK-749-route-the-intake-draft-check-to-the-cross-model-procedure.md
+- docs/work/todo/TASK-750-stop-migrate-asking-single-option-or-command-less-questions.md
+- docs/work/todo/TASK-751-let-a-lane-own-its-sprint-clear-and-continue.md
+- docs/work/todo/TASK-752-restore-the-slash-menu-argument-hint-for-lean-doc-generator.md
+- docs/work/todo/TASK-753-remove-doc-drift-in-guide-and-try-it.md
+
+## Plan
+
+### T1 — Make a resumed headless reply pick the route `[size: S · risk: med · class: decision · HITL · J1]`
+Layers: `skills/orchestrator/references/mode-choice.md` · `skills/orchestrator/SKILL.md` · `docs/work/evidence/TASK-748/` · `CHANGELOG.md`
+Depends-on: none
+Cites: TASK-748 · D1 · L-345 · `docs/work/evidence/TASK-745/proof.md`
+A headless run stopped at G1 and, after a bare "approve" on `--resume`, built an untracked one-off that mode-choice
+offers only attended. The owner ruled that the reply must name a route (D1). The orchestrator file sits at its 140-line cap.
+
+**Acceptance:** on the demo, headless `claude -p` stops at G1 listing the three routes; a resumed bare "approve" goes
+to `/task-decomposer` with no build, and a resumed reply naming a route takes that route.
+
+### T2 — Route the intake draft check to the cross-model procedure in one hop `[size: S · risk: low · class: execution · AFK · J1]`
+Layers: `skills/task-decomposer/SKILL.md` · `skills/orchestrator/references/review-scoping.md` · `docs/work/evidence/TASK-749/` · `CHANGELOG.md`
+Depends-on: none
+Cites: TASK-749 · TD-321 · `skills/orchestrator/references/cross-model-route.md`
+TD-321's improvised debate happened because the procedure sat two references away and nothing answered a request for
+more rounds than the cap. Codex builds; Claude reviews (D4).
+
+**Acceptance:** one real intake draft check run from the changed text yields the shipped brief and verdict shape
+within two rounds, and a non-opted host sees no new cross-model wording.
+
+### T3 — Stop migrate asking single-option or command-less questions `[size: S · risk: low · class: execution · HITL · J1]`
+Layers: `skills/lean-doc-generator/references/migration-map.md` · `skills/lean-doc-generator/references/init.md` · `docs/work/evidence/TASK-750/` · `CHANGELOG.md`
+Depends-on: none
+Cites: TASK-750 · TD-324 · TD-325 · L-344
+An adopter met a popup the host rejected and a clean-tree request with no commands (Sprint-185's migrate proof). A default must
+never read as an owner answer. Codex builds; Claude reviews (D4).
+
+**Acceptance:** a fixture migrate run shows a note instead of a one-option popup, a default recorded as a default, and
+the git commands before the backup question.
+
+### T4 — Let a lane own its sprint: clear and continue at task boundaries `[size: M · risk: med · class: decision · HITL · J2]`
+Layers: `skills/orchestrator/references/coordinator.md` · `skills/orchestrator/references/sprint-bulk-run.md` · `skills/flow/SKILL.md` · `skills/handoff/SKILL.md` · `.claude/CONTEXT.md` · `docs/work/evidence/TASK-751/` · `CHANGELOG.md`
+Depends-on: none
+Cites: TASK-751 · D2 · L-341
+The owner's rulings (D2) replace the per-rotation handoff at a task boundary with a clear-and-continue from the sprint
+record, and limit `/prime` to fresh sessions. L-341: every shipped restatement of the old rule moves together.
+
+**Acceptance:** one real coordinator rotation relaunches a lane with no handoff path, and the fresh lane primes and
+names the correct next member; a lane mid-task or holding a worker still hands off.
+
+### T5 — Restore the slash-menu argument hint `[size: S · risk: low · class: decision · HITL · J1]`
+Layers: `skills/lean-doc-generator/SKILL.md` · `skills/task-decomposer/SKILL.md` · `skills/triage/SKILL.md` · `docs/work/evidence/TASK-752/` · `CHANGELOG.md`
+Depends-on: none
+Cites: TASK-752 · L-344
+The owner sees no hint for `/lean-flow:lean-doc-generator` on Claude Code 2.1.353 although the installed frontmatter
+carries one. Run through `/diagnose`; the cause may sit in the host, and the task closes either way (its second box).
+
+**Acceptance:** a red reproduction precedes the fix, and the hint shows the generator's jobs, or the host-side cause is
+recorded with no claim that it shows.
+
+### T6 — Remove doc drift in GUIDE.md and the second-session TRY-IT `[size: S · risk: low · class: execution · AFK · J1]`
+Layers: `GUIDE.md` · `examples/second-session/TRY-IT.md`
+Depends-on: none
+Cites: TASK-753 · TD-327 · TD-337 · `INSTALL.md`
+GUIDE repeats a count no check reads, and TRY-IT still waits on a task that closed. Deletion over a new check leg.
+
+**Acceptance:** GUIDE states no template count, TRY-IT's host lines match INSTALL, and the count check still passes.
+
+## Owner-action checklist
+
+- [ ] T1, T3, T4: approve the headless proof launches (Sonnet, about 0.2 USD a run) when each task's G2 sizes them.
+- [ ] After close and the release prep: publish per `docs/deployment/deployment-guide.md` § Release steps, on the
+  owner's say-so only.
+
+## Decisions (pre-locked)
+
+- **D1** — TASK-748, owner ruling 2026-12-19, "reply must pick": the headless G1 stop lists the three routes; a resumed
+  reply counts only if it names one; a bare "approve" goes to `/task-decomposer`.
+- **D2** — TASK-751, owner rulings 2026-12-19: a lane is delegated a whole sprint; at a task boundary its context is
+  cleared and it continues from the sprint record with no `/handoff`; only a fresh session runs `/prime`, and an adopted
+  session that already primed skips it. No token saving is claimed (no baseline; out-of-scope re-measure).
+- **D3** — Shared files have one owner and the Plan order: `CHANGELOG.md` is the coordinator's, lines in T1 → T5 order;
+  `skills/task-decomposer/SKILL.md` T2 then T5. A later task stages with `git add -p` and reads `git diff --cached` (L-042).
+- **D4** — Execution-class T2, T3 and T6 are built by Codex in a worktree with no git writes; Claude reviews and the
+  coordinator commits. Every shipped-skill change (T1 to T5) takes a Codex review, at most two rounds.
+- **D5** — L-344 at G2: every box whose only proof is an attended popup run (T1's negative, T3's exercise, T4's
+  `/clear` branch, T5's check if hints are not observable headless) is reworded to an automatic proof or waived at G2.
+- **D6** — Release kind is ruled at batch G2: T4 is a feature, so MINOR (v2.31.0) by hand unless the owner rules PATCH.
+
+## Assumptions
+
+- **A1** — This session runs the installed 2.30.5, equal to the repo, but every proof of a changed skill loads the
+  checkout with `--plugin-dir` and disables the installed copy (L-277, L-284). *Confirm: each tick names the loaded copy.*
+- **A2** — Claude Code 2.1.353 still supports `claude stop` and `claude --bg` as coordinator § 8 records. *Confirm: T4's G2.*
+- **A3** — `.claude/CONTEXT.md` is at 150 of 150 lines and `skills/orchestrator/SKILL.md` at 140, so T4 and T1 add no net
+  line there. *Confirm: `wc -l` at each G2.*
+- **A4** — The Codex CLI is logged in and accepts `--model gpt-6-astra`. *Confirm: `codex login status` before the first build.*
+
+## Execution Log
+
+> Lives in [`logs/SPRINT-197-less-friction-in-the-loop.md`](logs/SPRINT-197-less-friction-in-the-loop.md).
+
+## Files Changed
+
+| File | Task | Change (WHY) | Risk | Test |
+|------|------|--------------|------|------|
+
+## Retro

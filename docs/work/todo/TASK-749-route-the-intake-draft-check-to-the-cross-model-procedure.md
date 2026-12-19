@@ -12,6 +12,7 @@ authority: J1
 origin: decomposer
 state: ready
 depends-on: []
+sprint: SPRINT-197
 ---
 
 # TASK-749 — Route the intake draft check to the cross-model procedure in one hop

@@ -12,6 +12,7 @@ authority: J1
 origin: decomposer
 state: ready
 depends-on: []
+sprint: SPRINT-197
 ---
 
 # TASK-752 — Restore the slash-menu argument hint for lean-doc-generator

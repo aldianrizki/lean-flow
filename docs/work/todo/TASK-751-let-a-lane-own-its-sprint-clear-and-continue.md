@@ -12,6 +12,7 @@ authority: J2
 origin: decomposer
 state: ready
 depends-on: []
+sprint: SPRINT-197
 ---
 
 # TASK-751 — Let a lane own its sprint: clear and continue at task boundaries, prime only a fresh session
