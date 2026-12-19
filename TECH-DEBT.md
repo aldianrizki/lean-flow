@@ -391,14 +391,6 @@ status: current
 > sprint checkers — which glob `docs/sprint/SPRINT-*.md` non-recursively — were still schema-checking
 > two closed sprints as active Plans. Both archived with their logs at this promote.
 
-- **TD-282** severity: trivial | status: resolved → TASK-728 | created: Sprint-148 (close-time scoped review of T3/T4, PLAUSIBLE, owner kept the rule)
-  - Summary: **Reading the LAST `QA-CHECK:` line (TD-268's fix) can trust a nested line when the run's own verdict never prints.**
-    A qa-check run that exits rc 0 after nested fixture output printed `QA-CHECK: 5 pass, 0 fail`, but dies before its own verdict
-    line, is read as passing by `judgeOutput()` and `gate-remote.ts`. Before the fix, the first line had the mirror-image hole.
-  - Mitigation (hypothesis, re-derive first): have qa-check print an end-of-run marker and require the verdict to be the last
-    `QA-CHECK:` line before it. A defect fix of an existing tool, unfrozen under ADR-053.
-  - Evidence: Sprint-148
-
 - **TD-280** severity: minor | status: open | created: Sprint-147 (close retro, measured)
   - Summary: **The member-layers check matches a bare filename against `Layers:` by basename but against `Cites:` only as the exact token, so the fix its own FAIL message recommends fails.** A Done-when naming the bare `lean-flow-3-foundation.md`, with `Cites:` carrying `docs/research/lean-flow-3-foundation.md`, stays a `member-layers-incomplete` FAIL whose text says "declare it on that block's Cites: line".
   - Mitigation (hypothesis, re-derive first): apply the same single-basename rule to `Cites:` tokens, keeping the ambiguity case. A defect fix of an existing checker, unfrozen under ADR-053.
