@@ -10,7 +10,7 @@ autonomy: HITL
 class: decision
 tier: P
 origin: manual
-state: needs-info
+state: ready
 depends-on: []
 ---
 
@@ -39,7 +39,6 @@ docs/work/evidence/TASK-748/ · CHANGELOG.md
 
 ## Assumes
 
-- **open:** does a typed reply in a resumed headless session count as attended for the untracked one-off? (owner ruling)
 
 ## Tracker
 
