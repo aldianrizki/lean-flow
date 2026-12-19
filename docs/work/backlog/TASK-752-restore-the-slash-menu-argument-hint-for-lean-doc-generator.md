@@ -1,0 +1,82 @@
+---
+id: TASK-752
+title: "Restore the slash-menu argument hint for lean-doc-generator"
+type: bug
+priority: P2
+size: S
+risk: low
+autonomy: HITL
+class: decision
+tier: X
+authority: J1
+origin: decomposer
+state: ready
+depends-on: []
+---
+
+# TASK-752 — Restore the slash-menu argument hint for lean-doc-generator
+
+## Symptom
+
+The Claude Code slash menu shows no argument hint for `/lean-flow:lean-doc-generator`, so its jobs (promote · close ·
+epic · prd · migrate · init) are not offered.
+
+- **Severity:** minor
+- **Blast radius:** every installer discovering the generator's jobs from the menu
+- **Reported:** 2026-12-19 by the owner
+
+## Repro
+
+1. Install lean-flow 2.30.5 on Claude Code 2.1.353.
+2. Type `/lean-flow:lean-doc-generator` in the slash menu.
+
+## Expected
+
+The menu shows `[ | <type> <subject> | promote | close | epic "<outcome>" | prd | migrate | init]`.
+
+## Actual
+
+No hint is shown, although the installed SKILL.md carries
+`argument-hint: "[ | <type> <subject> | promote | close | epic \"<outcome>\" | prd | migrate | init]"`.
+Unconfirmed hypothesis: the escaped `\"` (also in task-decomposer and triage) or the leading empty alternative (also in
+triage) breaks the host's parse.
+
+## Evidence
+
+- Owner report 2026-12-19; installed-cache grep of every skill's `argument-hint` the same day.
+
+## Done when
+
+- [ ] Root cause found through /diagnose, with a red reproduction before any fix.
+- [ ] Plugin-side cause: the hint shows the jobs for every skill with that cause. Host-side cause: evidence kept, the hint
+      rewritten to a form the host does show if one exists, else a TD row or upstream note, with no claim the hint shows.
+- [ ] Negative: hints of unaffected skills are unchanged, and `/lean-doc-generator`'s routing of each job is unchanged.
+
+## Root cause
+
+[written by /diagnose]
+
+## Fix
+
+[written by /diagnose]
+
+## Regression test
+
+[written by /diagnose]
+
+## Prevention
+
+[written by /diagnose]
+
+## Touches
+
+skills/*/SKILL.md frontmatter (affected skills only) · docs/work/evidence/TASK-752/ · CHANGELOG.md
+
+## Assumes
+
+- **open at G2 (L-344), covering the reproduction and the check:** whether parsed hints are observable headless; if not,
+  both boxes are reworded or waived at G2, never left as manual boxes.
+
+## Tracker
+
+Owner report 2026-12-19 · SPRINT-197 plan
