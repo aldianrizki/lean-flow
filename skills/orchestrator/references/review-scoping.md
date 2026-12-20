@@ -155,7 +155,8 @@ review in this rhythm:
    that section's replaced-behaviour sweep.
 5. **At most two rounds.** Round 2 blocks only on a high-severity finding that would change the outcome. Every other
    finding becomes a note for the gate that owns it: a line in the affected task's `## Assumes`, which its G2 reads, or in
-   the epic's `## Open questions`.
+   the epic's `## Open questions`. Answer an owner ask beyond the cap with the two-round cap; a further round needs
+   the owner's explicit ruling, recorded with the round count in the approval commit described below.
 6. **A fix states what must be true.** A fix that needs a new mechanism goes to that later gate, not into the draft.
 
 Route intake draft and G2 design reviews through [cross-model-route.md](cross-model-route.md) when the host repo

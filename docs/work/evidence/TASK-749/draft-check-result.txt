@@ -1,0 +1,9 @@
+- **High — “Negative: a run whose script has no answer for a popup fails by name…”** This unconditional box cannot be satisfied on the “no” branch, which builds no harness. **Fix:** Explicitly scope this negative to “yes” and define the negative’s disposition for the evidence-only “no” closure.
+- **Medium — “Touches: evals/ … CHANGELOG.md”** The “no” branch requires a TD row, but Touches omits the debt tracker. **Fix:** Include the tracker layer that receives that row.
+- **Medium — “origin close-retro”** The supplied shape rules require `origin: decomposer` and tie it to having met the grill. **Fix:** The resulting task must carry the required origin with its prerequisite satisfied, or an explicit authorized exception.
+
+READ: The entire pasted intake draft, task-file shape excerpt, and L-344 excerpt. Judged acceptance outcomes, negative coverage, scope, metadata, and unresolved questions; deferred harness design details to G2. The capability question is explicitly assigned to the spike, not silently parked.
+
+COULD NOT CHECK: The repository, prior conversation, full L-344, SPRINT-197 evidence, actual CLI capabilities, or whether the intake grill occurred.
+
+VERDICT: NOT CLEAR

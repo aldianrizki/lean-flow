@@ -17,6 +17,7 @@ status: current
 ## Unreleased
 
 ### Fixed
+- `/task-decomposer`'s intake draft check now names the cross-model procedure (brief, `VERDICT:` line, launch rule) itself, so a Codex check no longer improvises its own debate; past the two-round cap a further round needs the owner's explicit ruling, recorded with the round count (TD-321).
 - `/lean-doc-generator` init and migrate no longer build a popup with a single option, which the host rejects before the owner sees it: such a question is stated as a note and its value cited `(default, not asked)`, never as an owner answer; `checks:` is never defaulted and its re-ask is a free-text question. The backup check now shows the git commands to inspect, commit and re-check before it asks (TD-324, TD-325).
 
 ---
