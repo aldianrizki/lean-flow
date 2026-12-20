@@ -26,19 +26,19 @@ Lanes ran ~480k-token sessions, and today's rotation needs a /handoff even where
 
 ## Done when
 
-- [ ] The lane brief delegates the whole sprint. At a task boundary with no dispatched worker in flight or held and no
+- [x] The lane brief delegates the whole sprint. At a task boundary with no dispatched worker in flight or held and no ✓ coordinator § 2 sprint delegation + § 8 boundary clear (runnable work left, clean worktree, no worker, live-worker park or pending popup), relaunch brief cites every § 2 item + id booking + permission mode, no handoff; Codex review CLEAR after one retry
       park waiting on a live worker, the lane's context is cleared (coordinator: stop + relaunch; owner-run: /clear) and
       the next session picks the next open member from the sprint record, with no /handoff. The relaunch brief carries or
       cites every lane-brief item (gate records, id-booking ranges, permission mode, work rule).
-- [ ] /handoff stays the route for a mid-task stop, uncommitted state or a held worker; the token ceiling stays as the
+- [x] /handoff stays the route for a mid-task stop, uncommitted state or a held worker; the token ceiling stays as the ✓ § 8 mid-task rotation keeps /handoff for mid-task, uncommitted state or a held worker; ceiling stays the mid-task guard; with no runnable work the Runtime step 5 exit pass applies, /handoff included
       mid-task guard; the sprint-bulk runtime's exit pass and a boundary clear agree.
-- [ ] /prime runs in every fresh session (launch, rotation, clear); an adopted session that already primed this repo skips it.
-- [ ] Every shipped text that states the old rule agrees (coordinator brief and rotation, /flow continuity, /handoff intro
+- [x] /prime runs in every fresh session (launch, rotation, clear); an adopted session that already primed this repo skips it. ✓ coordinator § 2: every fresh session (launch, rotation, clear) runs /prime; an adopted session that already primed skips it
+- [x] Every shipped text that states the old rule agrees (coordinator brief and rotation, /flow continuity, /handoff intro ✓ census (two selectors) found coordinator, flow, handoff, CONTEXT; all updated plus sprint-bulk-run step 4; CONTEXT Streams line one-for-one, 150 lines
       and when-to-use, sprint-bulk runtime), so an installer gets the rule from the skills alone; this repo's CONTEXT
       Streams line follows, net-zero in lines (CONTEXT is at its cap).
-- [ ] Exercised on one real coordinator rotation in a scratch repo: a `claude --bg` relaunch with no handoff path; the
+- [x] Exercised on one real coordinator rotation in a scratch repo: a `claude --bg` relaunch with no handoff path; the ✓ evidence/TASK-751/rotation-proof.md: claude --bg lane A primed + boundary T1, clean check, claude stop, lane B relaunched with no handoff path primed and named TASK-002; owner-run /clear branch unexercised (L-344)
       fresh lane primes and reports the correct next member. The owner-run /clear branch stays unexercised (attended-only, L-344).
-- [ ] Negative: a lane mid-task, with uncommitted work or a held worker, is never cleared without a /handoff, and a
+- [x] Negative: a lane mid-task, with uncommitted work or a held worker, is never cleared without a /handoff, and a ✓ § 8 eligibility excludes mid-task, uncommitted state, held worker and pending popup (those take /handoff); new brief cites original gate records, never a new sign-off; Codex round 2 CLEAR
       relaunched brief never claims a new gate sign-off.
 
 ## Touches

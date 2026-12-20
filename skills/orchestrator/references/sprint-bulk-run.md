@@ -67,7 +67,8 @@ never turn one into a park to keep executing. Overnight retains `night-run.md` P
    satisfied by a recommendation. Re-dispatch the same held worker to rebase onto the current tip before
    continuing (§ Merge-back queue's expected-conflict rule). If it cannot resume, use `dispatch.md`'s
    worker-resume fallback with its report and the resolved condition. A retry-still-open park needs the
-   owner and remains parked through the unattended exit.
+   owner and remains parked through the unattended exit. A lane's boundary clear (`coordinator.md` § 8) waits
+   until no park depends on a live worker; a park waiting only on the owner survives the clear in its Log entry.
 5. **Deliver the ready question frontier at exit**, after approved in-flight work finishes and no runnable work remains. Exit pass, in order:
    the digest below; step 6's canonical line for each unit still parked, in its own `progress` entry (overnight: before
    `/handoff`; attended: after the round, for parks its answers left open); then `/handoff`. Omitting that line makes

@@ -28,7 +28,8 @@ On the owner's yes it launches the lane with `claude --bg`. That popup yes is th
 still follows the rule below.
 
 **Adopting a session the owner opened.** Find it with `ListAgents` and send it the full brief below, every item, in one
-`SendMessage`, never a short handoff. It then starts with `/prime`, like a launched lane.
+`SendMessage`, never a short handoff. It runs `/prime` first unless it already primed this repo in this session; the
+brief carries the rest. Every fresh session (a launch, a rotation or a clear) runs `/prime`.
 
 A lane brief carries:
 
@@ -38,7 +39,9 @@ A lane brief carries:
 - an **inventory of uncommitted state** in that worktree (or "clean");
 - **gate status**: each gate (G1, G2) either `signed by record @<sha>`, or `unsigned`, in which case the brief says
   "take your G1/G2 to the owner as a popup in your own session";
-- ceiling `<n>` (default 200k); at a task boundary write `/handoff` and send 'rotate me `<handoff path>`'.
+- the **sprint delegation**: the lane owns the whole sprint; after each member's commit and its `progress` entry it sends
+  `boundary <Tn>`, and the coordinator clears it (§ 8) with no `/handoff`;
+- ceiling `<n>` (default 200k), the mid-task guard: past it mid-task, write `/handoff` and send 'rotate me `<handoff path>`'.
 - the **reply requested** (what the lane sends back, and when);
 - the **work rule**: routine work inline in the lane; dispatch only on `dispatch.md` § Route by classification's admitted
   conditions; ask your own owner popups; a dispatched worker's `blocked` question is yours to ask (parked post-G2 per
@@ -107,15 +110,28 @@ maximum, so two lanes can file the same number. The coordinator prevents that by
 
 ## 8. Lane rotation
 
-A lane acts only at a task boundary (a member task's commit), because a session cannot see its own context size.
-200k is the coordinator's and owner's target; the coordinator reads a lane's transcript usage or the owner's status line.
-The host overrides it with a CONTEXT line `lane-context-ceiling: <tokens>` or in the lane brief.
-The lane itself only starts a rotation at a task boundary. The coordinator, which can see the usage, may rotate a lane
-above the target mid-task once its current coherent step is done. Never stop or rotate a lane mid-step; a task never
-waits on a rotation.
+A lane owns its sprint, so its context is cleared at every task boundary (a member task's commit) and the next session
+continues from the sprint record: the sprint file, its Execution Log and the member files. A session cannot see its own
+context size, so the ceiling is the mid-task guard: 200k is the coordinator's and owner's target, read from a lane's
+transcript usage or the owner's status line. The host overrides it with a CONTEXT line `lane-context-ceiling: <tokens>`
+or in the lane brief. Never stop, clear or rotate a lane mid-step; a task never waits on a rotation.
 
-- Route (CLI-version-dependent; Claude Code 2.1.325): the lane writes `/handoff` and sends "rotate me `<path>`".
-  The coordinator runs `claude stop <id>` then `claude --bg "<brief + handoff path>" --name <lane> --permission-mode <the lane's mode> --add-dir <the handoff's directory>`.
+- **Boundary clear (default, no `/handoff`).** After the lane commits a member and appends its `progress` entry, it
+  sends `boundary <Tn>`. The coordinator clears it only when runnable work remains, the lane's worktree is clean
+  (`git status --porcelain` prints nothing), no dispatched worker is in flight or held, no park waits on a live worker
+  and no owner popup of the lane's is pending; otherwise the lane takes the mid-task route below. With no runnable work
+  left, the lane runs the exit pass of `sprint-bulk-run.md` § Runtime step 5 instead, `/handoff` included.
+  Route (CLI-version-dependent; Claude Code 2.1.353): `claude stop <id>`, then, in the lane's worktree,
+  `claude --bg "<continue brief>" --name <lane> --permission-mode <the lane's mode>`. The continue brief cites every § 2
+  item and the lane's booking (stream and sprint, worktree and branch @ the boundary sha, inventory "clean", gate records,
+  id-booking ranges from § 7, ceiling, permission mode, reply requested, work rule) and names no handoff path. The
+  fresh lane runs `/prime`, reads the sprint file and Log, and takes the first open member in Plan order that is not
+  parked. An owner-run lane sends the owner one line instead: `/clear`,
+  then `/prime` and "continue SPRINT-NNN".
+- **Mid-task rotation (`/handoff`).** Past the ceiling mid-task, with a held worker, a pending owner popup or uncommitted
+  state, the lane writes `/handoff` and sends "rotate me `<path>`"; the coordinator, which can see the usage, may also
+  rotate a lane above the target once its current coherent step is done. Route: `claude stop <id>` then
+  `claude --bg "<brief + handoff path>" --name <lane> --permission-mode <the lane's mode> --add-dir <the handoff's directory>`.
   The fresh lane runs `/prime`, reads the handoff, and reports; the coordinator logs the new id and name.
   List/inspect with `claude agents --json` (plain `claude agents` needs a terminal) and `claude logs <id>`.
 - Rules from real input, 2026-11-16: put the brief BEFORE variadic flags such as `--add-dir`, which swallows a trailing brief and starts the session idle.
@@ -123,10 +139,10 @@ waits on a rotation.
   The owner answers a lane's popup with `claude attach <id>` from a real terminal window, never the coordinator's shell
   or a `!` command in it: neither has a terminal, so attach exits at once. Messages queue behind a pending popup.
 - If the route fails, the owner opens the fresh lane in a terminal with the same brief.
-- Rotating an existing lane needs no popup. The rotated brief cites the original gate records and never claims a new sign-off (§2).
+- Clearing or rotating an existing lane needs no popup. The new brief cites the original gate records and never claims a new sign-off (§2).
 - Coordinator self-rotation is advisory, never a gate: at a checkpoint write `/handoff` and hand to a successor launched
   with `claude --bg` (a rotation, no popup), or tell the owner one line: `/clear`, then `/prime` and the handoff path.
-- No ledger field, checker or poller: rotation is prose.
+- No ledger field, checker or poller: clearing and rotation are prose.
 
 ## 9. Lane cost
 
