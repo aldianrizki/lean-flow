@@ -222,3 +222,7 @@ builder-check · T3 · 3 contradictions · 2 questions · design amended at G2 (
 builder-check · T4 · 4 contradictions · 3 questions · design amended at G2 (facts); intent settled: owner ruling 2026-12-20
 builder-check · T5 · 3 contradictions · 2 questions · design amended at G2 (facts); intent settled: owner ruling 2026-12-20
 builder-check · T6 · 1 contradictions · 1 questions · design amended at G2 (facts); intent settled: owner ruling 2026-12-20
+
+### 2026-12-20 | progress | batch G1 and G2 signed by the owner (popup), design record d5760ce3
+Signed as tabled, with the headless proof runs approved (about 8, about 0.2 USD each). Run order: Codex builds T2, T3
+and T6 in worktrees (D4) while the coordinator builds T1, T4 and T5 inline; CHANGELOG lines land T1 → T4 (D3).

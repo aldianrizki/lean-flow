@@ -4,6 +4,7 @@ slug: less-friction-in-the-loop
 owner: Maintainer
 last_updated: 2026-12-19
 status: active
+gates_signed: G1,G2 @ d5760ce3
 plan_commit: dd12dc5d
 update_trigger: sprint execute/close events
 ---
