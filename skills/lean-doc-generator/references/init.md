@@ -87,6 +87,11 @@ planned write to an existing path is skipped and listed under "skipped (pre-exis
      suggestions this round, use today's options; no provider fallback or extra call to recover suggestions.
      Headless: draft no suggestions and run no reviewer; park as below. A suggestion is never an answer
      until the owner accepts it; rejected or unaccepted suggestions are never written.
+   - **Question rules** — a question with a single possible answer is never an `AskUserQuestion` popup:
+     the host rejects it before the owner sees it. State it as a note in the round's message, apply the
+     value, and cite `(default, not asked)`. Never use an `asked …` label or an `(owner, …)` citation for
+     a question never asked. Questions with two or more real options still go to a popup.
+     `checks:` is never defaulted and stays owner-only; use the Standards re-ask below.
    - **First milestone** (same popup round — independent of the tier choice) — three questions for
      `requirements.md` § First milestone: proof goal · stopping condition · integration boundary
      (`none` · `simulated` · `live`, with its allowed side effects). Each offers *not decided yet*, which
@@ -116,7 +121,8 @@ planned write to an existing path is skipped and listed under "skipped (pre-exis
      A suggestion may name a standard, never its `checks:`. `none` writes no section; *not decided yet*
      leaves adoption open. Format the owner's answer into `## Standards adopted` entries and show them
      back before writing, cited by step 5's rule.
-     For a standard named without checks, ask for its checks once more; if still absent, write
+     For a standard named without checks, ask for its checks once more as a free-text question in the
+     message, not a popup. Wait for the owner's answer; if they answer without checks, write
      `checks: not decided yet (owner, init)`. Never invent checks. Headless: parks with step 3 below.
    - **Substrate-conditional rows** fire automatically when detected (confirmed, not asked):
      `database/erd.md` + `database/schema.md` + `database/migration-guide.md` (DB exists) ·
@@ -162,21 +168,23 @@ planned write to an existing path is skipped and listed under "skipped (pre-exis
    per the generator's § Bundled + cited assets);
    enforce the line cap and the ownership header (§3) on every file touched.
    **Citation rule** — every fact init writes into `requirements.md` ends with its source:
-   `(from <path> § <heading>)` for a doc, `(owner, init)` for the owner's own answer (edited, described or unsuggested choice),
+   `(default, not asked)` for a single-answer note, `(from <path> § <heading>)` for a doc,
+   `(owner, init)` for the owner's own answer (edited, described or unsuggested choice),
    `(owner, init; suggested)` for an accepted suggestion, `(owner, init; drafted from <path> § <heading>)`
    for an accepted evidence option (Source column for quality rows). The same owner citations apply to
    First milestone, conventions and Standards adopted; `checks:` come only from the owner and cite
-   `(owner, init)`, never `suggested`. An undecided business topic is written as the line
+   `(owner, init)`, never `suggested`. A business topic the owner leaves undecided is written as the line
    `Not decided yet (owner, init)` in place of the template placeholder; its heading keeps `[CUSTOMIZE]`
    as the open flag until the topic is decided (a First milestone
    field keeps its placeholder: step 3 leaves it `[CUSTOMIZE]`). A set answer is one line in `## Conventions in use`
-   ending `(owner, init)`, `(owner, init; suggested)` or `(owner, init; drafted from <file>)`;
+   ending `(default, not asked)`, `(owner, init)`, `(owner, init; suggested)` or `(owner, init; drafted from <file>)`;
    *not decided yet* goes under `Not confirmed`. Main flows: name each flow with its source; add the
    `→ docs/flows/<slug>.md` pointer only when that flow doc exists or init writes it.
 6. **Verify** — `/prime` reads cleanly (no missing-file errors on required reads); every scaffolded
    file's ownership header + placement match STANDARD §2/§3; every Stack and Conventions-in-use line
-   cites a repo file it was seen in, or the owner's answer; every `requirements.md` fact cites a doc
-   § heading or the owner's answer (an accepted `(owner, init; suggested)` counts as the owner's answer
+   cites a repo file it was seen in, the owner's answer, or a single-answer default; every `requirements.md`
+   fact cites a doc § heading, the owner's answer, or `(default, not asked)` for a single-answer note
+   (an accepted `(owner, init; suggested)` counts as the owner's answer
    in both checks); report the full file list, including safe-scaffold writes and any skips.
 
 ## Base-tier mandatory minimum

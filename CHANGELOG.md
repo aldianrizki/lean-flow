@@ -14,6 +14,13 @@ status: current
 
 ---
 
+## Unreleased
+
+### Fixed
+- `/lean-doc-generator` init and migrate no longer build a popup with a single option, which the host rejects before the owner sees it: such a question is stated as a note and its value cited `(default, not asked)`, never as an owner answer; `checks:` is never defaulted and its re-ask is a free-text question. The backup check now shows the git commands to inspect, commit and re-check before it asks (TD-324, TD-325).
+
+---
+
 ## v2.30.5 — the request is never the sign-off (2026-12-15)
 
 **PATCH**: no new skill; the roster stays at 16, and the standard stays spec 0.22.0. The orchestrator's G1 gate now says

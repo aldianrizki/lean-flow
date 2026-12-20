@@ -48,30 +48,30 @@ offered only "Not decided yet", the host rejected it before the owner saw it, an
 
 ## Done when
 
-- [ ] A question with one option becomes a note, not a popup. The profile line and migrate's Report mark it as an unasked
+- [x] A question with one option becomes a note, not a popup. The profile line and migrate's Report mark it as an unasked ✓ init.md Question rules + migration-map Rounds/Report: one-option question becomes a note cited (default, not asked), Report label default (not asked), checks: never defaulted (free-text re-ask); Codex review T3 CLEAR
       default, distinct from an owner answer: no "asked" label and no `(owner, …)` citation for a question never asked;
       `checks:` stays owner-only. init's matching rule agrees.
-- [ ] The backup check shows the exact git commands (inspect, commit, re-check) in the message before it asks.
-- [ ] Exercised on a fixture repo (no adopted checks, dirty tree) through resumed turns after plan approval; if the skill
+- [x] The backup check shows the exact git commands (inspect, commit, re-check) in the message before it asks. ✓ migration-map Backup point first shows git status --short, git add <paths> + git commit, git status --short before asking; Codex review CLEAR
+- [x] Exercised on a fixture repo (no adopted checks, dirty tree) through resumed turns after plan approval; if the skill ✓ waived by owner ruling 2026-12-20 (L-344): headless migrate parks at the plan before the rounds and the backup check; follow-up harness task filed at close
       cannot be driven there, the box is reworded to a transcript check or waived at G2 (L-344).
-- [ ] Negative: a question with two or more real options still goes to a popup, and an owner-chosen `checks:` still cites
+- [x] Negative: a question with two or more real options still goes to a popup, and an owner-chosen `checks:` still cites ✓ two-option questions still go to a popup and owner-chosen checks: still cites (owner, migrate) per the diff; Codex review T3 Spec axis confirmed
       `(owner, migrate)`.
 
 ## Root cause
 
-[written by /diagnose]
+The `checks:` re-ask (init step 3, reused by migrate) could only offer "Not decided yet", since a suggestion may never name a check, so the agent built a one-option popup that the host rejects before the owner sees it, then wrote the owner citation for an answer never given. The backup rule said "ask the owner to commit first" with no commands.
 
 ## Fix
 
-[written by /diagnose]
+SPRINT-197 T3: a question with one possible answer is a note cited `(default, not asked)` (Report label `default (not asked)`); `checks:` is never defaulted and its re-ask is a free-text question; the backup check shows the git commands before it asks.
 
 ## Regression test
 
-[written by /diagnose]
+No seam: the defect lives in skill prose an agent reads, and a headless migrate parks before the rounds (box 3 waived, L-344). Codex review of the diff against TD-324/325 stands in; the follow-up stream-json harness would give it a seam.
 
 ## Prevention
 
-[written by /diagnose]
+The one-option rule in init's Question rules, reused by migrate; the follow-up popup-answering harness (filed at close) would let such boxes be proven headless.
 
 ## Touches
 
