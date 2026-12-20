@@ -48,26 +48,26 @@ triage) breaks the host's parse.
 
 ## Done when
 
-- [ ] Root cause found through /diagnose, with a red reproduction before any fix.
-- [ ] Plugin-side cause: the hint shows the jobs for every skill with that cause. Host-side cause: evidence kept, the hint
+- [x] Root cause found through /diagnose, with a red reproduction before any fix. ✓ /diagnose: initialize-control loop (evidence/TASK-752/diagnosis.md) reproduces the owner's symptom: the bare name reaches lean-doc-generator:lean-doc-generator, whose hint has no jobs; H1 confirmed, H2/H4 falsified, H3 not established
+- [x] Plugin-side cause: the hint shows the jobs for every skill with that cause. Host-side cause: evidence kept, the hint ✓ environment-side cause (claude.ai-synced plugin), evidence kept; lean-flow's own hint arrives intact; no claim the bare-name hint shows; shadowing risk filed as TD at close
       rewritten to a form the host does show if one exists, else a TD row or upstream note, with no claim the hint shows.
-- [ ] Negative: hints of unaffected skills are unchanged, and `/lean-doc-generator`'s routing of each job is unchanged.
+- [x] Negative: hints of unaffected skills are unchanged, and `/lean-doc-generator`'s routing of each job is unchanged. ✓ no frontmatter or routing change made (Layers: evidence only); initialize lists every lean-flow hint unchanged
 
 ## Root cause
 
-[written by /diagnose]
+An environment-side name collision: a claude.ai-synced plugin named `lean-doc-generator` (the standalone skill lean-flow grew from) installs `/lean-doc-generator:lean-doc-generator`, hinted `[project-name] or paste a repo URL / file tree`. The owner typed the bare `/lean-doc-generator`, which reaches that command; lean-flow's own hint arrives intact (`evidence/TASK-752/diagnosis.md`, H1 confirmed, H2 and H4 falsified, H3 not established).
 
 ## Fix
 
-[written by /diagnose]
+No lean-flow change (owner ruling 2026-12-20): the owner removes the synced plugin or types `/lean-flow:lean-doc-generator`.
 
 ## Regression test
 
-[written by /diagnose]
+No seam in this repo reaches another plugin's command. The check is the `initialize` loop in the evidence: after the removal, only the `lean-flow:` row answers to the name.
 
 ## Prevention
 
-[written by /diagnose]
+A same-named plugin can shadow a lean-flow command for an adopter who still has the standalone skill; filed as a TD row at the SPRINT-197 close.
 
 ## Touches
 
