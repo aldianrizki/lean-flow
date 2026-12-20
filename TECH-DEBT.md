@@ -1743,7 +1743,7 @@ status: current
   - Summary: **`session-cost.ts` cannot price an attended session that has no cost row.** SPRINT-186's two owner-run P2 sessions wrote none, even after they stopped, so the script reported "no session with a cost row", and the spend had to be estimated by hand from transcript tokens. For short single-model headless runs it also left main-thread USD unfitted.
   - Mitigation: fall back to per-model token rates (fitted from other sessions' rows, or stated) when a session has no cost row, and label the figure an estimate. A hypothesis, not a plan.
   - Evidence: Sprint-186 · T5 P2 runs in workdoo; L-333
-- **TD-327** severity: minor | status: open | created: Sprint-188 (close retro)
+- **TD-327** severity: minor | status: resolved → TASK-753 | created: Sprint-188 (close retro)
   - Summary: **GUIDE.md repeats the template count (34 core + 2 non-core = 36), and no check reads it.** The count check reads CLAUDE.md, overview.md and README.md; the copy that moved to GUIDE.md's repo layout can drift unseen, as SECURITY.md's skill count once did (TASK-509).
   - Mitigation: point one of the count check's README lines at GUIDE.md as well, or drop the number from GUIDE.md's tree. A hypothesis, not a plan.
   - Evidence: Sprint-188 · system verify FAIL on 10729fb5, fixed in b4247dbd
@@ -1800,7 +1800,7 @@ status: current
   - Mitigation: diff the two checkers' stdout on that fixture on Windows; suspect line endings or path separators. A hypothesis.
   - Evidence: SPRINT-195 Execution Log, T6 and system-verify entries
 
-- **TD-337** severity: trivial | status: open | created: Sprint-195 (close retro)
+- **TD-337** severity: trivial | status: resolved → TASK-753 | created: Sprint-195 (close retro)
   - Summary: **`examples/second-session/TRY-IT.md` still marks DeepSeek Harness and Deep Code CLI "unconfirmed pending
     TASK-744"** after TASK-744 closed; INSTALL now says "no installable release found" and "unverified".
   - Mitigation: reword both lines to match INSTALL when TASK-746 observes those hosts.

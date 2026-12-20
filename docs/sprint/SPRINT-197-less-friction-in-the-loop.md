@@ -38,7 +38,7 @@ medium TD rows · publishing (owner's say-so).
 ## Plan
 
 ### T1 — Make a resumed headless reply pick the route `[size: S · risk: med · class: decision · HITL · J1]`
-Layers: `skills/orchestrator/references/mode-choice.md` · `docs/work/evidence/TASK-748/` · `CHANGELOG.md`
+Layers: `skills/orchestrator/references/mode-choice.md` · `skills/orchestrator/SKILL.md` · `docs/work/evidence/TASK-748/` · `CHANGELOG.md`
 Depends-on: none
 Cites: TASK-748 · D1 · L-345 · `docs/work/evidence/TASK-745/proof.md`
 A headless run stopped at G1 and, after a bare "approve" on `--resume`, built an untracked one-off that mode-choice
