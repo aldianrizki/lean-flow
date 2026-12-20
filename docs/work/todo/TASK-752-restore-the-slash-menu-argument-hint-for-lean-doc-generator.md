@@ -75,7 +75,7 @@ skills/*/SKILL.md frontmatter (affected skills only) · docs/work/evidence/TASK-
 
 ## Assumes
 
-- **open at G2 (L-344), covering the reproduction and the check:** whether parsed hints are observable headless; if not,
+- **settled (G2 2026-12-20):** parsed hints are observable headless (an `initialize` control request lists every command's `argumentHint`); lean-flow's hint arrives intact, and the owner typed the bare `/lean-doc-generator`, which reaches the claude.ai-synced `lean-doc-generator:lean-doc-generator` plugin. Owner ruling: no lean-flow change; the owner removes that plugin. Original question: whether parsed hints are observable headless; if not,
   both boxes are reworded or waived at G2, never left as manual boxes.
 
 ## Tracker

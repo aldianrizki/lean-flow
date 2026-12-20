@@ -48,7 +48,7 @@ skills/flow/SKILL.md · skills/handoff/SKILL.md · .claude/CONTEXT.md · docs/wo
 
 ## Assumes
 
-- Claude Code 2.1.353 still supports `claude stop` / `claude --bg` as coordinator § 8 records (checked at G2).
+- **settled (G2 2026-12-20):** Claude Code 2.1.353 still supports `claude stop` / `claude --bg` as coordinator § 8 records (`claude --help` lists `--bg`, `attach`, `logs`, `stop`, `agents`).
 
 ## Tracker
 

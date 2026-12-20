@@ -37,7 +37,7 @@ medium TD rows · publishing (owner's say-so).
 ## Plan
 
 ### T1 — Make a resumed headless reply pick the route `[size: S · risk: med · class: decision · HITL · J1]`
-Layers: `skills/orchestrator/references/mode-choice.md` · `skills/orchestrator/SKILL.md` · `docs/work/evidence/TASK-748/` · `CHANGELOG.md`
+Layers: `skills/orchestrator/references/mode-choice.md` · `docs/work/evidence/TASK-748/` · `CHANGELOG.md`
 Depends-on: none
 Cites: TASK-748 · D1 · L-345 · `docs/work/evidence/TASK-745/proof.md`
 A headless run stopped at G1 and, after a bare "approve" on `--resume`, built an untracked one-off that mode-choice
@@ -77,7 +77,7 @@ record, and limit `/prime` to fresh sessions. L-341: every shipped restatement o
 names the correct next member; a lane mid-task or holding a worker still hands off.
 
 ### T5 — Restore the slash-menu argument hint `[size: S · risk: low · class: decision · HITL · J1]`
-Layers: `skills/lean-doc-generator/SKILL.md` · `skills/task-decomposer/SKILL.md` · `skills/triage/SKILL.md` · `docs/work/evidence/TASK-752/` · `CHANGELOG.md`
+Layers: `docs/work/evidence/TASK-752/`
 Depends-on: none
 Cites: TASK-752 · L-344
 The owner sees no hint for `/lean-flow:lean-doc-generator` on Claude Code 2.1.353 although the installed frontmatter
