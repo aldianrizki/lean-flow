@@ -27,8 +27,8 @@ In Claude Code, try the following.
 For Codex use `$lean-flow:orchestrator` as the first word.
 
 - For Antigravity use `/orchestrator`.
-- For DeepSeek Harness use `/orchestrator` (unconfirmed pending TASK-744).
-- For Deep Code CLI use `/orchestrator` (unconfirmed pending TASK-744).
+- For DeepSeek Harness use `/orchestrator` (not yet observed: no installable release found).
+- For Deep Code CLI use `/orchestrator` (not installed; unverified).
 
 Record any missing command, prompt or approval choice as a finding.
 
