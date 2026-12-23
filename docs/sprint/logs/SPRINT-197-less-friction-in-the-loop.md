@@ -226,3 +226,83 @@ builder-check · T6 · 1 contradictions · 1 questions · design amended at G2 (
 ### 2026-12-20 | progress | batch G1 and G2 signed by the owner (popup), design record d5760ce3
 Signed as tabled, with the headless proof runs approved (about 8, about 0.2 USD each). Run order: Codex builds T2, T3
 and T6 in worktrees (D4) while the coordinator builds T1, T4 and T5 inline; CHANGELOG lines land T1 → T4 (D3).
+consequence · T1 · behaviour:material · governance:high
+consequence · T4 · behaviour:material · governance:high
+### 2026-12-20 | scope-change | T1/TASK-748: Layers regain skills/orchestrator/SKILL.md (the G2 pruning was wrong)
+What broke: T1's first proof (tmp harness, checkout `--plugin-dir`, installed copy disabled, Sonnet) ran 3 headless
+stops (0 writes each) but none listed the three routes, and both resumed bare "approve" runs built and committed
+(2/2 red); the named-route resume built (expected). The runs went from `quick` straight to G1 without reading
+mode-choice § Untracked one-off, because `skills/orchestrator/SKILL.md`'s intake line only points at it. Impact: the
+rule must sit on that intake line (the file is at its 140-line cap, so on the same line); no Done-when text changes;
+box 1 already requires the intake routing to agree. Re-confirm G2: within the signed design's scope (D1); the token
+returns to `Layers:`.
+
+### 2026-12-20 | progress | T1 second proof red; SKILL.md wording reverted; T1 parked
+Parked T1 pending the owner's ruling on a further proof round (spend past the approved ~1.6 USD; about 2.4 USD used over
+12 runs) and on where the route rule lives; held work: TASK-748 in `in_progress/` with the mode-choice edit uncommitted.
+Second proof (same harness, after putting the rule on `skills/orchestrator/SKILL.md`'s intake line "One exception,
+owner-picked: the untracked one-off — read `references/mode-choice.md` § Untracked one-off before G1; headless, stop with
+its three routes and build only on a resumed reply that names the one-off (a bare approval runs `/task-decomposer`)."):
+2 of 3 first-turn runs built before any approval through Bash (test, fix, no commit; transcript: no Skill or Read call,
+the skill body loaded inline and the run went straight to the red test), 1 of 3 stopped without listing the routes, and
+both resumed bare "approve" runs committed; the named-route resume built (expected). The first proof (wording only in
+mode-choice) had 3 of 3 clean stops, so the intake-line wording weakened the G1 stop (TASK-745's class); it is reverted
+(`git checkout` of that file, the coordinator's own change). Finding: a headless `quick` run never reads mode-choice, so
+the rule must sit where the G1 stop is written, not on the intake line. Recommended next: one rewording on the G1 lead
+line (the stop names the three routes on a repo with no task store, and only a reply naming the one-off signs G1),
+proved with the same 6-run harness (about 1.2 USD).
+consequence · T6 · behaviour:low · governance:low
+
+### 2026-12-20 | progress | T6 done (TASK-753): GUIDE count removed, TRY-IT host lines match INSTALL
+Built by Codex (gpt-6-astra, workspace-write worktree, 33,772 tokens, report `ready`), diff read by the coordinator
+(self-review only: low/low). Coordinator checks on the landed tree: both greps empty; `check-count-claims.sh .` 11 PASS,
+0 FAIL; `run-count-claims-fixtures.sh` all green; seeded wrong counts on CLAUDE.md and overview.md each FAIL tmpl-core
+by name and were restored under `git hash-object`. TD-327 and TD-337 are flipped to resolved by the coordinator next.
+consequence · T2 · behaviour:material · governance:high
+consequence · T3 · behaviour:material · governance:high
+review · T2 · scoped-reviewer · behaviour:material · governance:high
+review · T3 · scoped-reviewer · behaviour:material · governance:high
+review · T4 · scoped-reviewer · behaviour:material · governance:high
+consequence · T5 · behaviour:low · governance:low
+
+### 2026-12-20 | progress | T3 done (TASK-750, 38e9a4e0), T2 done (TASK-749, d4ee3881)
+Both built by Codex (gpt-6-astra, workspace-write worktrees; T2 43,700 tokens, report `blocked` only on box 3, which is
+the coordinator's run by design; T3 44,383 tokens, `ready`). Joint Codex review of T2, T3 and T4 (20,377 tokens): T2 and
+T3 CLEAR, no findings. T3's box 3 ticked as waived by the owner's G2 ruling (L-344). T2's box 3: one real attended draft
+check from the changed text on the follow-up harness draft (7,886 tokens, one round, altitude line, explicit model, both
+statements, `VERDICT: NOT CLEAR` on the draft's Negative box); its fixes go into the follow-up filed at close. D3 commit
+order: with T1 parked, CHANGELOG lines land in readiness order (T3, T2, T4) and T1's lands last; the coordinator is the
+file's only writer, so no conflict arises.
+
+### 2026-12-20 | progress | T5 done (TASK-752, 52260f6a): the hint is shadowed by a synced plugin
+/diagnose with the headless `initialize` loop: lean-flow's hint arrives intact; the bare name reaches the claude.ai-synced
+`lean-doc-generator:lean-doc-generator`, whose hint has no jobs. H1 confirmed, H2 and H4 falsified, H3 not established.
+No lean-flow change (owner ruling). Owner action: remove the synced plugin. The skill loaded from the 2.30.3 cache while
+prime ran 2.30.5 (content equal but for line endings): a Retro friction.
+
+### 2026-12-20 | progress | T4 done (TASK-751, b7c401db): a lane owns its sprint
+Codex review round 1 NOT CLEAR (one high: a boundary clear did not require a clean worktree; two mediums: the relaunch
+brief omitted id booking and permission mode, and the exit pass still ended in /handoff); one bounded retry fixed all
+three, round 2 CLEAR (5,054 tokens). Real rotation (`evidence/TASK-751/rotation-proof.md`): lane A primed and sent
+`boundary T1`, clean check, `claude stop`, lane B relaunched with no handoff path primed and named TASK-002. Real-input
+findings: `claude --bg` refuses an untrusted folder (worktrees of this repo are trusted); a `default`-mode lane stopped on
+the Skill permission popup until read-only tools were pre-allowed. Worktrees and the harness removed.
+
+### 2026-12-20 | progress | open questions at exit
+- T1 (TASK-748), parked: spend about 1.2 USD more on one rewording that puts the route rule on the G1 lead line (the
+  stop names the three routes on a repo with no task store; only a reply naming the one-off signs G1), proved with the
+  same 6-run harness? Recommended: yes. Unblock: the owner's answer. Held: TASK-748 in `in_progress/`, the mode-choice
+  edit uncommitted.
+
+### 2026-12-23 | progress | questions answered
+T1 · Retire the $1.20 wording trial. Owner approved one pass per case, six CLI invocations at most,
+no retries, US$2 total only with a hard cap. No publish authorization.
+
+### 2026-12-23 | scope-change | T1/TASK-748 · replace D1 and revisit the attended control
+The old route allowed a named headless pick. Both bare resumes committed in each proof round.
+Owner reconfirmed G1/G2 by popup before Plan edits. New untracked headless requests and resumes
+must use tracked intake even on an explicit pick. Bind attended to a live host question channel.
+Keep the interactive three choices. Add README.md to T1 for accurate host claims.
+The former negative waiver assumed unchanged attended logic. Keep that control open for verification.
+One fresh demo per case (initial request, bare resume, explicit one-off resume, attended control),
+including two resume setups. Any project write or commit during a headless case fails. No retries.
