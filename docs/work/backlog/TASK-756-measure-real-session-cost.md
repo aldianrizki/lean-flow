@@ -18,7 +18,7 @@ depends-on: [TASK-755]
 
 ## Why
 
-A smaller instruction file may shift cost into later reads or repairs.
+A smaller instruction file may shift cost into later reads or repairs. Measure the qualified R197 candidate without the held experiments. Use the baseline to confirm or revise the roadmap hypotheses before comparing variants.
 
 ## Done when
 

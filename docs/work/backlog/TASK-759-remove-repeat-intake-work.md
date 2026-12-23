@@ -22,7 +22,7 @@ Reducing owner effort is useful only if unresolved decisions stay visible.
 
 ## Done when
 
-- [ ] Compare clear and ambiguous requests plus a changed scope. Count repeated questions and record-writing time against the baseline. Target 50% fewer repeat questions and 30% less administrative time.
+- [ ] Compare clear and ambiguous requests plus a changed scope. Count repeated questions and record-writing time against the baseline. Test the hypotheses of 50% fewer repeat questions and 30% less administrative time after TASK-756.
 - [ ] Verify separate route, task and scope decisions, retained approval evidence, required sprint log lines, task ticks and rollup after resume.
 - [ ] Negative: A route selection cannot sign scope. A changed scope or unanswered prerequisite must still stop dependent work. Reject fewer prompts if decisions or evidence are lost.
 

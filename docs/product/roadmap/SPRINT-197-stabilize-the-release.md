@@ -29,7 +29,7 @@ Proposed backlog items, with acceptance checklists in the linked task files.
 ## Plan
 
 ### T7 — Review the local workflow changes against the approved behavior `[size: M · risk: high · class: decision · HITL · J2]`
-Layers: `skills/orchestrator/` · `skills/humanizer/` · `README.md` · `CHANGELOG.md` · `scripts/lib/prose-density-baseline.txt`
+Layers: `skills/orchestrator/SKILL.md` · `skills/orchestrator/references/mode-choice.md` · `README.md` · `CHANGELOG.md` · `docs/work/evidence/TASK-754/`
 Depends-on: none
 Cites: TASK-754
 

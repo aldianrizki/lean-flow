@@ -28,7 +28,7 @@ Review the routing candidate alone. Hold compression, design extraction, the com
 
 ## Touches
 
-`skills/orchestrator/` · `skills/humanizer/` · `README.md` · `CHANGELOG.md` · `scripts/lib/prose-density-baseline.txt`
+`skills/orchestrator/SKILL.md` · `skills/orchestrator/references/mode-choice.md` · `README.md` · `CHANGELOG.md` · `docs/work/evidence/TASK-754/`
 
 ## Assumes
 

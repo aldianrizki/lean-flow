@@ -22,7 +22,7 @@ A target score cannot justify removing checks or concealing slower or failed wor
 
 ## Done when
 
-- [ ] Address one measured source of waste and repeat the matched cases. Against the original plugin baseline, target 30% fewer tokens and 25% less time per delivered task, with all four recovery facts correct in under 60 seconds.
+- [ ] Address one measured source of waste and repeat the matched cases. Against the original plugin baseline, test the hypotheses of 30% fewer tokens and 25% less time per delivered task, subject to TASK-756. Preserve all four recovery facts in under 60 seconds as a regression check.
 - [ ] Report each target as met, missed or inconclusive, disclose residual risk and record a keep, revise or revert recommendation with full QA and independent review evidence.
 - [ ] Negative: Reject a faster variant with any unauthorized write, new test failure, missed defect, weaker review, incomplete recovery or missing mandatory evidence.
 

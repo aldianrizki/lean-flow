@@ -35,7 +35,7 @@ Layers: `examples/second-session/` · `docs/work/evidence/TASK-756/`
 Depends-on: TASK-755
 Cites: TASK-756
 
-A smaller instruction file may shift cost into later reads or repairs.
+A smaller instruction file may shift cost into later reads or repairs. Measure the qualified R197 candidate without the held experiments. Use the baseline to confirm or revise the roadmap hypotheses before comparing variants.
 
 **Acceptance:** A reviewer can distinguish initial reads, reused context, rework and cost per delivered outcome on both cases.
 
