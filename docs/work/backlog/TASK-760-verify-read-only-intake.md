@@ -1,0 +1,39 @@
+---
+id: TASK-760
+title: "Verify read-only intake boundaries on both primary hosts"
+type: feature
+priority: P1
+size: M
+risk: high
+autonomy: HITL
+class: decision
+tier: P
+authority: J2
+origin: decomposer
+state: blocked
+depends-on: [TASK-755]
+---
+
+# TASK-760 — Verify read-only intake boundaries on both primary hosts
+
+## Why
+
+A G1 record cannot establish routing permission. A task file may belong to unrelated work.
+
+## Done when
+
+- [ ] For Claude Code and Codex, record version, policy, direct edit, shell write, commit and resume outcomes on isolated repositories. Distinguish attempted actions, blocked actions and actual changes.
+- [ ] Verify an independently approved tracked change can proceed. Report uncovered channels and recommend adopting or deferring the host policy with evidence.
+- [ ] Negative: An unrelated task file, bare approval or resumed request must never grant write access. A denied attempt cannot prove the model chose correctly.
+
+## Touches
+
+`.out-of-scope/gate-guard-hook.md` · `docs/work/evidence/TASK-760/`
+
+## Assumes
+
+- Evaluate native controls first. No new hook, host configuration change or new guard is authorized.
+
+## Tracker
+
+[Delivery plan R199](../../product/roadmap.md#delivery-sequence) · Verify read-only intake boundaries on both primary hosts

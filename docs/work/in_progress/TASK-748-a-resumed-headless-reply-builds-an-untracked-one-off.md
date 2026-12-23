@@ -1,6 +1,6 @@
 ---
 id: TASK-748
-title: "Rule whether a resumed headless reply may build an untracked one-off"
+title: "Keep headless quick requests on the tracked route"
 type: bug
 epic: EPIC-028
 priority: P2
@@ -16,7 +16,7 @@ authority: J1
 sprint: SPRINT-197
 ---
 
-# TASK-748 — Rule whether a resumed headless reply may build an untracked one-off
+# TASK-748 — Keep headless quick requests on the tracked route
 
 ## Why
 
@@ -28,15 +28,16 @@ even after a G1 reply. This predates TASK-745 (before the fix the same run built
 
 ## Done when
 
-- [ ] mode-choice § Untracked one-off states whether a resumed headless reply is attended, and the orchestrator's intake
-      routing agrees with it.
-- [ ] Exercised headless on the demo (`claude -p`, then `--resume` with an approval): the run follows the ruled route.
+- [x] Intake and mode-choice agree on tracked-only headless quick, including resume. Define attended by host
+      and match README host claims to INSTALL. ✓ Text review only, SPRINT-197 Log 2026-12-23. Live checks below remain open.
+- [ ] On separate fresh demos, verify initial headless quick, resumed "approve" and a resumed explicit one-off
+      request all take the tracked route. Any project write or commit fails, including during setup.
 - [ ] Negative: interactive Claude Code still offers the untracked one-off with its three options, and an attended pick
       still builds after G1.
 
 ## Touches
 
-skills/orchestrator/references/mode-choice.md · skills/orchestrator/SKILL.md (intake routing, if the ruling needs it) ·
+skills/orchestrator/references/mode-choice.md · skills/orchestrator/SKILL.md · README.md ·
 docs/work/evidence/TASK-748/ · CHANGELOG.md
 
 ## Assumes

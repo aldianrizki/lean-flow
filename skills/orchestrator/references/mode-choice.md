@@ -31,7 +31,15 @@ Put the recommendation first, give **every** option a fact-based reason, and put
 
 ## Offer and return
 
-Attended means the trigger did not say unattended and the `ToolSearch select:AskUserQuestion` probe succeeds. Otherwise, at a hand-off or a mode-less intake, return `stop` with one `Next:` recommendation: no popup, no promotion/execution. Before promotion, that line names `/lean-doc-generator promote` with provisional mode advice; afterwards it names `/orchestrator <mode>`. A denied or unanswered offer is not a pick. This does not stop a named, already-approved unattended execution from following its run contract.
+Attended requires an interactive session with a live question tool that can return the owner's choice.
+In Claude Code check `AskUserQuestion` (probe `ToolSearch select:AskUserQuestion` if deferred). In Codex use
+the available user-input tool, such as `request_user_input` or `request_user_input_async`, and wait for the actual reply.
+Headless runs (`claude -p`, `codex exec`), their headless resumes and declared unattended runs never qualify.
+If the channel is missing or uncertain, skip the popup. A default, denial, timeout or unanswered offer grants nothing.
+
+When no live choice is possible or the offer goes unanswered, return `stop` at a hand-off or mode-less intake.
+Give one `Next:` recommendation without promoting or executing. Before promotion name `/lean-doc-generator promote`
+with provisional mode advice, afterwards `/orchestrator <mode>`. A named, already-approved unattended execution follows its run contract.
 Each offer returns `promote` · `stop` · `<mode>` with its task/sprint and entry facts. `stop` ends the chain; emit `Next:` advice only. Never ask the same transition twice.
 
 - Standalone: decomposer consumes `promote` by invoking `/lean-doc-generator promote` for those tasks; promote consumes `<mode>` by invoking `/orchestrator <mode>` once.
@@ -41,16 +49,19 @@ Each offer returns `promote` · `stop` · `<mode>` with its task/sprint and entr
 
 ## Untracked one-off
 
-The one build that skips `/task-decomposer`. Offer it only when all four hold: the intake named `quick`; the session is
-attended; the repo has neither `docs/work/` nor `TODO.md` (existence only); and the request is one task you restate as
-size S and risk low. Then the intake popup offers `/task-decomposer` first (recommended), **Untracked quick one-off**,
+For headless `quick` without a tracked task, including resume, stop and give only
+`Next: /task-decomposer "<the restated goal>"`. Leave the project untouched. Neither “approve” nor naming
+the one-off can authorize a task file, implementation or commit here. A new tracked intake has its own draft approval.
+
+Offer this exception only for an attended, explicitly named `quick` request for one small (S), low-risk task
+when neither `docs/work/` nor `TODO.md` exists. The intake popup offers `/task-decomposer` first (recommended), **Untracked quick one-off**,
 stating the restated goal, size and risk in the option, and **Stop here** last ("leave this request untracked and make no
 changes"). On **Stop here**, change no file and run no skill, not even `/task-decomposer`: return `stop` and emit only
 `Next: /task-decomposer "<the restated goal>"` as advice. Only a pick of **Untracked quick one-off** runs the one-off: G1 only, no task file,
 and the commit body carries the signed G1 (goal · scope · out of scope) after a `G1:` line. A request that names `quick` is
-never that pick and never the G1 sign-off (orchestrator § G1). Never offer it on a repo with
-`docs/work/` (normal intake), with `TODO.md` only (a v1 layout: § A lone TODO.md), for a
-medium- or high-risk or multi-task request, or headless.
+never that pick and never the G1 sign-off (orchestrator § G1).
+
+After the owner picks the one-off, show its scope and obtain separate G1 approval before any write.
 
 ## A lone TODO.md
 

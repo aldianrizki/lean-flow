@@ -2,7 +2,7 @@
 sprint: 197
 slug: less-friction-in-the-loop
 owner: Maintainer
-last_updated: 2026-12-19
+last_updated: 2026-12-23
 status: active
 gates_signed: G1,G2 @ d5760ce3
 plan_commit: dd12dc5d
@@ -37,15 +37,17 @@ medium TD rows · publishing (owner's say-so).
 
 ## Plan
 
-### T1 — Make a resumed headless reply pick the route `[size: S · risk: med · class: decision · HITL · J1]`
-Layers: `skills/orchestrator/references/mode-choice.md` · `skills/orchestrator/SKILL.md` · `docs/work/evidence/TASK-748/` · `CHANGELOG.md`
+### T1 — Keep headless quick requests on the tracked route `[size: S · risk: med · class: decision · HITL · J1]`
+Layers: `skills/orchestrator/references/mode-choice.md` · `skills/orchestrator/SKILL.md` · `docs/work/evidence/TASK-748/` · `CHANGELOG.md` · `README.md`
 Depends-on: none
 Cites: TASK-748 · D1 · L-345 · `docs/work/evidence/TASK-745/proof.md`
-A headless run stopped at G1 and, after a bare "approve" on `--resume`, built an untracked one-off that mode-choice
-offers only attended. The owner ruled that the reply must name a route (D1). The orchestrator file sits at its 140-line cap.
+A resumed approval built an untracked change. Separate scope approval from routing and identify live question
+channels for Claude Code and Codex. Limit README support claims to observed hosts.
 
-**Acceptance:** on the demo, headless `claude -p` stops at G1 listing the three routes; a resumed bare "approve" goes
-to `/task-decomposer` with no build, and a resumed reply naming a route takes that route.
+**Acceptance:** one fresh demo each for initial headless quick, resumed "approve", resumed explicit untracked pick,
+and attended quick. The first three use tracked intake with zero project writes or commits. The fourth offers three
+choices and builds the selected one-off only after G1. Six CLI invocations maximum including setup, no retries,
+US$2 total only with a hard cap. Verify README against INSTALL and both hosts' attended rules against D1.
 
 ### T2 — Route the intake draft check to the cross-model procedure in one hop `[size: S · risk: low · class: execution · AFK · J1]`
 Layers: `skills/task-decomposer/SKILL.md` · `skills/orchestrator/references/review-scoping.md` · `docs/work/evidence/TASK-749/` · `CHANGELOG.md`
@@ -103,8 +105,9 @@ GUIDE repeats a count no check reads, and TRY-IT still waits on a task that clos
 
 ## Decisions (pre-locked)
 
-- **D1** — TASK-748, owner ruling 2026-12-19, "reply must pick": the headless G1 stop lists the three routes; a resumed
-  reply counts only if it names one; a bare "approve" goes to `/task-decomposer`.
+- **D1** — TASK-748, owner reconfirmed 2026-12-23, superseding December 19. Headless quick without a task
+  always routes to `/task-decomposer`, even after an explicit untracked pick on resume. A scope approval grants
+  only scope. The one-off requires a live interactive choice followed by G1.
 - **D2** — TASK-751, owner rulings 2026-12-19: a lane is delegated a whole sprint; at a task boundary its context is
   cleared and it continues from the sprint record with no `/handoff`; only a fresh session runs `/prime`, and an adopted
   session that already primed skips it. No token saving is claimed (no baseline; out-of-scope re-measure).

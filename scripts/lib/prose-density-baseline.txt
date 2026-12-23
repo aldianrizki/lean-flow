@@ -40,7 +40,6 @@ skills/flow/SKILL.md 2
 skills/handoff/SKILL.md 1
 skills/insights/SKILL.md 1
 skills/lean-doc-generator/SKILL.md 11
-skills/orchestrator/SKILL.md 13
 skills/prototype/SKILL.md 1
 skills/refactor-advisor/SKILL.md 1
 skills/task-decomposer/SKILL.md 3
