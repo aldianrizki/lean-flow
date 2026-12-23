@@ -306,3 +306,8 @@ Keep the interactive three choices. Add README.md to T1 for accurate host claims
 The former negative waiver assumed unchanged attended logic. Keep that control open for verification.
 One fresh demo per case (initial request, bare resume, explicit one-off resume, attended control),
 including two resume setups. Any project write or commit during a headless case fails. No retries.
+
+### 2026-12-23 | progress | T1/TASK-748 · isolated routing candidate
+The candidate retains the original quick restatement and separate G1. Headless quick without a tracked task stops even on resume. See docs/work/evidence/TASK-748/host-check.md for the local feature observation.
+
+Zero trial invocations and US$0 spent. The [CLI reference](https://code.claude.com/docs/en/cli-reference) describes an estimated print-mode budget that can overshoot. The four cases await a hard cap and the scoped review remains open.

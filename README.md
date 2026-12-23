@@ -6,13 +6,14 @@ Know what you approved, what passed, and what's left when you reopen your coding
 
 Small fixes get your scope approval, the check that proves them and a local commit. Larger changes also get a
 design approval and a task record the next session picks up. Use one skill on its own, or let `/flow` run the whole
-loop. Works in Claude Code, Codex, and Antigravity, with skills-folder instructions for DeepSeek Harness and Deep Code CLI.
+loop. We tested the second-session demo in Claude Code and Codex. See [host status](INSTALL.md#host-status)
+for the steps tested, known failures and unverified hosts.
 
 </div>
 
 ## Quickstart
 
-**1. Install.** Paste this into Claude Code, Codex, Antigravity, DeepSeek Harness, or Deep Code CLI:
+**1. Install.** Paste this into Claude Code or Codex:
 
 ```text
 Install lean-flow from https://github.com/aldianriski/lean-flow by following its
@@ -37,8 +38,9 @@ only on your approval) or a standalone skill such as `/diagnose` or `/tdd`, whic
 It asks a few questions about the change and shows you the task it drafted. Type `approve` and it saves the
 task as one file, `docs/work/backlog/TASK-NNN-<slug>.md` (`TASK-001` in a repo with no tasks yet); choose
 **Build it now**. It then shows you the scope to sign (G1), makes the change, checks it and commits it locally.
-In a repo with no `docs/work/` and no `TODO.md`, for one low-risk change, it also offers to skip the task file;
-pick that and it records G1 in the commit instead.
+In an interactive session with a live choice prompt, you can skip the task file for one small, low-risk change
+in a repo with no `docs/work/` and no `TODO.md`. Choose that option, then approve the scope. The commit records G1.
+Headless `quick` without a tracked task stops and points to `/task-decomposer`, even on resume.
 
 **Try it.** [Run the second-session demo](examples/second-session/TRY-IT.md) with a small orders project.
 
