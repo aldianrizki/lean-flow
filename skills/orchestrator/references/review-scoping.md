@@ -218,14 +218,9 @@ the self-review floor:
 same reason: defaulting down is what produces the silent pass this routing exists to stop. Escalating a
 truly trivial diff costs one cheap `sonnet` pass; skipping a governance change costs the guarantee.
 
-**Record the classification structurally, at this lookup, before deciding what fires (TD-092).** This
-routing decision used to leave only one trace — the `review · Tn · <depth> · behaviour:… ·
-governance:…` line (night-run.md Part 4), and that line is written *only if a review then happens*.
-Every sprint this repository runs is attended, and an attended entry's classification otherwise lives
-in prose next to it — which `check-review-depth.sh` correctly refuses to match (a markdown corpus
-discusses its own formats; a substring scan over prose fails green, L-108). So append one more line to
-the Execution Log the moment this table is consulted for a task, independent of what depth is chosen —
-self-review, a scoped reviewer, or nothing dispatched at all:
+**Record the classification before choosing depth (TD-092).** Outside a sprint, include the decision
+and evidence in the task report without creating a sprint log. For a sprint member in any mode,
+immediately append this line to the sprint Execution Log, including for self-review:
 
 ```
 consequence · Tn · behaviour:low|material · governance:low|high
@@ -233,11 +228,9 @@ consequence · Tn · behaviour:low|material · governance:low|high
 
 Use the host's writer at this lookup, before choosing depth (lean-flow's own: `bun scripts/lib/record-line.ts consequence`); otherwise append the line above with both classifications explicit.
 
-This is the carrier `check-review-depth.sh`'s absence branch reads for attended entries — a task whose
-consequence is recorded here as `governance:high` or `behaviour:material` and never gets a matching
-`review ·` line FAILs named (`review-depth-governance-absent` / `review-depth-material-absent`),
-exactly as the unattended `Tn · <state> ·` rollup line already does for a night run. Always append it,
-even on the self-review floor — the low/low case is the control that proves the schema doesn't over-fire.
+For `governance:high` or `behaviour:material`, a missing matching `review ·` line fails
+`check-review-depth.sh` (`review-depth-governance-absent` or `review-depth-material-absent`).
+Keep the review result and the overnight rollup in their prescribed formats (night-run.md Part 4).
 
 Keep `/security-review` a **separate uncontaminated pass** — but only when there *is* a security
 surface. Folding it into a general review when there's no surface just burns tokens; running it in the

@@ -17,6 +17,8 @@ status: current
 ## Unreleased
 
 ### Changed
+- `quick` includes the goal in the scope prompt. Choosing a route still requires separate scope approval. Work outside a sprint records review evidence in the task report. Design and batch instructions load when those modes need them.
+- The inline commit editor skips the pattern catalogs for a single English subject with no body. It still checks facts and preserves prefixes and trailers. Messages with a body, mixed or Indonesian text, or unclear boundaries keep the full pass.
 - A lane now owns its whole sprint: at each task boundary, with a clean worktree and no held worker, park on a live worker or pending popup, the coordinator clears it and relaunches it from the sprint record, with no `/handoff`; `/handoff` stays for a stop mid-task. Only a fresh session runs `/prime`; an adopted session that already primed skips it (coordinator § 8, `/flow`, `/handoff`).
 
 ### Fixed

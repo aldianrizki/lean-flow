@@ -111,7 +111,7 @@ stage-skills each also run **standalone** (none require another); `/council` is 
 | **plan** | `/lean-doc-generator` | docs / ADRs / sprint promote + close (WHY & WHERE only) — **ships its own standard and 34 canonical doc templates (+2 non-core = 36 total)** |
 | | `/task-decomposer` | intent / ticket / PRD → `TASK-NNN` backlog entries (tracer-bullet slices; or a **fog-map** for foggy work too big to plan) |
 | | `/triage` | re-prioritise + state the backlog; route rejects to `.out-of-scope/`; file a reported bug as a `type: bug` work item |
-| **build** | `/orchestrator` | gate-driven execution — `quick` · `mvp` · `sprint-bulk` · `overnight` |
+| **build** | `/orchestrator` | `quick` combines the goal and scope in one approval. `mvp` and `sprint-bulk` add design approval. `overnight` executes a pre-approved plan. |
 | | `/prototype` | throwaway code to answer one design question (logic TUI / web UI variants / customer-review demo) |
 | | `/tdd` | build NEW behaviour test-first — vertical-slice red-green-refactor |
 | **maintain** | `/diagnose` | 6-phase systematic debugging with a regression test; writes the root cause, fix and regression test into the bug item |
@@ -120,7 +120,7 @@ stage-skills each also run **standalone** (none require another); `/council` is 
 | **continuity** | `/handoff` | compact the conversation → temp-dir doc for the next session |
 | **learn** | `/insights` | capture a friction → an `L-NNN` learning candidate anytime; bumps a match toward promotion, and marks a promoted rule's recurrence held or failed for promote to re-check |
 | **decide** | `/council` | opt-in — pressure-test a hard/ambiguous call via 5 advisors → a calibrated `verdict-<slug>.md` (pre-mortem · confidence+dissent · optional gated fact-verify) → feed an ADR (uses sub-agents) |
-| **write** | `/humanizer` | rewrite AI-sounding prose (pasted text or a named file) so it reads human without changing what it says; English and Indonesian catalogs; on request it audits first (numbered findings, only the picked ones change) or translates EN↔ID; honours an optional host glossary; other skills call it for docs, CHANGELOG entries, handoffs, commit messages and PR bodies |
+| **write** | `/humanizer` | Rewrite pasted text or files while preserving facts and host glossary terms. Request a numbered audit and choose which findings to fix, or translate English ↔ Indonesian. Other skills use it for docs, changelogs, handoffs, commits and PRs. A single English commit subject without a body gets a short inline edit. |
 | | `/diagram` | draw architecture, workflow, sequence, data flow, state or ERD as Mermaid plus an evidence table that ties every box and arrow to a source line, marked called, configured, proposed or unknown; read-only git only; standalone |
 
 The feed side is a pipeline: `/task-decomposer` (intake) → `/triage` (groom) → `/lean-doc-generator

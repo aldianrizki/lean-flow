@@ -2,6 +2,20 @@
 
 Loaded by `orchestrator/SKILL.md` steps 1–2 before execution and step 5 during the active sprint.
 
+## Ownership and sequencing
+
+At G2, map each shared file in `Layers:` to one owner and a commit order. Coordinate or sequence
+overlaps with other active streams. Never parallel-build a shared file. Stage shared changes per hunk
+(`git add -p` and inspect `git diff --cached`) to exclude other work.
+The coordinator owns the sprint, Files Changed, Log, member ticks and moves even when absent from
+`Layers:`. Workers return proposed entries and evidence to the coordinator.
+
+Before each wave run `dispatch.md` § Pre-dispatch preflight on the Plan (cycles, ownership, base ref
+against HEAD, wave rank). Halt on any failure and name it. Dispatch two or more ready, disjoint,
+independent units together in isolated worktrees (one `Agent(isolation:"worktree")` per task in one message,
+coordinator merge-back queue). For large groups see `/batch` and `/workflows`. Sequence shared or dependent
+units in ownership order. Build a lone unit inline unless another dispatch condition applies.
+
 ## Sweep
 
 1. **Open at batch G1.** Read every member's scope and `## Assumes` against the Plan. Collect scope-blocking
@@ -15,7 +29,7 @@ Loaded by `orchestrator/SKILL.md` steps 1–2 before execution and step 5 during
 3. **Ask by frontier round.** Settle factual questions and contradictions yourself first (`builder-check.md` step 3).
    Verify credentials/environment as capability facts — CLI logged in, host reachable, key present by name — using
    non-secret status evidence, never secret values or credential-file contents. An unavailable capability remains a
-   blocker; do not ask the owner to guess whether it works. Only intent questions go into AskUserQuestion popups,
+   blocker; do not ask the owner to guess whether it works. Only intent questions go into live host prompts (`mode-choice.md` § Offer and return),
    at most four questions each, with a recommended answer per question. Batch questions whose prerequisites are
    settled across members; dependent questions wait for their prerequisite answers in a later round. Repeat until
    no foreseeable question remains open for the retained members. No ask channel, denial or no answer leaves the
@@ -77,7 +91,7 @@ never turn one into a park to keep executing. Overnight retains `night-run.md` P
    dependent questions wait for their prerequisite answers in later rounds. Always append the ready frontier
    to the Execution Log as `### <date> | progress | open questions at exit` (write `none` if empty), before
    attempting `/handoff`. This digest survives a denied handoff or a temp file that later disappears.
-   - **Attended:** ask that frontier in one AskUserQuestion round (up to four questions per popup); send
+   - **Attended:** ask that frontier in one live host round (up to four questions per popup); send
      answers via `SendMessage` to the same held workers. Record the owner's answers under
      `### <date> | questions answered`, then re-check parks and resume authorized work. Ask dependents only
      once their prerequisites settle. Denial, missing channel or no answer leaves the work parked.
