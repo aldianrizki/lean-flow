@@ -19,8 +19,8 @@ evidence, and the final comparison no longer waits for outside developers. Until
 | Row | Usable outcome | Depends on | Acceptance evidence | Status | Covered by |
 |---|---|---|---|---|---|
 | R197 — [SPRINT-197](roadmap/SPRINT-197-stabilize-the-release.md) | Review and prove the local build | none | Routing proof 5 of 5, independent reviews, seeded check 4 of 4 | done | TASK-748, TASK-754 |
-| R198 — [SPRINT-198](roadmap/SPRINT-198-release-and-long-runs.md) | Release what is done and make long runs work | R197 | Release decision, a scratch queue run, stop records | planned | TASK-755, TASK-762 (TASK-767 in draft) |
-| R199 — [SPRINT-199](roadmap/SPRINT-199-prove-long-runs-on-project-l.md) | Prove long runs on real work | R198, project-l's current sprints closed | Trial report against the project-l baseline | planned | TASK-756 (TASK-768 in draft) |
+| R198 — [SPRINT-198](roadmap/SPRINT-198-release-and-long-runs.md) | Release what is done and make long runs work | R197 | Release decision, a scratch queue run, stop records | planned | TASK-755, TASK-767, TASK-769, TASK-762 |
+| R199 — [SPRINT-199](roadmap/SPRINT-199-prove-long-runs-on-project-l.md) | Prove long runs on real work | R198, project-l's current sprints closed | Trial report against the project-l baseline | planned | TASK-756, TASK-768 |
 | R200 — [SPRINT-200](roadmap/SPRINT-200-fix-the-biggest-waste.md) | Fix the biggest measured waste | R199 | Same measure before and after, controls preserved | planned | TASK-757, TASK-758, TASK-759 (chosen by R199's numbers) |
 | R201 — [SPRINT-201](roadmap/SPRINT-201-verify-execution-boundaries.md) | Keep authority bounded and recovery safe | R198 | Allowed and refused actions, replay records | planned | TASK-760, TASK-761 |
 | R202 — [SPRINT-202](roadmap/SPRINT-202-prove-delivery-improvements.md) | Assess delivery gains | R199, R200, R201 | Matched comparisons, independent review and a keep or revert decision | planned | TASK-765, TASK-766 |

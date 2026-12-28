@@ -43,7 +43,7 @@ model and job size are the first things to test.
 ## Members
 
 - [TASK-756 — Measure cost and quality for a fix and a resumed change](../../../docs/work/backlog/TASK-756-measure-real-session-cost.md)
-- TASK-768 — Trial the signed queue on project-l's next sprints (draft in review, no task file until the owner approves it)
+- [TASK-768 — Trial the signed queue on project-l's next sprints](../../../docs/work/backlog/TASK-768-trial-the-queue-on-project-l.md)
 
 ## Plan
 
@@ -57,10 +57,10 @@ A smaller instruction file may shift cost into later reads or repairs.
 **Acceptance:** A reviewer can distinguish initial reads, reused context, rework and cost per delivered outcome on both cases.
 
 ### T2 — Trial the signed queue on project-l's next sprints
-Depends-on: T1, TASK-767
-Cites: TASK-768 (draft)
+Depends-on: T1, TASK-767, TASK-769
+Cites: TASK-768
 
-**Acceptance:** set by the approved task.
+**Acceptance:** The report ends in keep, change or drop, with quality and cost per task compared to the baseline.
 
 ## Owner-action checklist
 

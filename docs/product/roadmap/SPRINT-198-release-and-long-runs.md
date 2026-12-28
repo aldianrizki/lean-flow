@@ -30,7 +30,8 @@ At close the Retro records met, missed or inconclusive, and that result sets the
 ## Members
 
 - [TASK-755 — Qualify the integrated release candidate](../../../docs/work/backlog/TASK-755-qualify-release-candidate.md)
-- TASK-767 — Run a signed queue of sprints in one session (draft in review, no task file until the owner approves it)
+- [TASK-767 — Run a signed queue of sprints in one session](../../../docs/work/backlog/TASK-767-run-a-signed-queue.md)
+- [TASK-769 — Keep the owner's standing rulings through a long run](../../../docs/work/backlog/TASK-769-keep-standing-rulings.md)
 - [TASK-762 — Verify overnight authority and stop behavior](../../../docs/work/backlog/TASK-762-verify-overnight-limits.md)
 
 ## Plan
@@ -46,11 +47,17 @@ The current smoke checks leave live routing and repository-wide quality unproven
 
 ### T2 — Run a signed queue of sprints in one session
 Depends-on: T1
-Cites: TASK-767 (draft)
+Cites: TASK-767
 
 The owner's project-l run finished about nine sprints while they were away. Lean-flow signs and runs one sprint at a time.
 
-**Acceptance:** set by the approved task.
+**Acceptance:** On a scratch project the second sprint closes, the first stays visibly open with its parked item, and nothing runs twice.
+
+### T4 — Keep the owner's standing rulings through a long run
+Depends-on: none
+Cites: TASK-769
+
+**Acceptance:** A ruling given before a compaction is followed after it by the session and one worker.
 
 ### T3 — Verify overnight authority and stop behavior `[size: M · risk: high · class: execution · HITL · J2]`
 Layers: `skills/orchestrator/references/night-run.md` · `skills/orchestrator/references/sprint-bulk-run.md` · `evals/`
@@ -63,7 +70,7 @@ A run may report success while leaving work incomplete.
 
 ## Owner-action checklist
 
-- [ ] Approve TASK-767, then promote. Publishing needs its own approval, once after T1 and again if T2 and T3 ship separately.
+- [ ] Sign scope and design at promote. Publishing needs its own approval, once after T1 and again if T2 and T3 ship separately.
 
 ## Decisions (pre-locked)
 
