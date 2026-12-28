@@ -12,6 +12,7 @@ authority: J2
 origin: decomposer
 state: blocked
 depends-on: [TASK-755]
+sprint: SPRINT-198
 ---
 
 # TASK-762 — Verify overnight authority and stop behavior

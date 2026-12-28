@@ -12,6 +12,7 @@ authority: J2
 origin: decomposer
 state: ready
 depends-on: [TASK-748, TASK-754]
+sprint: SPRINT-198
 ---
 
 # TASK-755 — Qualify the integrated release candidate

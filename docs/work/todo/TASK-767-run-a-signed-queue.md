@@ -12,6 +12,7 @@ authority: J2
 origin: decomposer
 state: blocked
 depends-on: [TASK-755]
+sprint: SPRINT-198
 ---
 
 # TASK-767 — Run a signed queue of sprints in one session

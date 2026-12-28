@@ -23,7 +23,7 @@ At close the Retro records met, missed or inconclusive, and that result sets the
 
 ## Scope
 
-**In** — The candidate below that SPRINT-199 shows to be the largest waste, or a new one if the numbers point elsewhere (for example worker model or job size).
+**In** — The candidate below that SPRINT-199 shows to be the largest waste, or a new one if the numbers point elsewhere (for example worker model or job size). Also trim the always-loaded files back to the size guide, with independent review (CLAUDE.md 82/80 lines, about 11,173/11,021 tokens).
 
 **Out** — Dropping mandatory evidence or running the direct CLI comparison early.
 

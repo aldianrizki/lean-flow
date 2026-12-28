@@ -9,6 +9,8 @@ update_trigger: Scope, dependencies or evidence change before promotion
 
 # SPRINT-198 — Release what is done and make long runs work
 
+> **Promoted 2026-12-28.** [Active Plan](../../sprint/SPRINT-198-release-and-long-runs.md). The text below is the earlier proposal, kept as history.
+
 > The finished fixes reach installed copies, and one approved queue of sprints can run without the owner standing by.
 
 [Roadmap R198](../roadmap.md#delivery-sequence) · Proposed sequence only. The owner reviews scope, file ownership and governance before promotion.
@@ -29,10 +31,10 @@ At close the Retro records met, missed or inconclusive, and that result sets the
 
 ## Members
 
-- [TASK-755 — Qualify the integrated release candidate](../../../docs/work/backlog/TASK-755-qualify-release-candidate.md)
-- [TASK-767 — Run a signed queue of sprints in one session](../../../docs/work/backlog/TASK-767-run-a-signed-queue.md)
-- [TASK-769 — Keep the owner's standing rulings through a long run](../../../docs/work/backlog/TASK-769-keep-standing-rulings.md)
-- [TASK-762 — Verify overnight authority and stop behavior](../../../docs/work/backlog/TASK-762-verify-overnight-limits.md)
+- [TASK-755 — Qualify the integrated release candidate](../../../docs/work/todo/TASK-755-qualify-release-candidate.md)
+- [TASK-767 — Run a signed queue of sprints in one session](../../../docs/work/todo/TASK-767-run-a-signed-queue.md)
+- [TASK-769 — Keep the owner's standing rulings through a long run](../../../docs/work/todo/TASK-769-keep-standing-rulings.md)
+- [TASK-762 — Verify overnight authority and stop behavior](../../../docs/work/todo/TASK-762-verify-overnight-limits.md)
 
 ## Plan
 

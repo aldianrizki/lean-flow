@@ -12,6 +12,7 @@ authority: J1
 origin: decomposer
 state: ready
 depends-on: []
+sprint: SPRINT-198
 ---
 
 # TASK-769 — Keep the owner's standing rulings through a long run

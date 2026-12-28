@@ -27,7 +27,7 @@ update_trigger: Scope, dependencies or evidence change before promotion
 Proposed backlog items, with acceptance checklists in the linked task files.
 
 - [TASK-754 — Review the local workflow changes against the approved behavior](../../../docs/work/done/TASK-754-review-local-workflow-changes.md)
-- [TASK-755 — Qualify the integrated release candidate](../../../docs/work/backlog/TASK-755-qualify-release-candidate.md)
+- [TASK-755 — Qualify the integrated release candidate](../../../docs/work/todo/TASK-755-qualify-release-candidate.md)
 
 ## Plan
 
