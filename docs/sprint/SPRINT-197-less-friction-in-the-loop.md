@@ -3,7 +3,7 @@ sprint: 197
 slug: less-friction-in-the-loop
 owner: Maintainer
 last_updated: 2026-12-28
-status: active
+status: closed
 gates_signed: G1,G2 @ d5760ce3 · T7 and T1 revision G1,G2 @ 2026-12-28
 plan_commit: dd12dc5d
 update_trigger: sprint execute/close events
@@ -111,7 +111,7 @@ unresolved material finding, and a fresh reader catches four seeded defects.
 
 ## Owner-action checklist
 
-- [ ] T1, T3, T4: approve the headless proof launches (Sonnet, about 0.2 USD a run) when each task's G2 sizes them.
+- [x] T1, T3, T4: approve the headless proof launches (Sonnet, about 0.2 USD a run) when each task's G2 sizes them.
 - [ ] After close and the release prep: publish per `docs/deployment/deployment-guide.md` § Release steps, on the
   owner's say-so only.
 
@@ -148,5 +148,38 @@ unresolved material finding, and a fresh reader catches four seeded defects.
 
 | File | Task | Change (WHY) | Risk | Test |
 |------|------|--------------|------|------|
+| `skills/orchestrator/SKILL.md` | T1, T7 | headless quick without a task always stops at intake; G2 and batch rules load on demand; one quick prompt | High | 5 of 5 headless calls; Claude reader clear; seeded check 4 of 4 |
+| `skills/orchestrator/references/design-gate.md` | T7 | new home of the G2 checklist, moved word for word | Med | clause comparison, final readers |
+| `skills/orchestrator/references/mode-choice.md` | T1, T7 | any host's live question tool counts as attended; headless and resumes never do | High | T1's proof, final readers |
+| `skills/orchestrator/references/` (sprint-bulk-run, review-scoping, dispatch, night-run) | T4, T7 | moved batch rules, reports outside a sprint, repaired pointers | Med | clause comparison, final readers |
+| `skills/humanizer/` | T7 | one English commit subject skips the pattern catalogs | Low | commit messages exercised in review round 2 |
+| `skills/orchestrator/references/coordinator.md` · `skills/flow/SKILL.md` · `skills/handoff/SKILL.md` | T4 | a lane is cleared at task boundaries without a handoff | Med | one real clear and relaunch |
+| `skills/task-decomposer/SKILL.md` | T2 | the draft check names the cross-model procedure and its round cap | Low | TASK-749 evidence |
+| `skills/lean-doc-generator/references/` (init, migration-map) | T3 | one-option questions become notes; backup commands shown first | Low | TASK-750 |
+| `.claude/` · `AGENTS.md` · `docs/QA.md` · `docs/deployment/` · `docs/development/setup.md` · `package.json` · `.gate-command` | T7 | this repo reviews text instead of running gate scripts | High | two independent readers |
+| `README.md` · `INSTALL.md` · `CHANGELOG.md` · `GUIDE.md` · `examples/second-session/TRY-IT.md` | T1, T6, T7 | claims match observed hosts and behaviour | Low | read |
 
 ## Retro
+
+**Retrieval check:** L-345 set T1's proof (check the route, not only that it built) and L-344 set the waiver of the attended box
+at G2. No contradiction with a prior learning or ADR.
+
+**Cost:** T1's proof was 5 calls at US$0.74 reported. T7 took four Codex rounds, two past the cap of two, each approved by the owner, and
+three seeded checks. Session token totals were not recorded. 7 members delivered.
+
+**Worked**
+- The seeded checks showed that review alone was not enough: two readers had cleared text that still lost conditions.
+- Restoring the original wording cut the diff from about 135 lines to 41, and a clause comparison could then list every change.
+- T1's proof ran on the exact committed skill text.
+
+**Friction**
+- Rewriting rules while moving them cost most of T7's rounds; each new reader found losses the others had missed (L-346).
+- The coordinator asked for approvals in plain text three times although the popup rule is in CLAUDE.md. The owner had to point it out.
+- TD-321, TD-324 and TD-325 were fixed on 2026-12-20 but stayed open in the ledger until this close.
+
+**Limits:** Codex did not review the fix for its last medium finding; a Claude reader cleared it. The interactive one-off was read, not run.
+
+**Pattern candidate:** L-346, count 1.
+
+**Buckets routed:** Shipped → CHANGELOG `## Unreleased`. Tech debt → TD-321, TD-324 and TD-325 resolved; none new. Follow-ups → a
+long-run trial is being drafted for the owner's approval, no file yet. Learnings → L-346.

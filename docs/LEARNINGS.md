@@ -151,6 +151,14 @@ A worker's nested `claude -p` can be refused by the host's classifier (SPRINT-16
 
 ---
 
+## L-346 [tags: process] [status: active]: **Move a rule word for word, then compare clause by clause; rewriting it during the move drops conditions that independent readers miss.** SPRINT-197 T7 split the orchestrator's entry file and shortened the rules on the way. Codex and a Claude reader cleared versions that had lost conditions, each new reader found more, and two seeded tests missed a planted qualifier. Rebuilding from the original wording, with approved changes as additions, let a plain comparison of 6,514 clauses list every difference; the next seeded test caught 4 of 4. Durable form: one change moves text and nothing else, a comparison shows it, and any shortening is its own reviewed change.
+- seen: 2026-12-28 (SPRINT-197 T7)
+- count: 1
+- promoted: no
+- related: L-223 · TASK-754
+
+---
+
 ## L-345 [tags: process] [status: active]: **A proof that an approved run still builds checks that it built, not that it built on a route the routing allows.** SPRINT-196 T1's negative box asked that an approved run still build and commit, and the `--resume` "approve" continuation did, test-first and committed. Codex's review then saw what the proof did not ask: the headless run had built an untracked quick one-off, which mode-choice offers only in an attended session. Durable form: an approval-continuation proof names the route it should take and checks the run took it (TASK-748).
 - seen: 2026-12-15 (SPRINT-196 T1, Codex review M3)
 - count: 1

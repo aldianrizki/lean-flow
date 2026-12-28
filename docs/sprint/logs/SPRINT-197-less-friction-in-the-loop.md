@@ -496,3 +496,6 @@ T1: 5 of 5 headless calls stayed on the tracked route, no writes or commits, US$
 review · T1 · scoped-reviewer · behaviour:material · governance:high
 T7 and T1 boxes ticked with evidence. Commit order: review policy, skill text, T1, then the records. The roadmap files, TASK-755 to
 TASK-766, `LEAN-FLOW-REVIEW.md` and the gate-guard note stay uncommitted (group D, parked).
+
+### 2026-12-28 | close | 7 members done; Retro in the sprint file
+Closed on the owner's approval, archive included. No release and no push.
