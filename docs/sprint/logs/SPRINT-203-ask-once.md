@@ -34,3 +34,9 @@ flow updated; planned queue sprints included; log and Plan still archived in one
 The field can now name G1 alone, so its other readers were traced. `skills/lean-doc-generator/templates/SPRINT.md.template` described only the full form, and
 `skills/orchestrator/references/night-run.md` must refuse to launch on G1 alone. Both are sprint-start instructions, inside the scope the owner approved ("across the promote, close, orchestrator, queue and flow
 instructions"), and no Done when changes.
+
+### 2026-12-29 | progress | T1 text built, tested and reviewed; the popup target is missed
+review · T1 · Codex · behaviour:material · governance:high
+Review of 87585cc3: four findings, all fixed: a recorded G1 is kept while G2 waits; no-git promotion records only signed gates; the mode advice reads the draft plan; delegated promote raises no second offer.
+Nine paid runs, US$2.31 (`docs/work/evidence/TASK-759/results.md`). Separate answers, refusals and headless parking pass. The 50% target is missed: the old text used fewer popups because one answer signed the
+checklist, G1 and G2 together and the close asked in chat. No box is ticked until the owner rules on the target.

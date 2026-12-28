@@ -67,8 +67,8 @@ Unattended → no round: promote parks as the lifecycle section says.
    `promote` entry carrying the signed governance checklist, then commit the stamp + sprint file + that log as `sprint(N): plan locked`, then record **that commit's sha** as
    `plan_commit:` — the first commit in which both the Plan and the stamped members exist.
    **With no git** there is no commit: write each member's `## Done when` verbatim into the `promote` entry
-   (one block per member, headed by its TASK id) and set `plan_commit: none (no git)`; sign the batch gates
-   as `gates_signed: G1,G2 @ <YYYY-MM-DD>`. § Without git.
+   (one block per member, headed by its TASK id) and set `plan_commit: none (no git)`; record signed
+   gates by date, `gates_signed: G1 @ <YYYY-MM-DD>` until G2 is signed (§ One start round). § Without git.
 
 5. **Hand over after promotion succeeds** — return the `<mode>` / `stop` chosen in the start round; never ask it again. Its options come from `orchestrator/references/mode-choice.md` (entry facts, recommendation, attended probe), recommended first with reasons and **Stop here** last. An explicitly named mode skips this chooser. Standalone invokes `/orchestrator <mode>` once; under flow/orchestrator, return to that caller to invoke it. Stop keeps the sprint promoted and ends the chain, nothing run. Unattended/headless → one `Next:` recommendation only, no execution. On the delegated path the worker returns `ready` after step 4; its coordinator owns step 5.
 
@@ -232,7 +232,7 @@ approved text is a **snapshot in the `promote` entry** and every git step takes 
   step 4 above (tick state, the ` ✓ <evidence>` tail, line endings ignored). A difference needs a
   `scope-change` entry naming the id that comes **after** the `promote` entry — in an append-only log,
   entry order stands in for commit order. A task that joins later needs its own entry and snapshot.
-- **Sign-off and close.** `gates_signed: G1,G2 @ <YYYY-MM-DD>`; at close, `close_commit: none (no git) ·
+- **Sign-off and close.** `gates_signed:` with the signed gates only, `@ <YYYY-MM-DD>`; at close, `close_commit: none (no git) ·
   closed <YYYY-MM-DD>`, and the archive moves and the `docs/sprint/INDEX.md` line carry the same date.
 
 No conformance rule reads the snapshot yet; `S9.PLANFROZEN` reports "history unavailable" and names it.
