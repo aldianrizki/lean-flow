@@ -100,7 +100,8 @@ is `[x]`, not when its last sprint closes. Retention → STANDARD §11. **Activa
 The active sprint is its own file — `docs/sprint/SPRINT-NNN-<slug>.md` from `templates/SPRINT.md.template`.
 `docs/work/backlog/` is the Backlog **pool**; the sprint file is the **active** plan + Retro, and the Execution Log is its uncapped sibling `docs/sprint/logs/SPRINT-NNN-<slug>.md` (ADR-014).
 Optional **streams**: a multi-stream repo runs one active sprint *per stream* (`stream:` frontmatter ·
-one `status: active` sprint per stream); single-stream repos omit it — unchanged.
+one `status: active` sprint per stream); single-stream repos omit it — unchanged. A **queue** the owner asks to sign together promotes 2–3 sprints
+in one sitting, the first `active`, the rest `planned` → `references/sprint-by-reference.md` § Promoting a queue.
 
 | User says… | Do |
 |---|---|

@@ -1,6 +1,7 @@
 # Sprint-bulk — sweep and runtime
 
 Loaded by `orchestrator/SKILL.md` steps 1–3 before execution and step 5 during the active sprint.
+Several signed sprints back to back (`queue:` in the sprint frontmatter) → `sprint-queue.md` adds the rules between them.
 
 ## Ownership and sequencing
 

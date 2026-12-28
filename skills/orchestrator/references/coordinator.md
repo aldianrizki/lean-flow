@@ -115,6 +115,7 @@ continues from the sprint record: the sprint file, its Execution Log and the mem
 context size, so the ceiling is the mid-task guard: 200k is the coordinator's and owner's target, read from a lane's
 transcript usage or the owner's status line. The host overrides it with a CONTEXT line `lane-context-ceiling: <tokens>`
 or in the lane brief. Never stop, clear or rotate a lane mid-step; a task never waits on a rotation.
+A session running a signed queue is not cleared or rotated: it continues after compaction (`sprint-queue.md`).
 
 - **Boundary clear (default, no `/handoff`).** The lane appends a member's `progress` entry and commits it, with the member's
   work or right after it, so nothing is left uncommitted; then it sends `boundary <Tn>`. The coordinator clears it only when runnable work remains, the lane's worktree is clean
