@@ -672,11 +672,11 @@ SPRINT-172 made the error both ways. T3's first draft judged 9 must-FAIL fixture
 
 ---
 
-## L-285 [tags: tooling] [status: active]: **A scratch development arm needs what a measured arm has: its snapshot is the research copy it runs on, and `inventory.json` sits beside it. Run a no-spend preflight before the paid batch.** SPRINT-160's first three development batches failed before any trial started: an arm JSON written with single backslashes, a scratch arms folder without the `inventory.json` that supplies the session model, and a snapshot naming the frozen A2 copy while `run-dev.ts` passes the research copy (a measured run refuses any repo other than the arm's snapshot). The last one showed only as `infra:harness-crash` with no message. A short preflight (load the arm, `freezePreflight`, `verifyPin`) named it and printed `PREFLIGHT-OK` before the paid launch.
+## L-285 [tags: tooling] [status: promoted]: **A scratch development arm needs what a measured arm has: its snapshot is the research copy it runs on, and `inventory.json` sits beside it. Run a no-spend preflight before the paid batch.** SPRINT-160's first three development batches failed before any trial started: an arm JSON written with single backslashes, a scratch arms folder without the `inventory.json` that supplies the session model, and a snapshot naming the frozen A2 copy while `run-dev.ts` passes the research copy (a measured run refuses any repo other than the arm's snapshot). The last one showed only as `infra:harness-crash` with no message. A short preflight (load the arm, `freezePreflight`, `verifyPin`) named it and printed `PREFLIGHT-OK` before the paid launch.
 - seen: 2026-11-02 (SPRINT-160 T1/T2 development batch: three launches, no spend)
 - seen: 2026-12-28 (SPRINT-200 T3 and T4: two patches failed to apply on line endings and three paid runs, about US$0.87, measured unchanged text)
 - count: 2
-- promoted: no
+- promoted: yes → `docs/QA.md` § Paid test runs · disposition: move-to-reference — paid trials here start from that file
 - related: L-284 · TD-289
 
 ---

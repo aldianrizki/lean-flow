@@ -10,7 +10,7 @@ class: decision
 tier: P
 authority: J2
 origin: decomposer
-state: blocked
+state: ready
 depends-on: [TASK-755]
 ---
 

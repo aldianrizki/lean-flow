@@ -1,6 +1,6 @@
 ---
 owner: Maintainer
-last_updated: 2026-12-24
+last_updated: 2026-12-28
 update_trigger: Review or release evidence requirements change
 status: current
 ---
@@ -43,6 +43,11 @@ can guide editing. They cannot block acceptance by themselves. Preserve scope an
 Keep required live observations separate, including installed behavior, recovery and zero-write cases.
 Missing required evidence, an unresolved material defect or an outstanding owner decision keeps the
 release on hold. A review never grants permission to spend, publish or run a paid trial.
+
+## Paid test runs
+
+Before a paid batch, check at no cost that each intended difference between the runs is present, each planted state is really in the fixture, and each limit fits the
+longest expected run. If one check fails, do not start the batch. Passing them authorizes neither spending nor scripts.
 
 <details>
 <summary>Historical mechanical checks retained for reference only. Do not run these commands.</summary>
