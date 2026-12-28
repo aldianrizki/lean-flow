@@ -21,6 +21,8 @@ Indonesian and mixed Indonesian-English text also uses `references/patterns-id.m
 Not for: code, data, config or logs · writing something new from scratch · text written before
 30 Nov 2022 (not AI-written).
 
+Called by another skill on prose it generated → read `references/embedded.md` before any catalog; it says which catalogs the pass reads.
+
 ## Procedure
 
 1. **Read the catalog in full.** Read `references/patterns-en.md` end to end (first line to last, no offset), then `references/patterns-lf.md` the same way, before touching the
@@ -107,7 +109,7 @@ modes never translate, even for mixed-language text; without such a request, cle
 **Embedded.** When another skill runs this pass on prose it generated, follow
 `references/embedded.md`: the caller supplies the text, a voice sample and a format; the pass runs in
 a child sub-agent (inline fallback) and returns only the final text. A commit message is the exception:
-the caller humanizes it inline, with the catalogs read once per session. The host doc is the voice
+the caller humanizes it inline, with the catalogs read once per session, except a lone English subject line, which needs none. The host doc is the voice
 sample, so its house style survives. A failed pass writes the original text and never blocks. Embedded mode never runs Audit, since it cannot ask.
 
 ## Rules

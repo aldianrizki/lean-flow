@@ -31,7 +31,7 @@ Put the recommendation first, give **every** option a fact-based reason, and put
 
 ## Offer and return
 
-Attended means the trigger did not say unattended and the `ToolSearch select:AskUserQuestion` probe succeeds. Otherwise, at a hand-off or a mode-less intake, return `stop` with one `Next:` recommendation: no popup, no promotion/execution. Before promotion, that line names `/lean-doc-generator promote` with provisional mode advice; afterwards it names `/orchestrator <mode>`. A denied or unanswered offer is not a pick. This does not stop a named, already-approved unattended execution from following its run contract.
+Attended means the trigger did not say unattended and the `ToolSearch select:AskUserQuestion` probe succeeds. On a host without AskUserQuestion, its own live question tool that returns the owner's actual reply (in Codex, `request_user_input` or `request_user_input_async`) replaces the probe only; a trigger that said unattended still rules it out. Headless runs (`claude -p`, `codex exec`) and their resumes never qualify, and an uncertain channel counts as missing. Otherwise, at a hand-off or a mode-less intake, return `stop` with one `Next:` recommendation: no popup, no promotion/execution. Before promotion, that line names `/lean-doc-generator promote` with provisional mode advice; afterwards it names `/orchestrator <mode>`. A denied, defaulted, timed-out or unanswered offer is not a pick. This does not stop a named, already-approved unattended execution from following its run contract.
 Each offer returns `promote` · `stop` · `<mode>` with its task/sprint and entry facts. `stop` ends the chain; emit `Next:` advice only. Never ask the same transition twice.
 
 - Standalone: decomposer consumes `promote` by invoking `/lean-doc-generator promote` for those tasks; promote consumes `<mode>` by invoking `/orchestrator <mode>` once.
@@ -51,6 +51,10 @@ and the commit body carries the signed G1 (goal · scope · out of scope) after 
 never that pick and never the G1 sign-off (orchestrator § G1). Never offer it on a repo with
 `docs/work/` (normal intake), with `TODO.md` only (a v1 layout: § A lone TODO.md), for a
 medium- or high-risk or multi-task request, or headless.
+
+The pick chooses the route only: show the scope and get a separate G1 approval before any write. For headless `quick` with no
+tracked task, resumes included, leave the project untouched and emit only `Next: /task-decomposer "<the restated goal>"`;
+neither "approve" nor naming the one-off authorizes a task file, an implementation or a commit there.
 
 ## A lone TODO.md
 

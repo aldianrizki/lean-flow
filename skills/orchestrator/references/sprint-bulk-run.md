@@ -1,6 +1,13 @@
 # Sprint-bulk — sweep and runtime
 
-Loaded by `orchestrator/SKILL.md` steps 1–2 before execution and step 5 during the active sprint.
+Loaded by `orchestrator/SKILL.md` steps 1–3 before execution and step 5 during the active sprint.
+
+## Ownership and sequencing
+
+`references/` paths resolve from the orchestrator skill directory.
+
+- **Batch G2** — one design pass; **map shared-file ownership** (every file touched by >1 task → single owner + commit order, before the first task) and note cross-task file overlaps — and **cross-stream** ones: files shared with another stream's active sprint → coordinate or sequence, never parallel-build; at commit, stage shared files per-hunk (`git add -p` + verify `git diff --cached`) — a plain `git add <shared>` stages another task/stream's WIP into your commit (contaminates at the commit phase, not just merge — promoted rule); **finish the pre-run sweep** (`references/sprint-bulk-run.md` § Sweep) — every foreseeable question asked before the first dispatch; a batch sign-off never waves an open assumption through. **The map is built from `Layers:`, so it cannot see files no task declares** — the sprint file (§ Files Changed), its Execution Log, and every member file's ticks and `git mv` transitions are written across tasks and owned by the **coordinator**, never assigned to one; a dispatched agent returns its Log entry and evidence in its report instead of writing them (SPRINT-063 produced two copies of one Log → `references/dispatch.md` § Worktree dispatch protocol).
+- **Sequence** — **run the pre-dispatch preflight first** (cycle · shared-file ownership · base-ref-vs-HEAD · wave rank, all derived from each task's `### Tn`/`Layers:`/`Depends-on:`); any FAIL halts the wave with its named finding, never a bare fail. Then from the G2 overlap map decide per task: **two or more ready units with no shared file and no dependency between them → dispatch in PARALLEL, worktree-isolated** (one `Agent(isolation:"worktree")` per task, one message; coordinator merge-back queue) · **a lone ready unit, or shared/dependent → SEQUENTIAL, inline in the session unless another admitted condition applies** (ownership order); large fan-out → `/batch` · `/workflows`. Protocol + queue + rules → `references/dispatch.md`.
 
 ## Sweep
 

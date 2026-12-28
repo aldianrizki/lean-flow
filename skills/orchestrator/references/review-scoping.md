@@ -121,7 +121,7 @@ revise message**, takes the revised diff, and re-runs the same scoped reviewer o
   whichever reviewer ran — append `review · Tn · <depth> · behaviour:… · governance:…` to the Execution Log
   (night-run.md Part 4). An external reviewer (e.g. a Codex review loop, or any reviewer outside Claude's
   built-ins) records as `scoped-reviewer`. A review that lives only in prose is not a record, and the
-  absence check refuses it. Use the host's review writer where provided (lean-flow's own: `bun scripts/lib/record-line.ts review`); otherwise append the line above with both classifications explicit.
+  absence check refuses it. Outside a sprint there is no Log: the task report carries the same result and its evidence, and no sprint log is created. Use the host's review writer where provided (lean-flow's own: `bun scripts/lib/record-line.ts review`); otherwise append the line above with both classifications explicit.
 
 Guarded by a retained must-FAIL fixture (`evals/fixtures/revise-loop/`, L-058 · TD-012): the planted
 violation must surface as the named worst finding on its axis, and an inadequate fix must end at the
@@ -225,7 +225,7 @@ Every sprint this repository runs is attended, and an attended entry's classific
 in prose next to it — which `check-review-depth.sh` correctly refuses to match (a markdown corpus
 discusses its own formats; a substring scan over prose fails green, L-108). So append one more line to
 the Execution Log the moment this table is consulted for a task, independent of what depth is chosen —
-self-review, a scoped reviewer, or nothing dispatched at all:
+self-review, a scoped reviewer, or nothing dispatched at all (outside a sprint, in the task report instead):
 
 ```
 consequence · Tn · behaviour:low|material · governance:low|high
@@ -317,7 +317,7 @@ remains a judgment tick, and says so.
 **Naming a method is not the same as reaching the criterion.** A named check that never examines its
 subject passes green and proves nothing — and *unreachable* is indistinguishable from *satisfied* by
 anyone reading the tick afterwards. So G2 asks four questions of every mechanical `Verify:`, not one:
-**EXISTS · RUNS · REACHES · PROVES** (`SKILL.md` § G2). A method whose scope excludes the claimed target
+**EXISTS · RUNS · REACHES · PROVES** (`design-gate.md`). A method whose scope excludes the claimed target
 is recorded as **not-valid-proof**, never accepted; and where nothing mechanical reaches it, the
 criterion stays a judgment tick that says so — manufacturing a checker to make a criterion *look*
 mechanical is the failure this rule names, not its remedy. EXISTS and REACHES are pre-screened by
@@ -328,9 +328,10 @@ When the diff **touches tests**, the test-quality standard (`skills/tdd/referenc
 the floor to raise — the 12-point checklist + the 70/20/10 pyramid — plus a **regression gate**: the
 tests match the task's risk tier and ALL existing tests still pass (zero regressions) before it ticks done.
 
-## Self-review checklist (the trivial-diff floor)
+## Self-review checklist (the low-impact floor)
 
-For doc-only / delete-only / trivial diffs this is enough — no agent pass. It is also the floor under every heavier pass:
+Enough on its own only when behaviour and governance are both low (skip table above), whatever the file type: a doc-only or
+delete-only diff that changes a rule, approval or gate still needs its reviewer. It is also the floor under every heavier pass:
 - [ ] Does the diff do exactly what the goal stated — nothing more?
 - [ ] Edge cases / error paths handled?
 - [ ] No secret, debug print, or commented-out block left behind?

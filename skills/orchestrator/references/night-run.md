@@ -70,7 +70,7 @@ grant).
 **A class is declared, never inferred** — same discipline as the mode signal above. A task carrying
 no J-class is **J2**, not J0: the default is the safe end, because an undeclared class is an unasked
 question, and Part 0's invariant is that an unasked question is a BLOCK. Declaring is the promote/G2
-job (`orchestrator/SKILL.md` § G2); reading it is the run's.
+job (`design-gate.md`); reading it is the run's.
 
 **A declared `J2` and pre-flight item 3 (Part 1) are the same rule read at two different moments —
 not one permitted because the other exists (TD-109, ruled STRICT).** The `J2` row's "parks" behaviour
