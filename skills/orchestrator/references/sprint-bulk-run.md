@@ -111,6 +111,9 @@ never turn one into a park to keep executing. Overnight retains `night-run.md` P
 - **Where.** Otherwise, a lasting ruling ("always", "from now on", or confirmed as lasting) → one line in the host's CONTEXT
   (`.claude/CONTEXT.md`, else `CONTEXT.md` or its equivalent). A ruling for this sprint, or one whose reach the owner did not say →
   a `D<n>` line in the sprint's § Decisions, and in a queue also in every remaining sprint's unless the owner named only this one. Give the date and the owner's words. No sprint and no CONTEXT → the task file.
+  The host refuses the CONTEXT write (Claude Code protects `.claude/`) → never retry it through a shell command or another tool. Record it as
+  a `D<n>` line in every open and remaining sprint, naming the CONTEXT line it adds or replaces, and give the owner the exact line to paste
+  at the next question round. Until then that `D<n>` line wins over CONTEXT.
 - **Read it back.** After a compaction, a resume or a new session, open both files again before the next task; a compaction summary is not a
   reading of them, and the file wins over what you remember. Quote each ruling that affects a worker's files in its brief, taken from the file (`dispatch.md`).
 - A ruling never signs a gate, widens a signed scope or lifts a limit by itself; those keep their own approvals.

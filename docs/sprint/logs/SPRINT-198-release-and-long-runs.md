@@ -115,3 +115,12 @@ consequence · T5 · behaviour: low · governance: none → self-review plus a r
 Owner by popup: "Publish now (Recommended)". Built from a branch on v2.31.0 so no queue text shipped: `dist` 22d8ad33, `main` a8ef54e6, tag and
 GitHub release v2.31.1. Clean install from the new address: 2.31.1, 16 skills, identical to `dist`. Rollback target v2.31.0. Open with the owner:
 reserving the old account name on GitHub, without a `lean-flow` repository in it.
+
+consequence · T2 · behaviour: high · governance: material → two independent readers plus live runs
+consequence · T3 · behaviour: high · governance: material → two independent readers plus live runs
+consequence · T4 · behaviour: low · governance: none → controlled samples, no text change needed
+
+### 2026-12-28 | progress | T2, T3 and T4 done
+Evidence: `docs/work/evidence/TASK-767/proof.md`, including what is not proven. Three review rounds, the third by owner approval; Codex's last two findings were fixed with its
+own wording and not reviewed again. A host that protects `.claude/` can refuse a CONTEXT write; the rule now says where the ruling goes instead.
+Reported Claude spend about US$11.0 of 15, plus an estimated US$1.2 for four killed starts.
