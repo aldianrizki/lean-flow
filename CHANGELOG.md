@@ -14,6 +14,13 @@ status: current
 
 ---
 
+## Unreleased
+
+### Added
+- A ruling you give during a run is written to the host's CONTEXT (lasting) or the sprint's Decisions (this sprint) before work relies on it, read again after a compaction, and quoted to the workers it affects. Suggestions are never saved as rulings, and a newer ruling replaces the old one.
+
+---
+
 ## v2.31.0 — approvals and reviews that follow the work (2026-12-28)
 
 **MINOR**: workflow behavior changes; no new skill, the roster stays at 16, and the standard stays spec 0.22.0. A lane keeps its

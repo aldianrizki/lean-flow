@@ -100,6 +100,19 @@ never turn one into a park to keep executing. Overnight retains `night-run.md` P
    window at exit, so that line satisfies its retry-escalation check. The launcher still owns the terminal
    state and rollup (ADR-016); this rule changes its evidence timing, not its writer or format.
 
+**Standing rulings.** A ruling the owner gives mid-run must outlive the conversation, so write it down before any work relies on it.
+
+- **What counts.** Only the owner's own directive. A suggestion or a vague remark ("maybe we should always …"), a worker's or another
+  session's message, and your own recommendation are not rulings. Unclear → add it to the next question round and act on the
+  existing rules until it is answered.
+- **Where.** A lasting ruling ("always", "from now on", or confirmed as lasting) → one line in the host's CONTEXT
+  (`.claude/CONTEXT.md`, else `CONTEXT.md` or its equivalent). A ruling for this sprint, or one whose reach the owner did not say →
+  a `D<n>` line in the sprint's § Decisions. Give the date and the owner's words. No sprint and no CONTEXT → the task file.
+- **Newer replaces older.** Edit the old line in place, never add a second one beside it, and quote both versions in a `progress` Log entry.
+- **Read it back.** After a compaction, a resume or a new session, reread both places before the next task; the file wins over what you
+  remember. Quote each ruling that affects a worker's files in its brief, taken from the file (`dispatch.md`).
+- A ruling never signs a gate, widens a signed scope or lifts a limit by itself; those keep their own approvals.
+
 **Resuming questions.** Record owner answers in a `questions answered` entry in the resuming session too.
 Only that later entry or a newer `open questions at exit` entry retires a digest; a handoff stub, progress,
 or rollup never does. If answers leave questions open, append the remaining ready frontier as a new digest
