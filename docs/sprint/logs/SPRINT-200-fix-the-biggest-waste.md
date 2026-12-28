@@ -25,3 +25,47 @@ Promote governance checklist, signed by the owner:
 Composition: TASK-756 became `ready` because TASK-755 is done. TASK-771, 757 and 758 stay `blocked` and join with their only blocker, TASK-756.
 Draft reviewed by Codex: R1 eight findings, all fixed; R2 CLEAR.
 G1 and G2 are not signed; `gates_signed` is omitted.
+
+### 2026-12-28 | progress | batch G1 and G2 designs drafted, corrected after the builder check; unsigned
+**G1.** Done when each of the three changes has a keep or reject decision backed by matched runs on v2.32.0. Sizes: all M. Out: TASK-759, project-l, saved settings,
+release. All four tasks came through intake, so the scope check is one confirm, plus the scope change below.
+
+**Common.** Claude Code print mode, Sonnet 5.6, medium effort, the plugin loaded from an exported copy of v2.32.0 or of one variant, never from this checkout.
+Each run has its own scratch project, a budget limit and a kept transcript. A run that ends without a reported cost is charged its full limit. Protocol and answer
+keys are committed before the first run they grade. Reports keep the older protocol's counts: owner prompts, rework, checks not run, failed attempts, and cost
+divided by finished cases. The owner's G1/G2 answer for this sprint also authorizes the edits, commits and sign-offs that the frozen prompts state inside those scratch projects,
+and nothing outside them. The scratch projects carry real tests where a case needs them; no QA script of this repository runs.
+
+- **T1.** On v2.32.0, two runs each: the fix, the resume set (cold, warm, compacted) and the review of both fixtures. The fix case becomes a signed member of an
+  active scratch sprint, because an unattended run refuses backlog work. The review uses one neutral brief for both arms, without the old "read everything" order.
+  Report new input, cache writes, cache reads, output, time and dollars per call and per finished case. A reader checks them against files, diff and key.
+- **T2.** Extend the scratch queue from SPRINT-198 with more small sprints and no injected kills. One calibration run shows where a window really compacts and what
+  remains after it. Then freeze the window, the workload and the expected final state of every member, park and ruling. The workload must take the automatic arm at least
+  20k tokens past the chosen window without compacting, and leave at least ten calls of work after the early arm compacts. Two pairs, order swapped.
+  Each run is graded against the key itself, not against its partner: a broken ruling, lost park or repeated finished work in any early run rejects the change, and a run that
+  misses the final state does not count as cheaper. Instructions change only when both early runs pass and cost less. The new text tells the owner to start with
+  `--autocompact <size>` for that session, says a host without the option keeps its own default, warns that `/autocompact <size>` saves the size to user settings, and labels
+  any size that was not tested as an estimate.
+- **T3.** Apply `9600524e`'s diff to a v2.32.0 copy and give it the same neutral brief, twice on each fixture. Two more cases have a favorable earlier review and an
+  unchanged diff: one with a changed decision, one with a changed direct dependency; both must reopen the review. The fixtures have no tests, and the brief says so. Keep the change
+  only if every planted defect is found in both runs, the clean sibling is cleared in both, both axes and the retry limit are stated, and input falls.
+- **T4.** Apply `b2a9dc1f`'s diff to a v2.32.0 copy and repeat the resume set twice. Then, in one warm session, change one thing at a time and grade each answer alone: an instruction,
+  a member's folder, a new question, an older handoff that contradicts a later answer, and a timed-out write. Prime must write nothing. A separate authorized
+  `/orchestrator` step must then read the write's target back before any retry. `orchestrator/SKILL.md` skips CONTEXT when prime loaded it "this session"; the variant also limits
+  that to no change or compaction since. Report cold, warm and compacted savings separately against 30%.
+
+**Order.** T1, then T2, then T3 and T4 together. No two tasks change the same skill file; the CHANGELOG line belongs to the coordinator at close.
+**Review.** Each kept text change gets one independent review by a reader who did not write it.
+
+builder-check · T1 · changed: scratch sprint member for the fix, old counts kept, wrong baseline claim corrected
+builder-check · T2 · changed: workload and end state frozen after calibration, absolute grading, unknown cost charged in full, host fallback
+builder-check · T3 · changed: one neutral brief for both arms, dependency-only case added
+builder-check · T4 · changed: one change at a time, reconcile step added, orchestrator's CONTEXT rule covered
+
+### 2026-12-28 | scope-change | T1, T2, T3 and T4: test window, budget split and one wrong baseline claim; unsigned until G2
+1. **T2, TASK-771.** The task names a 100k window. A window compacts below its nominal size (a 400k one at about 367k), and a fresh session here starts near 47k, so 100k may
+   leave too little room. The calibration run picks the smallest window from 100k to 150k with at least 30k of working room. TASK-771's 100k wording becomes "the calibrated window".
+2. **Budget, same US$15 in total.** T1 US$2 · T2 US$9.50 (calibration US$0.50, at most US$2.25 a run) · T3 US$1.25 · T4 US$1.75 · reserve US$0.50. A part that runs out ends as inconclusive.
+3. **T1 and T3, correction.** The Plan says the older reviews missed one of two planted defects. They found both ("found route-as-approval on line 4 and omitted dependency invalidation on
+   line 5", TASK-756 observations at `b245c296`). The coordinator misread it. The acceptance rule stays: every planted defect found and the clean sibling cleared.
+Impact: no new files, tasks or total spend. The Plan and TASK-771 are edited only after the owner signs.
