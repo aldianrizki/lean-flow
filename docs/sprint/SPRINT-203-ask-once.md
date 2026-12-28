@@ -4,7 +4,8 @@ slug: ask-once
 owner: Maintainer
 last_updated: 2026-12-29
 status: active
-plan_commit: pending
+plan_commit: ee4f276a
+gates_signed: G1,G2 @ ee4f276a
 update_trigger: sprint execute/close events
 ---
 
