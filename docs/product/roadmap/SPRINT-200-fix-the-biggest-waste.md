@@ -3,7 +3,7 @@ sprint: 200
 slug: fix-the-biggest-waste
 owner: Maintainer
 last_updated: 2026-12-28
-status: planned
+status: active
 update_trigger: Scope, dependencies or evidence change before promotion
 ---
 
@@ -11,7 +11,7 @@ update_trigger: Scope, dependencies or evidence change before promotion
 
 > Long runs, reviews and session starts cost fewer tokens, with the same approvals, findings and recovery.
 
-[Roadmap R200](../roadmap.md#delivery-sequence) · Proposed sequence only. The owner reviews scope, file ownership and governance before promotion.
+[Roadmap R200](../roadmap.md#delivery-sequence) · Promoted on 2026-12-28; the live plan is [the sprint file](../../sprint/SPRINT-200-fix-the-biggest-waste.md).
 
 ## Goal and measure
 
@@ -36,10 +36,10 @@ settings, worker model and job size, and any release.
 
 ## Members
 
-- [TASK-756 — Measure cost and quality for a fix and a resumed change](../../../docs/work/backlog/TASK-756-measure-real-session-cost.md)
-- [TASK-771 — Keep long sessions small without losing work](../../../docs/work/backlog/TASK-771-keep-long-sessions-small.md)
-- [TASK-757 — Reduce repeated review reads without losing findings](../../../docs/work/backlog/TASK-757-trim-review-context.md)
-- [TASK-758 — Reuse valid context without losing resume state](../../../docs/work/backlog/TASK-758-reuse-fresh-session-context.md)
+- [TASK-756 — Measure cost and quality for a fix and a resumed change](../../../docs/work/todo/TASK-756-measure-real-session-cost.md)
+- [TASK-771 — Keep long sessions small without losing work](../../../docs/work/todo/TASK-771-keep-long-sessions-small.md)
+- [TASK-757 — Reduce repeated review reads without losing findings](../../../docs/work/todo/TASK-757-trim-review-context.md)
+- [TASK-758 — Reuse valid context without losing resume state](../../../docs/work/todo/TASK-758-reuse-fresh-session-context.md)
 
 ## Plan
 

@@ -13,7 +13,7 @@ A developer can finish a small fix and resume work on an interrupted feature wit
 
 ## Delivery sequence
 
-[SPRINT-198](../sprint/archive/SPRINT-198-release-and-long-runs.md) closed on 2026-12-28; SPRINT-200 is next. Long runs like the owner's project-l session are the main
+[SPRINT-198](../sprint/archive/SPRINT-198-release-and-long-runs.md) closed on 2026-12-28; [SPRINT-200](../sprint/SPRINT-200-fix-the-biggest-waste.md) is active. Long runs like the owner's project-l session are the main
 evidence, and the final comparison no longer waits for outside developers. The owner moved the cost sprint ahead of SPRINT-199 the same day, because project-l is still running. Until promotion, every row is for planning only.
 
 | Row | Usable outcome | Depends on | Acceptance evidence | Status | Covered by |
@@ -21,7 +21,7 @@ evidence, and the final comparison no longer waits for outside developers. The o
 | R197 — [SPRINT-197](roadmap/SPRINT-197-stabilize-the-release.md) | Review and prove the local build | none | Routing proof 5 of 5, independent reviews, seeded check 4 of 4 | done | TASK-748, TASK-754 |
 | R198 — [SPRINT-198](roadmap/SPRINT-198-release-and-long-runs.md) | Release what is done and make long runs work | R197 | Release decision, a scratch queue run, stop records | done | TASK-755, TASK-767, TASK-769, TASK-762, TASK-770 |
 | R199 — [SPRINT-199](roadmap/SPRINT-199-prove-long-runs-on-project-l.md) | Prove long runs on real work | R200, project-l's current sprints closed | Trial report against the project-l baseline | planned | TASK-768 |
-| R200 — [SPRINT-200](roadmap/SPRINT-200-fix-the-biggest-waste.md) | Fix the biggest measured waste | R198 | Same measure before and after, controls preserved | planned | TASK-756, TASK-771, TASK-757, TASK-758 |
+| R200 — [SPRINT-200](roadmap/SPRINT-200-fix-the-biggest-waste.md) | Fix the biggest measured waste | R198 | Same measure before and after, controls preserved | active | TASK-756, TASK-771, TASK-757, TASK-758 |
 | R201 — [SPRINT-201](roadmap/SPRINT-201-verify-execution-boundaries.md) | Keep authority bounded and recovery safe | R198 | Allowed and refused actions, replay records | planned | TASK-760, TASK-761 |
 | R202 — [SPRINT-202](roadmap/SPRINT-202-prove-delivery-improvements.md) | Assess delivery gains | R199, R200, R201 | Matched comparisons, independent review and a keep or revert decision | planned | TASK-765, TASK-766 |
 | L1 — [Later](roadmap/later-observe-independent-use.md) | Test independent use | A published release, willing participants | Three completions and day-seven evidence | planned | TASK-763, TASK-764 |
