@@ -89,8 +89,10 @@ without re-scanning them; migrate's own Detect → Plan → approval still runs.
   existing text. **Absent** — create it from its template; coding-standards only when the repo has code (init's
   row).
 - **Standards adopted** — keep an existing section verbatim and do not ask again, even if checks are undecided.
-  Otherwise reuse init's Standards question and the citation rule below; a standard still without checks
-  reads `checks: not decided yet (owner, migrate)`, with the citation on `checks` itself.
+  Otherwise reuse init's Standards question and the citation rule below. For a standard named without
+  checks, re-ask once as a free-text question in the message, not a popup. Wait for the owner's answer;
+  if they answer without checks, write `checks: not decided yet (owner, migrate)`, with the citation on
+  `checks` itself. Never default `checks:`.
 - **Heading match** ignores case and a trailing ` [CUSTOMIZE]`. Except for Standards adopted, a target section whose body is only template
   placeholders or a `Not decided yet (owner, …)` line is present-but-unfilled: the pass may fill it, asking that
   topic again. If another section in the same file already
@@ -106,18 +108,24 @@ without re-scanning them; migrate's own Detect → Plan → approval still runs.
 - **Own home** — an existing section elsewhere that overlaps (e.g. a stack list in `CONTEXT.md`) stays
   untouched; propose a **consolidate** plan item, not applied in this pass.
 - **Rounds** — the business and conventions rounds run after the plan is approved (no tier popup); ask only
-  what nothing settles. Headless is unchanged: park with the plan; nothing is written.
+  what nothing settles. Follow init step 3's **Question rules** for single-answer notes and their
+  `(default, not asked)` citations. Headless is unchanged: park with the plan; nothing is written.
 - **Suggestions** — reuse init step 3's **Suggested option**, including its reviewer, slot and headless rules,
   for open business topics, conventions questions and Standards where it fires; First milestone stays init-only.
 - **Report** — every profile topic (Stack, Conventions and optional Standards adopted included), labelled with exactly one of
-  `settled (<source>)` · `asked (answered)` · `asked (not decided yet)` · `skipped (none)` for standards declined, in those words.
-  Standards adopted whose every named standard lacks checks is `asked (not decided yet)`.
+  `settled (<source>)` · `default (not asked)` · `asked (answered)` · `asked (not decided yet)` ·
+  `skipped (none)` for standards declined, in those words. Checks re-asks stay `asked (answered)` or
+  `asked (not decided yet)`; Standards adopted whose every named standard lacks checks after the owner's
+  answer is `asked (not decided yet)`.
 
 ## Preserve inventory (backup before Apply, compared after each action)
 
-**Backup point first.** In a git repo the working tree must be clean: ask the owner to commit first, never
-commit for them. Without git, copy every inventory item to a backup folder **outside** the repo and report
-its path.
+**Backup point first.** In a git repo the working tree must be clean. Before asking the owner to commit,
+show these exact commands in the message: `git status --short` (inspect), `git add <paths>` then
+`git commit -m "<message>"` (make it clean), and `git status --short` again (empty output means clean).
+Then ask the owner to commit first; never commit for them. Do not suggest `git stash`: it changes the
+tree the inventory hashes. Without git, copy every inventory item to a backup folder **outside** the repo
+and report its path.
 
 **Record** on every run that applies anything (no Apply → no inventory), before the first write, item → sha256, and write that list to a file **outside** the repo
 (report its path) so a second party can recompute. Hash input: LF line endings, trailing whitespace stripped

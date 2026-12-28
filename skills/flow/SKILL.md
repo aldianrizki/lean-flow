@@ -41,7 +41,7 @@ members are its `## Members` paths ∪ every task file stamped `sprint: SPRINT-N
    Preserve `promote` / `stop` / `<mode>` across delegated stages per `orchestrator/references/mode-choice.md`; flow alone invokes the next stage. Stop at either offer ends this invocation; quick/mvp returns after its one member, without silently re-entering Build.
    A `type: bug` item builds through `/diagnose`, which writes its root cause, fix and regression test into it.
 5. **Close** — every member of the active sprint in `docs/work/done/` or `cancel/` → `/lean-doc-generator close` (Retro → §10 buckets), then **`/release-patch` (PATCH) for a fixes-only sprint · MINOR by hand for a feature sprint**.
-6. **Continuity** — stopping mid-loop or context past ~200k (or the host's `lane-context-ceiling:`) at a task boundary → `/handoff`, so the next `/flow` resumes cleanly; with a coordinator, follow `orchestrator/references/coordinator.md` § 8 Lane rotation.
+6. **Continuity** — stopping mid-task or context past ~200k (or the host's `lane-context-ceiling:`) → `/handoff`, so the next `/flow` resumes cleanly; a lane at a task boundary is cleared, not handed off, and continues from the sprint record (`orchestrator/references/coordinator.md` § 8 Lane rotation).
 
 **Pin the target with `/goal`** — set a `/goal` to the active task/sprint's DoD so the conducted run
 keeps driving across turns until it's verifiably met; clear it at close. That's the native engine

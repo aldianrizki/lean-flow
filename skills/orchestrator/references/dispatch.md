@@ -786,11 +786,8 @@ at the repo root — its first non-blank, non-`#` line is the command, run from 
 **Why rung 4 exists, and why it is last.** The first three read artifacts a repo keeps for other
 reasons, which is what makes them trustworthy — nobody writes a `package.json` to satisfy this pass.
 But all three can miss on a repo that genuinely has a gate, and then the discovery order reports *no
-gate* about a repo that runs one on every commit. That is not hypothetical: **lean-flow itself is such
-a repo** — no package manifest, no `Makefile`, no `justfile`, no CI workflow, while lean-flow's own `sh
-scripts/qa-check.sh` gates every commit. Until SPRINT-082 this file claimed lean-flow "dogfoods this as
-`sh scripts/qa-check.sh`", which was true of the repository and false of the procedure: the command
-existed and the discovery order could not reach it (ADR-033). Rung 4 is last because a declaration is
+gate* about a repo that runs one on every commit. lean-flow was once such
+a repo: its gate script ran on every commit and the first three rungs could not reach it (ADR-033). Rung 4 is last because a declaration is
 the weakest evidence here — it is written *for* this pass and can go stale against a repo that later
 grows a real manifest, so anything discoverable wins over it.
 
