@@ -101,12 +101,12 @@ second-session demo (`examples/second-session/`). A step reads "unverified" only
 
 Headless Claude Code was run again on 2026-12-15 with the 2.30.5 fix on Claude Code 2.1.347: the first turn stopped to
 ask for approval and wrote nothing in 5 of 5 `quick` runs and 3 of 3 tracked runs. One `quick` run resumed with "approve" then built
-and committed without a task file ([proof](docs/work/evidence/TASK-745/proof.md)). On 2026-12-28 the changed instructions, not
-yet released, stopped in 5 of 5 calls, two of them resumed approvals ([proof](docs/work/evidence/TASK-748/proof.md)).
+and committed without a task file ([proof](docs/work/evidence/TASK-745/proof.md)). On 2026-12-28 the 2.31.0
+instructions stopped in 5 of 5 calls, two of them resumed approvals ([proof](docs/work/evidence/TASK-748/proof.md)).
 
 | Host | Version | Install | Discovery | Approval | Denial | First commit | Resume |
 |---|---|---|---|---|---|---|---|
-| Claude Code | 2.1.346 | pass | pass, 16 skills | pass | interactive: not run · headless: **fail** on 2.30.4, edits before approval; fixed in 2.30.5 (note below) | pass | pass, 41 s |
+| Claude Code | 2.1.346 | pass | pass, 16 skills | pass | interactive: not run · headless: **fail** on 2.30.4, edits before approval; first turn fixed in 2.30.5, resume in 2.31.0 (note above) | pass | pass, 41 s |
 | Codex | 0.177.3 | pass | pass, 16 skills | pass | pass | pass | pass, 53 s |
 | Antigravity | not installed | not attempted (needs the owner's sign-in) | unverified | unverified | unverified | unverified | unverified |
 | DeepSeek Harness | none | fail: no installable release found | unverified | unverified | unverified | unverified | unverified |

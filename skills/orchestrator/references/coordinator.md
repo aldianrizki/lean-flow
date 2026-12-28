@@ -39,8 +39,8 @@ A lane brief carries:
 - an **inventory of uncommitted state** in that worktree (or "clean");
 - **gate status**: each gate (G1, G2) either `signed by record @<sha>`, or `unsigned`, in which case the brief says
   "take your G1/G2 to the owner as a popup in your own session";
-- the **sprint delegation**: the lane owns the whole sprint; after each member's commit and its `progress` entry it sends
-  `boundary <Tn>`, and the coordinator clears it (§ 8) with no `/handoff`;
+- the **sprint delegation**: the lane owns the whole sprint; it commits each member's `progress` entry with or right after the
+  member's work, then sends `boundary <Tn>`, and the coordinator clears it (§ 8) with no `/handoff`;
 - ceiling `<n>` (default 200k), the mid-task guard: past it mid-task, write `/handoff` and send 'rotate me `<handoff path>`'.
 - the **reply requested** (what the lane sends back, and when);
 - the **work rule**: routine work inline in the lane; dispatch only on `dispatch.md` § Route by classification's admitted
@@ -116,10 +116,12 @@ context size, so the ceiling is the mid-task guard: 200k is the coordinator's an
 transcript usage or the owner's status line. The host overrides it with a CONTEXT line `lane-context-ceiling: <tokens>`
 or in the lane brief. Never stop, clear or rotate a lane mid-step; a task never waits on a rotation.
 
-- **Boundary clear (default, no `/handoff`).** After the lane commits a member and appends its `progress` entry, it
-  sends `boundary <Tn>`. The coordinator clears it only when runnable work remains, the lane's worktree is clean
+- **Boundary clear (default, no `/handoff`).** The lane appends a member's `progress` entry and commits it, with the member's
+  work or right after it, so nothing is left uncommitted; then it sends `boundary <Tn>`. The coordinator clears it only when runnable work remains, the lane's worktree is clean
   (`git status --porcelain` prints nothing), no dispatched worker is in flight or held, no park waits on a live worker
-  and no owner popup of the lane's is pending; otherwise the lane takes the mid-task route below. With no runnable work
+  and no owner popup of the lane's is pending. If any of these fails, do not clear, stop or hand off: the lane keeps working
+  and sends `boundary <Tn>` again at its next task boundary, or once the blocking worker or popup is settled. Only a lane
+  past the ceiling takes the mid-task route below. With no runnable work
   left, the lane runs the exit pass of `sprint-bulk-run.md` § Runtime step 5 instead, `/handoff` included.
   Route (CLI-version-dependent; Claude Code 2.1.353): `claude stop <id>`, then, in the lane's worktree,
   `claude --bg "<continue brief>" --name <lane> --permission-mode <the lane's mode>`. The continue brief cites every § 2
@@ -128,8 +130,8 @@ or in the lane brief. Never stop, clear or rotate a lane mid-step; a task never 
   fresh lane runs `/prime`, reads the sprint file and Log, and takes the first open member in Plan order that is not
   parked. An owner-run lane sends the owner one line instead: `/clear`,
   then `/prime` and "continue SPRINT-NNN".
-- **Mid-task rotation (`/handoff`).** Past the ceiling mid-task, with a held worker, a pending owner popup or uncommitted
-  state, the lane writes `/handoff` and sends "rotate me `<path>`"; the coordinator, which can see the usage, may also
+- **Mid-task rotation (`/handoff`).** Only a lane past the ceiling. It first lets its in-flight workers return and its pending
+  owner popup be answered, then records any held worker, open park and uncommitted state: it writes `/handoff` and sends "rotate me `<path>`"; the coordinator, which can see the usage, may also
   rotate a lane above the target once its current coherent step is done. Route: `claude stop <id>` then
   `claude --bg "<brief + handoff path>" --name <lane> --permission-mode <the lane's mode> --add-dir <the handoff's directory>`.
   The fresh lane runs `/prime`, reads the handoff, and reports; the coordinator logs the new id and name.

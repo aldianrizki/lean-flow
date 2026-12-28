@@ -35,11 +35,12 @@ only on your approval) or a standalone skill such as `/diagnose` or `/tdd`, whic
 /lean-flow:orchestrator quick "Export the CSV header even when there are no orders. Keep nonempty output unchanged. Show the failing test first."
 ```
 
-It asks a few questions about the change and shows you the task it drafted. Type `approve` and it saves the
+In a repo with no `docs/work/` and no `TODO.md`, it first asks whether to track the change, make it as an untracked
+one-off, or stop. If you track it, it asks a few questions about the change and shows you the task it drafted. Type `approve` and it saves the
 task as one file, `docs/work/backlog/TASK-NNN-<slug>.md` (`TASK-001` in a repo with no tasks yet); choose
 **Build it now**. It then shows you the scope to sign (G1), makes the change, checks it and commits it locally.
-In an interactive session with a live choice prompt, you can skip the task file for one small, low-risk change
-in a repo with no `docs/work/` and no `TODO.md`. Choose that option, then approve the scope. The commit records G1.
+The untracked one-off skips the task file for one small, low-risk change and needs an interactive session with a live
+choice prompt. Choose it, then approve the scope. The commit records G1.
 Headless `quick` without a tracked task stops and points to `/task-decomposer`, even on resume.
 
 **Try it.** [Run the second-session demo](examples/second-session/TRY-IT.md) with a small orders project.
