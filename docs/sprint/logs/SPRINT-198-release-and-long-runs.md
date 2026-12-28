@@ -89,3 +89,11 @@ change is covered.
 ### 2026-12-28 | scope-change | T3 Layers gain sprint-queue.md
 What: the signed design puts the queue rules in one new on-demand reference. Impact: one Layers path added to T3, no
 Done-when change. G2: signed with the design above.
+
+consequence · T1 · behaviour: high · governance: material → two independent readers plus installed runs
+
+### 2026-12-28 | progress | T1 done: v2.31.0 qualified, owner ruled release and publish
+Owner popup answers: "Release and publish now (Recommended)", covering the distribution builder, pushes of `dist` then `main`, the v2.31.0 tag
+and GitHub release, and a fresh-install check, with rollback target v2.30.5; and "Remove the name first (Recommended)": the trial
+project's name was replaced by `project-l` in the unpushed commits, so their shas differ from any recorded outside this repository.
+The shipped files were identical before and after. Evidence: `docs/work/evidence/TASK-755/proof.md`. Claude spend so far about US$3.89 of 15.
