@@ -24,8 +24,8 @@ registers that name and creates the same repository, an install could fetch thei
 
 ## Done when
 
-- [ ] Manifests, README, INSTALL, GUIDE, the demo and the setup guide name `aldianrizki/lean-flow`, and a fresh marketplace add and install from that address works.
-- [ ] Negative: history (old changelog entries, closed evidence, archives) stays as written, and no version number changes here.
+- [x] Manifests, README, INSTALL, GUIDE, the demo and the setup guide name `aldianrizki/lean-flow`, and a fresh marketplace add and install from that address works. ✓ v2.31.1 published at a8ef54e6; clean install from the new address gave 2.31.1, 16 skills, identical to dist 22d8ad33
+- [x] Negative: history (old changelog entries, closed evidence, archives) stays as written, and no version number changes here. ✓ archives, old changelog entries and evidence untouched; the version moved only in the separate v2.31.1 patch commit the owner approved
 
 ## Touches
 

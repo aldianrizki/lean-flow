@@ -20,8 +20,14 @@ status: current
 - Sign 2 or 3 sprints together and one session runs them back to back. Between sprints it verifies, gets an independent review and rechecks the next design. A sprint with a parked decision stays open while an independent one continues. While you are away it asks nothing; questions wait for the end or your next message. It never pushes, publishes or signs a gate (`orchestrator/references/sprint-queue.md`).
 - A ruling you give during a run is written to the host's CONTEXT (lasting) or the sprint's Decisions (this sprint) before work relies on it, read again after a compaction, and quoted to the workers it affects. Suggestions are never saved as rulings, and a newer ruling replaces the old one.
 
+---
+
+## v2.31.1 — the repository's new address (2026-12-28)
+
+**PATCH**: no skill or workflow change.
+
 ### Fixed
-- The plugin files, README and install guides use the repository's new address, `aldianrizki/lean-flow` (TASK-770). Root cause: the GitHub account was renamed and only the redirect kept installs working. If you installed from the old address, remove and re-add the marketplace.
+- The plugin files, README and install guides use the repository's new address, `aldianrizki/lean-flow` (TASK-770). Root cause: the GitHub account was renamed and only GitHub's redirect kept installs working. If you installed from the old address, remove the marketplace, add it again from the new address and reinstall.
 
 ---
 

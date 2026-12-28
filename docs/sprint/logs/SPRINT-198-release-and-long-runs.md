@@ -108,3 +108,10 @@ passages changed since the second.
 By popup: "I reserve it, you ship a patch (Recommended)": the owner reserves the old account name; v2.31.1 carries only the address fix and is
 published after a separate approval. "Merge it into the resume line (Recommended)": the separate exit line for a dead session was skipped in two
 live runs, so the `resumed` line now carries the reason and the counts, confirmed by one more run.
+
+consequence · T5 · behaviour: low · governance: none → self-review plus a real install
+
+### 2026-12-28 | progress | T5 done: v2.31.1 published
+Owner by popup: "Publish now (Recommended)". Built from a branch on v2.31.0 so no queue text shipped: `dist` 22d8ad33, `main` a8ef54e6, tag and
+GitHub release v2.31.1. Clean install from the new address: 2.31.1, 16 skills, identical to `dist`. Rollback target v2.31.0. Open with the owner:
+reserving the old account name on GitHub, without a `lean-flow` repository in it.
