@@ -1,6 +1,6 @@
 # Sprint queue — several signed sprints in one session
 
-Read when the owner asks to run several sprints back to back, or when the active sprint's frontmatter carries `queue:`.
+Read when the owner asks to run several sprints back to back, or when an active or planned sprint's frontmatter carries `queue:`.
 A queue is `sprint-bulk` repeated over 2–3 sprints the owner signed together. `sprint-bulk-run.md`, `dispatch.md` and
 `review-scoping.md` still apply inside each sprint; this file adds what happens at signing, between sprints and at a stop.
 
@@ -29,7 +29,7 @@ A declared `J2` member may sit in a queued sprint. It parks unless the owner is 
 With more than one queued sprint open, work on the first in queue order that has runnable work. Skip one that has only parked work. Never ask.
 
 A `planned` sprint may start only when all three hold: every sprint in its `queue-needs:` is `closed` (a waiting or held one is not); its
-`Layers:` share no file with an unfinished or parked task of any active sprint; and at least one of its tasks is not parked. Check every waiting sprint again at each sprint boundary, in queue order.
+`Layers:` share no file with an unfinished or parked task of any active sprint; and at least one of its tasks is not parked. A queue that stopped between sprints has none active: recheck the first sprint that may start (steps 5 and 6 below), then run it. Check every waiting sprint again at each sprint boundary, in queue order.
 A signed queue is the only case in which one stream has more than one active sprint.
 
 ## The run
@@ -69,8 +69,8 @@ A queue continues after compaction; it does not hand off at the 200k mark. A com
 
 1. Open the files again: the queue fields, the last Log entries, the open parks, and the standing rulings in the host's CONTEXT and each open
    sprint's § Decisions. A compaction summary is not a reading of them, and a ruling may have changed since. Log
-   `resumed · after <compaction | the recorded exit state> · N of M · rulings read from <files>`. If the earlier session left no exit line, write
-   `USER_STOP` when the owner stopped it, otherwise `HARD_FAILURE`. `N of M` is counted from the files. Then quote the rulings that apply in every later brief and in every message that resumes a worker.
+   `resumed · after <compaction | the recorded exit state> · N of M · rulings read from <files>`. If no exit line is newer than the last work
+   entry in the Log, write `USER_STOP` when the owner stopped it, otherwise `HARD_FAILURE`. `N of M` is counted from the files. Then quote the rulings that apply in every later brief and in every message that resumes a worker.
 2. List the actual worktrees and branches, and settle each logged worker in this order:
    - already merged → record it and move on;
    - still running → leave it alone and wait for its report;
