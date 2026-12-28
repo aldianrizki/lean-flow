@@ -151,6 +151,14 @@ A worker's nested `claude -p` can be refused by the host's classifier (SPRINT-16
 
 ---
 
+## L-347 [tags: process] [status: active]: **When agents skip a separate record twice, put its content in a line they already write; clearer wording for the extra record does not help.** SPRINT-198 T3 asked a resumed session for its own exit line for the dead one. Two live runs skipped it, the second after the rule was moved first and spelled out. Merged into the `resumed` line, it was written in the next run. Check such records in the files and tool calls, never in the session's report.
+- seen: 2026-12-28 (SPRINT-198 T3)
+- count: 1
+- promoted: no
+- related: L-346 · TASK-767
+
+---
+
 ## L-346 [tags: process] [status: active]: **Move a rule word for word, then compare clause by clause; rewriting it during the move drops conditions that independent readers miss.** SPRINT-197 T7 split the orchestrator's entry file and shortened the rules on the way. Codex and a Claude reader cleared versions that had lost conditions, each new reader found more, and two seeded tests missed a planted qualifier. Rebuilding from the original wording, with approved changes as additions, let a plain comparison of 6,514 clauses list every difference; the next seeded test caught 4 of 4. Durable form: one change moves text and nothing else, a comparison shows it, and any shortening is its own reviewed change.
 - seen: 2026-12-28 (SPRINT-197 T7)
 - count: 1

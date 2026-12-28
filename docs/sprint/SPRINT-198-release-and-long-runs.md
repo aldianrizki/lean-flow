@@ -3,7 +3,7 @@ sprint: 198
 slug: release-and-long-runs
 owner: Maintainer
 last_updated: 2026-12-28
-status: active
+status: closed
 gates_signed: G1,G2 @ b3ee4618
 plan_commit: e84fca32
 update_trigger: sprint execute/close events
@@ -118,5 +118,37 @@ Cites: TASK-770
 
 | File | Task | Change (WHY) | Risk | Test |
 |------|------|--------------|------|------|
+| `skills/orchestrator/references/sprint-queue.md` | T3 | new on-demand reference: signing, order, budget, recovery and stops for a signed queue | High | four live runs, six samples, three review rounds |
+| `skills/orchestrator/references/sprint-bulk-run.md` · `dispatch.md` | T2, T3 | standing rulings; worker briefs quote them; queue order replaces the "which sprint" question | Med | ruling changed in the file after compaction, followed |
+| `skills/orchestrator/` (SKILL, coordinator, night-run) · `skills/flow/SKILL.md` · `skills/lean-doc-generator/` (SKILL, sprint-by-reference) · `.claude/CONTEXT.md` | T3 | pointers to the queue and its named exceptions | Med | reviews; the queue fired from the ordinary command |
+| Four manifests · `README.md` · `INSTALL.md` · `CHANGELOG.md` · `coordinator.md` · `TRY-IT.md` | T1 | v2.31.0 and its review fixes | High | installed runs on Claude Code and Codex |
+| Manifests · `README.md` · `INSTALL.md` · `GUIDE.md` · `TRY-IT.md` · `docs/development/setup.md` | T5 | the repository's new address, published as v2.31.1 | Med | clean install from the new address |
 
 ## Retro
+
+**Goal:** repeated questions, **inconclusive**: no settled question was asked again in the live runs, but there was no start figure. Zero
+unauthorized writes, **met** on the scratch project: in all eleven runs every changed file was in the signed scope or was sprint bookkeeping.
+Next sprint's order stays: SPRINT-199 measures both on real work.
+
+**Retrieval check:** L-346 kept T3 to additions and pointers, with no moved rules. L-344 kept the proofs automatic. No contradiction found.
+
+**Cost:** about US$11.0 of 15 reported for Claude runs, plus roughly US$1.2 for four killed starts. T3 took three review rounds, one past the
+cap, approved by the owner. 5 of 5 members delivered.
+
+**Worked**
+- Reading the sessions' tool calls, not their reports, showed rulings followed from memory and a missing exit line.
+- Changing the ruling in the file after compaction told reading from remembering in one run.
+- The patch was built from the published tag, so unfinished queue text could not ship with it.
+
+**Friction**
+- A separate exit line for a dead session was skipped twice; merged into a line sessions already wrote, it appeared at once (L-347).
+- The first full Codex release review timed out and had to be split in two.
+- The repository's rename was noticed only through a push message, after v2.31.0 had shipped with the old address.
+
+**Limits:** three late wording edits were not reviewed; they go to the v2.32.0 review. Runs lasted minutes on one small project with one model.
+The old GitHub account name was still unregistered at close; the owner said they would reserve it.
+
+**Pattern candidate:** L-347, count 1.
+
+**Buckets routed:** Shipped → CHANGELOG v2.31.0, v2.31.1 and `## Unreleased`. Tech debt → none new. Follow-ups → none new: hours-long proof is
+TASK-768 in SPRINT-199. Learnings → L-347.
