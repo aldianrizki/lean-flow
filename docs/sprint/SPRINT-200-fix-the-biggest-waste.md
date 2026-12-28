@@ -4,6 +4,7 @@ slug: fix-the-biggest-waste
 owner: Maintainer
 last_updated: 2026-12-28
 status: active
+plan_commit: e535ebad
 update_trigger: sprint execute/close events
 ---
 
