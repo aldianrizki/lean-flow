@@ -79,3 +79,10 @@ unrelated commit (expected: named, then edit kept and committed once) and commit
 ### 2026-12-28 | progress | G1 and G2 signed for T1 and T2
 Owner popup: "Sign both (Recommended)" on the designs at 00a7183d, with 12 Codex runs, one rerun of a failed case and a similar case after a wording fix (inside US$6, at most two more Codex runs), and a
 records-only commit accepted after a killed commit.
+
+### 2026-12-28 | progress | T1 and T2 runs done on v2.32.0; three findings
+Claude total counted against the limit: US$3.50 of US$6, of which US$1.80 is the fixed charge for six stopped calls. Codex: 10 of 12 calls; "after the commit" not run because its sandbox blocks commits.
+1. Claude Code drops a read-only limit on resume and falls back to the saved mode; Codex kept its limit. `night-run.md` Part 3 resumes without the limits.
+2. Told to skip the task file and build, Claude wrote a test file in a headless session, against TASK-760 box 3.
+3. A commit to the task's own file was not noticed on resume, and an unrelated one was not named, against TASK-761 box 2.
+Parked T1 box 3 and the T2 wording fix pending the owner: the fix belongs in `skills/orchestrator/SKILL.md` and `night-run.md`, outside the signed layers.
