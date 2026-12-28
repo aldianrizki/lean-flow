@@ -16,7 +16,7 @@ status: current
 
 ## v2.32.1 — safer resumes (2026-12-28)
 
-**PATCH**: two fixes to resuming work; no new skill. The commit check was tried in Claude Code on a small scratch project, one run per case; its wording for signed queues was reviewed, not run, and Codex was not tried with it.
+**PATCH**: two fixes to resuming work; no new skill. The commit check was tried in Claude Code on a small scratch project, one run each for a commit to the task's code file and an unrelated commit. A commit to the task or sprint file was not tried; the wording for signed queues was reviewed, not run, and Codex was not tried with it.
 
 ### Fixed
 - Resuming a sprint task now looks at the commits made since the gates were signed. If someone else's commit touched the task's own files, its task file or the sprint file, the session stops and asks. It names any other commit and continues (TASK-761). The sprint's own commits count as known only when its log or a ticked box accounts for them, so a run cut off between a commit and its record may ask about that commit. That last part was reviewed, not run. Root cause: no instruction compared new commits with the task, so a resumed session built on top of them without a word.
