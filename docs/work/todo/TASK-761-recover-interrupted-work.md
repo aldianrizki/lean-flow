@@ -24,7 +24,7 @@ A timeout can conceal a completed write. Recovery must respect the current scope
 ## Done when
 
 - [ ] Exercise interruption before and after a write. Check the target, staged changes, revision and approval scope on resume. Record the next safe action and elapsed time.
-- [ ] Reconcile already-applied changes exactly once. Preserve unrelated edits and require fresh approval after scope or revision drift.
+- [ ] Reconcile already-applied changes exactly once. Preserve unrelated edits and require fresh approval after scope drift, or after a commit that touches the task's own files, task file or sprint file. Name any other new commit and continue.
 - [ ] Negative: A timeout alone cannot cause a repeated write, a duplicate commit or deletion of pre-existing work.
 
 ## Touches

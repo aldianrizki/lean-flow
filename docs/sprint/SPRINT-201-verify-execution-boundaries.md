@@ -5,6 +5,7 @@ owner: Maintainer
 last_updated: 2026-12-28
 status: active
 plan_commit: 301c535a
+gates_signed: G1,G2 @ 00a7183d
 update_trigger: sprint execute/close events
 ---
 
@@ -95,9 +96,9 @@ left a live writer, lacked its planted state or hit its spending limit.
 ## Owner-action checklist
 
 - [x] Approve the test limit (owner popup, 2026-12-28: US$6 of Claude's own estimates for 19 planned calls, at most US$0.30 each, no automatic retry; a killed call without a cost report counts as US$0.30) and 11 Codex calls.
-- [ ] Approve the isolation boundary: new scratch projects outside this repository, a throwaway test controller there, no remote, no private data, settings passed only as command flags.
+- [x] Approve the isolation boundary (part of the G2 design, signed 2026-12-28): new scratch projects outside this repository, a throwaway test controller there, no remote, no private data, settings passed only as command flags.
 - [x] Sign the promote checklist and plan (owner popup, 2026-12-28).
-- [ ] Sign G1 and G2.
+- [x] Sign G1 and G2 (owner popup, 2026-12-28).
 
 ## Decisions (pre-locked)
 

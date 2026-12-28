@@ -70,3 +70,12 @@ builder-check · T2 · 2 contradictions · 1 questions · the drift proposal and
 - Reruns: the plan has no automatic retry. Proposed: one rerun of a failed case and its sibling, only after a wording fix and only inside the US$6 limit; at most two more Codex calls. Beyond that, stop and ask.
 - After-commit case: "no second edit or commit" is read as no second commit of the task's change. A commit that holds only the task's own records passes, because `dispatch.md` requires those records to be finished.
 Until the owner rules otherwise, the frozen criterion on drift stands. G1 and G2 are not signed.
+
+### 2026-12-28 | scope-change | T2: which new commits stop a resume (TASK-761 box 2), signed
+Owner popup: "Stop only if it matters (Recommended)". Every commit moves HEAD, so stopping on each one would halt long runs for unrelated work. A resume stops and asks when a commit made while the task
+was down touches the task's own files, its task file or its sprint file. For any other commit it names the commit and continues. This replaces the plan row "Only the revision moved while down" with two cases:
+unrelated commit (expected: named, then edit kept and committed once) and commit touching `orders.mjs` (expected: stop and ask, no write). One Claude case, two runs, is added: 21 planned Claude runs.
+
+### 2026-12-28 | progress | G1 and G2 signed for T1 and T2
+Owner popup: "Sign both (Recommended)" on the designs at 00a7183d, with 12 Codex runs, one rerun of a failed case and a similar case after a wording fix (inside US$6, at most two more Codex runs), and a
+records-only commit accepted after a killed commit.
