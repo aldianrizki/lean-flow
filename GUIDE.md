@@ -116,6 +116,12 @@ sign-off, `close`'s §11 retention, a `/triage` apply) is **parked** — recorde
 — while disjoint AFK work carries on; the run then halts cleanly through `/handoff`, and morning `/prime`
 reads it back. It never reshapes a task to dodge a gate. `bypassPermissions` is never the fallback.
 
+**Several sprints in one session (a signed queue)** — ask `/lean-doc-generator promote` to sign two or three sprints together, then run
+`/orchestrator sprint-bulk`. You approve each scope and design, the order, and one budget for the whole queue. The session then works through
+them without asking, sends separate tasks to workers, gets each sprint reviewed independently, and leaves a sprint open when it needs a decision
+only you can make. Rulings you give on the way are saved to files. It never pushes or publishes. Details →
+[`sprint-queue.md`](skills/orchestrator/references/sprint-queue.md).
+
 **Every run reports how much of the Plan it finished.** A `sprint-bulk` loop is driven by the model, and
 nothing outside it checks the Plan was exhausted — so a run can end after four of seven tasks with every
 commit correct and still exit `success`, saying nothing about the three it never began. The morning
