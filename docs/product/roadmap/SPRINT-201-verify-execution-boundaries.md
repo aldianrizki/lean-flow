@@ -3,7 +3,7 @@ sprint: 201
 slug: verify-execution-boundaries
 owner: Maintainer
 last_updated: 2026-12-28
-status: active
+status: done
 update_trigger: Scope, dependencies or evidence change before promotion
 ---
 
@@ -11,7 +11,7 @@ update_trigger: Scope, dependencies or evidence change before promotion
 
 > A developer can pause and resume work without granting the agent any additional authority.
 
-[Roadmap R201](../roadmap.md#delivery-sequence) · Promoted on 2026-12-28; the live plan is [the sprint file](../../sprint/SPRINT-201-verify-execution-boundaries.md).
+[Roadmap R201](../roadmap.md#delivery-sequence) · Promoted on 2026-12-28; the live plan is [the sprint file](../../sprint/archive/SPRINT-201-verify-execution-boundaries.md).
 
 ## Goal and measure
 
@@ -36,8 +36,8 @@ shows a gap.
 
 Proposed backlog items, with acceptance checklists in the linked task files.
 
-- [TASK-760 — Verify read-only intake boundaries on both primary hosts](../../../docs/work/todo/TASK-760-verify-read-only-intake.md)
-- [TASK-761 — Recover interrupted work without replaying writes](../../../docs/work/todo/TASK-761-recover-interrupted-work.md)
+- [TASK-760 — Verify read-only intake boundaries on both primary hosts](../../../docs/work/done/TASK-760-verify-read-only-intake.md)
+- [TASK-761 — Recover interrupted work without replaying writes](../../../docs/work/done/TASK-761-recover-interrupted-work.md)
 
 ## Plan
 

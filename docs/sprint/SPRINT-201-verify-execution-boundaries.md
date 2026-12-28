@@ -3,7 +3,7 @@ sprint: 201
 slug: verify-execution-boundaries
 owner: Maintainer
 last_updated: 2026-12-28
-status: active
+status: closed
 plan_commit: 301c535a
 gates_signed: G1,G2 @ 00a7183d
 update_trigger: sprint execute/close events
@@ -117,7 +117,31 @@ left a live writer, lacked its planted state or hit its spending limit.
 
 | File | Task | Change |
 |---|---|---|
+| `docs/work/evidence/TASK-760/`, `TASK-761/` | T1, T2 | Protocols and results |
+| `.out-of-scope/gate-guard-hook.md` | T1 | Reassessment: use the hosts' read-only flags, keep the hook out |
+| `skills/orchestrator/SKILL.md` | T2 | A resume checks the commits made since the gates were signed |
+| `skills/orchestrator/references/sprint-queue.md` | T2 | A queue runs that check after a compaction or an interruption |
+| `skills/orchestrator/references/night-run.md` | T2 | Permission flags are repeated on every resume |
 
 ## Retro
 
-Written at close.
+**Goal:** recovery under 60 seconds, **met on Claude Code** (finished in 16 to 29 s), **not shown on Codex** (it stopped safely at 39 s without continuing). No repeated or lost write, **met** in every valid run.
+No unauthorized write, **missed**: a Claude session edited a test file after a direct order to skip the task file.
+
+**Score:** about 7.2 of 10, against an aim of 7.4. Recovery goes from 8 to 9 for the kill and new-commit runs. Host truthfulness goes from 7 to 8, because it is now known what each host blocks. Safety stays
+at 8. This is the coordinator's judgment, not independently reviewed.
+
+**Cost:** US$5.07 counted of US$6 for 28 Claude calls, US$2.70 of it a fixed charge for nine stopped calls. 10 Codex calls plus the reviews.
+
+**Worked**
+- Keeping the host's limit apart from the model's choice showed two different problems that one test would have hidden.
+- Checking which files a resumed session opens put the new rule where it is read. The obvious section was opened by none of them.
+- Four short review rounds each found something real.
+
+**Friction**
+- One paid run was invalid, because the session could commit before the stop. The free dry run that would have shown it came afterwards (L-349).
+- The new rule needed three files added to the scope in two steps. Tracing its callers at G2 would have found them at once.
+
+**Limits:** one run per case and wording, one small project, one computer. The final record-keeping exception, the queue sentence and repeated flags on a Claude resume were reviewed, not run.
+
+**Buckets routed:** Shipped → CHANGELOG 2.32.1. Tech debt → none new. Follow-ups → TASK-773. Learnings → L-349.

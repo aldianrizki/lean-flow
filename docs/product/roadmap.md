@@ -13,7 +13,7 @@ A developer can finish a small fix and resume work on an interrupted feature wit
 
 ## Delivery sequence
 
-[SPRINT-198](../sprint/archive/SPRINT-198-release-and-long-runs.md) closed on 2026-12-28; [SPRINT-200](../sprint/archive/SPRINT-200-fix-the-biggest-waste.md) closed the same day with no change kept. Long runs like the owner's project-l session are the main
+[SPRINT-198](../sprint/archive/SPRINT-198-release-and-long-runs.md) closed on 2026-12-28; [SPRINT-200](../sprint/archive/SPRINT-200-fix-the-biggest-waste.md) closed the same day with no change kept. [SPRINT-201](../sprint/archive/SPRINT-201-verify-execution-boundaries.md) closed the same day with the resume checks. Long runs like the owner's project-l session are the main
 evidence, and the final comparison no longer waits for outside developers. The owner moved the cost sprint ahead of SPRINT-199 the same day, because project-l is still running. Until promotion, every row is for planning only.
 
 | Row | Usable outcome | Depends on | Acceptance evidence | Status | Covered by |
@@ -22,7 +22,7 @@ evidence, and the final comparison no longer waits for outside developers. The o
 | R198 — [SPRINT-198](roadmap/SPRINT-198-release-and-long-runs.md) | Release what is done and make long runs work | R197 | Release decision, a scratch queue run, stop records | done | TASK-755, TASK-767, TASK-769, TASK-762, TASK-770 |
 | R199 — [SPRINT-199](roadmap/SPRINT-199-prove-long-runs-on-project-l.md) | Prove long runs on real work | R200, project-l's current sprints closed | Trial report against the project-l baseline | planned | TASK-768 |
 | R200 — [SPRINT-200](roadmap/SPRINT-200-fix-the-biggest-waste.md) | Fix the biggest measured waste | R198 | Same measure before and after, controls preserved | done | TASK-756, TASK-771, TASK-757, TASK-758 |
-| R201 — [SPRINT-201](roadmap/SPRINT-201-verify-execution-boundaries.md) | Keep authority bounded and recovery safe | R198 | Allowed and refused actions, replay records | active | TASK-760, TASK-761 |
+| R201 — [SPRINT-201](roadmap/SPRINT-201-verify-execution-boundaries.md) | Keep authority bounded and recovery safe | R198 | Allowed and refused actions, replay records | done | TASK-760, TASK-761 |
 | R202 — [SPRINT-202](roadmap/SPRINT-202-prove-delivery-improvements.md) | Assess delivery gains | R199, R200, R201 | Matched comparisons, independent review and a keep or revert decision | planned | TASK-765, TASK-766 |
 | L1 — [Later](roadmap/later-observe-independent-use.md) | Test independent use | A published release, willing participants | Three completions and day-seven evidence | planned | TASK-763, TASK-764 |
 
@@ -38,19 +38,20 @@ unknown. The Retro records met, missed or inconclusive, and that result sets the
 One weighted judgment, reported at every sprint close with its reasons. It has no fixed scoring levels, so it is not a measurement and gates nothing. An area
 rises only when a sprint adds evidence for it.
 
-| Area | Weight | After SPRINT-197 | After SPRINT-198 | After SPRINT-200 |
-|---|---:|---:|---:|---:|
-| Authorization and safety | 25% | 8 | 8 | 8 |
-| Quality assurance | 15% | 8 | 8 | 8 |
-| Recovery | 15% | 7 | 8 | 8 |
-| Friction and token cost | 20% | 4 | 4 | 4 |
-| Measurement | 15% | 5 | 6 | 7 |
-| Host truthfulness | 10% | 7 | 7 | 7 |
-| **Total** | **100%** | **6.5** | **6.8** | **6.9** |
+| Area | Weight | After SPRINT-197 | After SPRINT-198 | After SPRINT-200 | After SPRINT-201 |
+|---|---:|---:|---:|---:|---:|
+| Authorization and safety | 25% | 8 | 8 | 8 | 8 |
+| Quality assurance | 15% | 8 | 8 | 8 | 8 |
+| Recovery | 15% | 7 | 8 | 8 | 9 |
+| Friction and token cost | 20% | 4 | 4 | 4 | 4 |
+| Measurement | 15% | 5 | 6 | 7 | 7 |
+| Host truthfulness | 10% | 7 | 7 | 7 | 8 |
+| **Total** | **100%** | **6.5** | **6.8** | **6.9** | **7.2** |
 
 All columns are provisional, and totals are rounded down. The first is Codex's reassessment of 2026-12-24. The second is Claude's own estimate of 2026-12-28 and has no independent review yet: recovery rose for the kill, compaction
 and restart runs of SPRINT-198, and measurement for the older cost baseline.
 The third is also Claude's own: measurement rose for the v2.32.0 baseline, and cost stayed because no saving was shown.
+The fourth is Claude's own as well: recovery rose for the interrupted runs of SPRINT-201 and host truthfulness for what each host was seen to block. Safety stayed, because one unattended session set a rule aside.
 
 ## Gates
 

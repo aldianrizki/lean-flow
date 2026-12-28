@@ -3,7 +3,7 @@ sprint: 201
 slug: verify-execution-boundaries
 owner: Maintainer
 last_updated: 2026-12-28
-status: active
+status: closed
 update_trigger: an Execution Log entry is appended
 ---
 
@@ -110,3 +110,6 @@ Touching commit: named, asked, nothing written. Unrelated commit: named, edit ke
 results: CLEAR. All six boxes ticked. Claude total counted US$5.07 of US$6; 10 of 12 Codex calls.
 consequence · T1 · behaviour:none · governance:low → evidence and reassessment, one independent reader
 consequence · T2 · behaviour:medium · governance:medium → three skill files, four independent review rounds, live rerun of the changed behaviour
+
+### 2026-12-28 | close | see § Retro in the sprint file
+Owner popup: "Close and archive (Recommended)". Release popup: "Publish once clear (Recommended)" for v2.32.1. System verify: this repository reviews text; the integrated skill text was reviewed (R4 CLEAR).

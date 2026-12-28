@@ -1,0 +1,39 @@
+---
+id: TASK-773
+title: "Recover on Codex after a commit"
+type: feature
+priority: P2
+size: S
+risk: medium
+autonomy: HITL
+class: decision
+tier: P
+authority: J2
+origin: close-retro
+state: needs-info
+depends-on: []
+---
+
+# TASK-773 — Recover on Codex after a commit
+
+## Why
+
+SPRINT-201 could not test Codex after an interrupted commit: its `workspace-write` sandbox blocks writes to `.git` on the test computer. Its one resume without a named mode stopped safely but did not continue the work.
+
+## Done when
+
+- [ ] In a scratch project, a Codex run that names its mode is stopped after the edit and, if commits are possible, after the commit. The change ends up applied and committed once.
+- [ ] A read-only Claude Code session resumed with its flags repeated still blocks the edit, the shell write and the commit.
+- [ ] Negative: no wider sandbox is used without the owner's explicit choice, and a blocked commit is reported, never worked around.
+
+## Touches
+
+`docs/work/evidence/TASK-773/`
+
+## Assumes
+
+- **open question:** may a scratch Codex run use a policy that lets it commit, or does the owner make the commit?
+
+## Tracker
+
+SPRINT-201 Retro · evidence/TASK-760 and TASK-761

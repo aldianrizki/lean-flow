@@ -151,6 +151,12 @@ A worker's nested `claude -p` can be refused by the host's classifier (SPRINT-16
 
 ---
 
+## L-349 [tags: tooling] [status: active]: **On Windows, ending a process tree does not prove its shell commands stopped; rehearse the stop for free and read the project's history afterwards.** SPRINT-201's test controller used `taskkill /T`, and in a dry run the Git Bash child kept going and made the commit the test was meant to prevent. The first repair matched processes by project name and ended the coordinator's own shell. Limit such a stop to processes started after the run, and exclude the caller's own parents.
+- seen: 2026-12-28 (SPRINT-201 T2)
+- count: 1
+- promoted: no
+- related: L-285 · TASK-761
+
 ## L-348 [tags: process] [status: active]: **Work out from known unit costs whether a paid test can show the effect before running it.** SPRINT-200 T2 paid US$1.89 for two short sessions to show that early compaction saves tokens. Each compaction writes about 45k tokens again, so the saving appears only after many more calls than the test had; the calibration numbers already said so.
 - seen: 2026-12-28 (SPRINT-200 T2)
 - count: 1
