@@ -4,6 +4,7 @@ slug: release-and-long-runs
 owner: Maintainer
 last_updated: 2026-12-28
 status: active
+gates_signed: G1,G2 @ b3ee4618
 plan_commit: e84fca32
 update_trigger: sprint execute/close events
 ---
@@ -59,7 +60,7 @@ A long run compacts many times, and a ruling held only in conversation can be lo
 **Acceptance:** a ruling given before a compaction is followed after it by the session and one worker.
 
 ### T3 — Run a signed queue of sprints in one session `[size: M · risk: high · class: decision · HITL · J2]`
-Layers: `skills/orchestrator/SKILL.md` · `skills/orchestrator/references/sprint-bulk-run.md` · `skills/orchestrator/references/night-run.md` · `skills/orchestrator/references/coordinator.md` · `skills/flow/SKILL.md` · `skills/lean-doc-generator/SKILL.md` · `skills/lean-doc-generator/references/sprint-by-reference.md` · `.claude/CONTEXT.md` · `CHANGELOG.md` · `docs/work/evidence/TASK-767/`
+Layers: `skills/orchestrator/SKILL.md` · `skills/orchestrator/references/sprint-bulk-run.md` · `skills/orchestrator/references/night-run.md` · `skills/orchestrator/references/coordinator.md` · `skills/orchestrator/references/sprint-queue.md` · `skills/flow/SKILL.md` · `skills/lean-doc-generator/SKILL.md` · `skills/lean-doc-generator/references/sprint-by-reference.md` · `.claude/CONTEXT.md` · `CHANGELOG.md` · `docs/work/evidence/TASK-767/`
 Depends-on: T1
 Cites: TASK-767 · D2 · D4 · D5
 Lean-flow signs, runs and closes one sprint at a time, so each boundary waits for the owner.

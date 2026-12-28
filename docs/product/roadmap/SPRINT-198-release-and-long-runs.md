@@ -31,7 +31,7 @@ At close the Retro records met, missed or inconclusive, and that result sets the
 
 ## Members
 
-- [TASK-755 — Qualify the integrated release candidate](../../../docs/work/todo/TASK-755-qualify-release-candidate.md)
+- [TASK-755 — Qualify the integrated release candidate](../../../docs/work/in_progress/TASK-755-qualify-release-candidate.md)
 - [TASK-767 — Run a signed queue of sprints in one session](../../../docs/work/todo/TASK-767-run-a-signed-queue.md)
 - [TASK-769 — Keep the owner's standing rulings through a long run](../../../docs/work/todo/TASK-769-keep-standing-rulings.md)
 - [TASK-762 — Verify overnight authority and stop behavior](../../../docs/work/todo/TASK-762-verify-overnight-limits.md)

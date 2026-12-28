@@ -79,3 +79,13 @@ builder-check · T2 · 1 contradictions · 0 questions · design fixed: a sugges
 builder-check · T3 · 3 contradictions · 2 questions · design fixed: unmeasurable ceilings refused, interrupted exits recorded by the next session, overlap checked against unfinished tasks only; presence lasts one exchange; a third sprint may start while two are held
 builder-check · T4 · 1 contradictions · 0 questions · design fixed: a sample with an envelope but unsigned gates added
 Reader: Codex gpt-6-astra, one fresh read of all four designs.
+
+### 2026-12-28 | progress | G1 and G2 signed by the owner
+Owner answers by popup: scope and design for all four tasks "Sign both (Recommended)"; version "v2.31.0, minor
+(Recommended)", the long-run work to follow as v2.32.0; spending cap "US$15 total (Recommended)": "Every run has its own
+limit. If the total would pass 15, I stop and ask you." Gates pin the designs at b3ee4618. No push, publication or project-l
+change is covered.
+
+### 2026-12-28 | scope-change | T3 Layers gain sprint-queue.md
+What: the signed design puts the queue rules in one new on-demand reference. Impact: one Layers path added to T3, no
+Done-when change. G2: signed with the design above.
