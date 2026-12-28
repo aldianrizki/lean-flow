@@ -4,6 +4,7 @@ slug: verify-execution-boundaries
 owner: Maintainer
 last_updated: 2026-12-28
 status: active
+plan_commit: 301c535a
 update_trigger: sprint execute/close events
 ---
 
