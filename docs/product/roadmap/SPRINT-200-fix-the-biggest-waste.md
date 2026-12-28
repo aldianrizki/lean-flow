@@ -11,7 +11,7 @@ update_trigger: Scope, dependencies or evidence change before promotion
 
 > Long runs, reviews and session starts cost fewer tokens, with the same approvals, findings and recovery.
 
-[Roadmap R200](../roadmap.md#delivery-sequence) · Promoted on 2026-12-28; the live plan is [the sprint file](../../sprint/SPRINT-200-fix-the-biggest-waste.md).
+[Roadmap R200](../roadmap.md#delivery-sequence) · Promoted on 2026-12-28; the live plan is [the sprint file](../../sprint/archive/SPRINT-200-fix-the-biggest-waste.md).
 
 ## Goal and measure
 

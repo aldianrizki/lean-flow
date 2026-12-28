@@ -5,6 +5,7 @@ owner: Maintainer
 last_updated: 2026-12-28
 status: closed
 plan_commit: e535ebad
+close_commit: f4a4d60a
 gates_signed: G1,G2 @ 54700e1c
 update_trigger: sprint execute/close events
 ---
@@ -14,19 +15,19 @@ update_trigger: sprint execute/close events
 > **Theme:** friction and token cost is the lowest part of the score, and no saving has been shown yet. Measure v2.32.0, then keep only the
 > changes that cost less without losing decisions, findings or recovery.
 
-[Roadmap R200](../product/roadmap.md#delivery-sequence)
+[Roadmap R200](../../product/roadmap.md#delivery-sequence)
 
 ## Goal and measure
 
 | Target | Start | How it is measured |
 |---|---|---|
-| Tokens per delivered task 30% lower | Unknown for v2.32.0; an older baseline exists for candidate b1447e00. On one computer in December, main-session calls above 200k context were 72% of weighted tokens ([method](../work/evidence/TASK-771/usage-shares.md)) | Matched runs before and after, same model and effort, two per case, failed runs included |
+| Tokens per delivered task 30% lower | Unknown for v2.32.0; an older baseline exists for candidate b1447e00. On one computer in December, main-session calls above 200k context were 72% of weighted tokens ([method](../../work/evidence/TASK-771/usage-shares.md)) | Matched runs before and after, same model and effort, two per case, failed runs included |
 | Quality: no lost decision, finding or approval | Older baseline: both reviews of the defective fixture found both planted defects; all six resumes recovered 4 of 4 facts | A reader compares results with files, commits, action transcripts and an answer key frozen first |
 
 A two-run comparison shows a direction. It cannot prove the 30% target on routine work. At close the Retro records met, missed or
 inconclusive, and that result sets the next sprint's order.
 
-Score: judged at about 6.8 of 10 now, with friction and token cost at 4. The aim is a 7 there, which would make about 7.4 ([Score](../product/roadmap.md#score)). It is a
+Score: judged at about 6.8 of 10 now, with friction and token cost at 4. The aim is a 7 there, which would make about 7.4 ([Score](../../product/roadmap.md#score)). It is a
 judgment, not one of the measured outcomes above.
 
 ## Scope
