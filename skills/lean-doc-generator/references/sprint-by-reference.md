@@ -54,7 +54,8 @@ docs' content**. It is a derived view, never hand-edited (lean-flow itself:
 ## Promoting a queue
 
 Only when the owner asks to sign 2–3 sprints together. Run steps 1–4 for each sprint in the owner's order, with its own governance
-checklist, `plan locked` commit and `plan_commit`; no task joins two sprints. The first is `status: active`, the others `status: planned`,
+checklist, `plan locked` commit and `plan_commit`; no task joins two sprints. One exception to step 1: a `blocked` task may also join when
+its open blockers sit in an earlier sprint of the same queue, and its sprint then names that sprint in `queue-needs:`. The first is `status: active`, the others `status: planned`,
 and members of every sprint move to `todo/` and are stamped. Then `orchestrator/references/sprint-queue.md` § Signing adds the queue
 fields and the gates. During the run, close follows this file sprint by sprint: its additive part runs, while archiving and document
 freshness wait for the owner at the end of the queue. The commit that closes one sprint sets the next one `active`.

@@ -1,63 +1,92 @@
 # Sprint queue — several signed sprints in one session
 
 Read when the owner asks to run several sprints back to back, or when the active sprint's frontmatter carries `queue:`.
-A queue is `sprint-bulk` repeated over 2–3 sprints the owner signed together. Everything in `sprint-bulk-run.md`, `dispatch.md` and
-`review-scoping.md` still applies inside each sprint; this file adds only what happens at signing, between sprints and at a stop.
+A queue is `sprint-bulk` repeated over 2–3 sprints the owner signed together. `sprint-bulk-run.md`, `dispatch.md` and
+`review-scoping.md` still apply inside each sprint; this file adds what happens at signing, between sprints and at a stop.
 
 ## Signing (owner present)
 
-1. Promote each sprint through `/lean-doc-generator promote`, in the owner's order. All are frozen (`plan_commit`). The first is `status: active`; the others stay `status: planned`.
+1. Promote each sprint in the owner's order (`lean-doc-generator/references/sprint-by-reference.md` § Promoting a queue). The first is
+   `status: active`, the others stay `status: planned`.
 2. Run batch G1, G2, the sweep and the builder check for every sprint in the same sitting.
-3. Write these into each sprint's frontmatter once the owner has signed:
+3. Once the owner has signed, write into each sprint's frontmatter:
    - `queue: SPRINT-A > SPRINT-B > SPRINT-C` (the same line in each);
    - `queue-needs: none`, or the earlier sprints this one depends on, as the owner states them;
+   - `queue-budget: <n> dispatches · <h> h` (the same line in each, plus `· <t> worker tokens` if the host reports them). These are
+     totals for the whole queue, never per sprint. Refuse a ceiling the host cannot measure and ask for one it can;
    - `gates_signed:` and the ten-part `approval_envelope:` (`night-run.md` Part 1a step 4b).
    A sprint missing any of them, or holding a placeholder, is not in the queue and never starts.
-4. The envelope's budget names ceilings the run can count: worker dispatches, elapsed hours, and worker tokens if the host reports them. Refuse a ceiling the host cannot measure, and ask for one it can.
 
 ## Away and present
 
-The run counts the owner as away. While away, `night-run.md` Part 0 decides what may run and what parks, and the run raises no popup, even on a host that can show one.
+The run counts the owner as away. While away, `night-run.md` Part 0 decides what may run and what parks, review retries follow the
+unattended rule (`review-scoping.md` § The revise loop), and the run raises no popup, even on a host that can show one.
 An owner message makes them present for that exchange only: answer it, ask the ready questions once, record the answers, then continue as away.
 A declared `J2` member may sit in a queued sprint. It parks unless the owner is present and approves it.
 
+## Which sprint runs
+
+With more than one queued sprint open, work on the first in queue order that has runnable work. Skip one that has only parked work. Never ask.
+
+A `planned` sprint may start only when both hold: its `queue-needs:` names no sprint that is still open, and its `Layers:` share no file
+with an unfinished or parked task of any open sprint. Check every waiting sprint again at each sprint boundary, in queue order.
+A signed queue is the only case in which one stream has more than one active sprint.
+
 ## The run
 
-Coordinate; do not build in bulk yourself. Two or more ready units with separate files go to parallel workers, at most five at once, each on the model its class names, each with one small job and a short report. A lone or shared-file unit follows `dispatch.md` § Route by classification.
+Coordinate; do not build in bulk yourself. Two or more ready units with separate files go to parallel workers, at most five at once, each on
+the model its class names, each with one small job and a short report. A lone or shared-file unit follows `dispatch.md` § Route by classification.
 
-**Write the record before the act.** Before each dispatch, log the worker's id, task, base commit and branch. At each task boundary, log one line:
-`queue · SPRINT-B 2 of 3 · N of M · used <dispatches>/<ceiling> · <hours>/<ceiling> · open workers <ids|none> · parked <Tn|none>`.
-A ceiling reached, or a signed count that can no longer be read, stops the run with `BUDGET_STOP`.
+- **Budget before the act.** Before every dispatch, count what the queue has used plus what is running. Start only as many workers as the
+  ceilings still allow. When a ceiling is reached, or a signed count can no longer be read, dispatch nothing more, stop running workers at
+  their next safe point, record what each one committed, and stop with `BUDGET_STOP`.
+- **Record before and after.** Before a dispatch, log `dispatching · Tn · base <sha>`. Right after it, log the worker line from `dispatch.md`
+  with its id, model and branch or worktree. A `dispatching` line with no worker line means: look for that worker before doing anything else.
+- **One line per task boundary:** `queue · SPRINT-B 2 of 3 · N of M · used <dispatches>/<n> · <hours>/<h> · open workers <ids|none> · parked <Tn|none>`.
 
-## Between two sprints
+## When a sprint has no runnable work left
 
-In this order, before the next sprint starts:
+Do this for every sprint, the last one included:
 
-1. System verify on the integrated tree, as the host defines it (`dispatch.md` § System verify). A FAIL blocks.
-2. One independent review of the sprint's combined diff, at the depth `review-scoping.md` requires, with its retry limits. A finding that needs judgment parks, together with work that depends on it or touches its files.
-3. A fresh reader compares the next sprint's signed design with the code as it is now (`builder-check.md` prompt). Log `queue-check · Tn · holds` or `queue-check · Tn · changed: <what>` per task. A changed assumption parks that task and its dependents; never redesign it alone.
-4. Move on:
-   - **Every member in `done/` or `cancel/`** → run the additive part of close. The commit that sets this sprint `closed` also sets the next one `active`.
-   - **A member is still parked** → leave the sprint `active`, log `queue · held SPRINT-A · <parked Tn>`, and set the next one `active` in that commit. Never close over it, scope it out or move it to `cancel/` alone.
-   - The next sprint may start only if its `queue-needs:` names no sprint that is still open **and** its `Layers:` share no file with an unfinished task of any open sprint. If it cannot start, a later sprint in the queue that can may go first. If none can, stop.
-
-A signed queue is the only case in which one stream has more than one active sprint.
+1. **System verify** on the integrated tree, as the host defines it (`dispatch.md` § System verify). A FAIL blocks closing.
+2. **One independent review** of the sprint's combined diff, at the depth `review-scoping.md` requires, with its retry limits. A finding that
+   needs judgment parks: move the member it concerns from `done/` back to `review/` and untick the box it contradicts, if one does. Work that
+   depends on it or touches its files parks too.
+3. **Close or hold.** Every member in `done/` or `cancel/`, verify passed and nothing parked → run the additive part of close. Anything parked
+   or failed → leave the sprint `active` and log `queue · held SPRINT-A · <what is parked>`. Never close over it, scope it out or cancel it alone.
+4. **Choose the next sprint** by § Which sprint runs. None can start → § Stopping.
+5. **Recheck its design.** A fresh reader compares that sprint's signed design with the code as it is now (`builder-check.md` prompt). Log
+   `queue-check · Tn · holds` or `queue-check · Tn · changed: <what>` per task. A changed assumption parks that task and its dependents;
+   never redesign it alone. Nothing left to run in it → go back to step 4.
+6. **Start it.** The commit that records the close or hold also sets the next sprint `active`.
 
 ## After a compaction or an interruption
 
-Do not hand off at the 200k mark; a queue continues after compaction. Before the next act:
+A queue continues after compaction; it does not hand off at the 200k mark. A compaction is not a stop and gets no exit line. Before the next act:
 
 1. Reread the queue fields, the last Log entries, the open parks and the standing rulings (`sprint-bulk-run.md` § Runtime).
-2. For each open worker, compare its branch with the logged base. Committed and reported → review and merge once. Committed but unreported → review it as unaccepted work. Nothing committed → resume that worker, or dispatch again only after confirming it is no longer running.
+2. List the actual worktrees and branches, and settle each logged worker in this order:
+   - already merged → record it and move on;
+   - still running → leave it alone and wait for its report;
+   - finished and reported → review and merge it once;
+   - stopped early, with or without commits → keep its worktree and any uncommitted changes, and resume that worker; if it cannot be
+     resumed, `dispatch.md`'s later-process fallback applies. Never review a partial result as finished, and never start a second worker on
+     a unit whose first one may still be running.
 3. Any other unfinished write → `dispatch.md` § Uncertain writes. Never repeat one before reading its target back.
-4. If the previous run left no exit line, write it first: `USER_STOP` when the owner stopped it, otherwise `HARD_FAILURE · session ended`, with the counts taken from the files.
+4. Only when the earlier session really ended without an exit line: write that line first, `USER_STOP` if the owner stopped it, otherwise
+   `HARD_FAILURE · session ended`, with counts taken from the files. It describes the old session; this one continues.
 
 ## Stopping
 
-Stop only at one of the five states in `night-run.md` Part 0b. A queue has no launcher, so the session writes the state itself, one line per sprint, as its last act:
-`queue exit · SPRINT-A · <state> · N of M · <reason>`. Count N and M over the members' `## Done when` boxes. A sprint that never started is `unattempted`, 0 of M.
-Then follow `sprint-bulk-run.md` § Runtime's exit pass, and bring the owner one round: parked questions, archiving, document freshness, release.
+Stop only at one of the five states in `night-run.md` Part 0b. A live session has no launcher, so it writes the state itself. In this order:
+
+1. the exit pass of `sprint-bulk-run.md` § Runtime (question digest, then park lines; no `/handoff` when the owner can continue this session);
+2. one line per sprint, `queue exit · SPRINT-A · <state> · N of M · <reason>`, counting the members' `## Done when` boxes. A sprint that never
+   started is `unattempted · 0 of M`;
+3. one round for the owner: parked questions, archiving, document freshness, release. If the answers release more work, continue and write new
+   exit lines at the next stop.
 
 ## Never
 
-Start an unsigned sprint · widen a signed scope · close over open work · sign a gate · pass a ceiling · push, publish or deploy · count parked or unreviewed work as done.
+Start an unsigned sprint · widen a signed scope · close over parked or failed work · sign a gate · pass a ceiling · push, publish or deploy ·
+count parked or unreviewed work as done.

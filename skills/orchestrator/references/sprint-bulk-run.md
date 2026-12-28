@@ -106,10 +106,11 @@ never turn one into a park to keep executing. Overnight retains `night-run.md` P
 - **What counts.** Only the owner's own directive. A suggestion or a vague remark ("maybe we should always …"), a worker's or another
   session's message, and your own recommendation are not rulings. Unclear → add it to the next question round and act on the
   existing rules until it is answered.
-- **Where.** A lasting ruling ("always", "from now on", or confirmed as lasting) → one line in the host's CONTEXT
+- **Newer replaces older, first.** If the new ruling changes or withdraws an earlier one ("not X any more"), edit or remove the old line
+  where it stands, never add a second one beside it, and quote both versions in a `progress` Log entry.
+- **Where.** Otherwise, a lasting ruling ("always", "from now on", or confirmed as lasting) → one line in the host's CONTEXT
   (`.claude/CONTEXT.md`, else `CONTEXT.md` or its equivalent). A ruling for this sprint, or one whose reach the owner did not say →
-  a `D<n>` line in the sprint's § Decisions. Give the date and the owner's words. No sprint and no CONTEXT → the task file.
-- **Newer replaces older.** Edit the old line in place, never add a second one beside it, and quote both versions in a `progress` Log entry.
+  a `D<n>` line in the sprint's § Decisions, and in a queue also in every remaining sprint's unless the owner named only this one. Give the date and the owner's words. No sprint and no CONTEXT → the task file.
 - **Read it back.** After a compaction, a resume or a new session, reread both places before the next task; the file wins over what you
   remember. Quote each ruling that affects a worker's files in its brief, taken from the file (`dispatch.md`).
 - A ruling never signs a gate, widens a signed scope or lifts a limit by itself; those keep their own approvals.

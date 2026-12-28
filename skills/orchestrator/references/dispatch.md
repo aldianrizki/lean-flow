@@ -117,7 +117,8 @@ a v1/mixed tree the skill has already refused (SKILL.md § Intake routing). In t
 
 1. **Active sprint** — candidates are the top-level `docs/sprint/SPRINT-*.md` files only (never
    `logs/` or `archive/`, whatever their frontmatter says) whose frontmatter reads `status: active`.
-   On a multi-stream repo keep the one whose `stream:` matches the work in hand; still more than one → ask.
+   On a multi-stream repo keep the one whose `stream:` matches the work in hand; still more than one → ask,
+   except sprints that share a `queue:` line, where `sprint-queue.md` § Which sprint runs decides.
 2. **Members** — the `## Members` paths ∪ every `docs/work/*/TASK-*.md` stamped `sprint: SPRINT-NNN`,
    whatever folder it sits in. A `## Members` path is resolved **by its TASK id** — the filename that
    starts `TASK-NNN-` in any of the six status folders (the trailing hyphen keeps `TASK-81` from
