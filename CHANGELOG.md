@@ -1,6 +1,6 @@
 ---
 owner: Maintainer
-last_updated: 2026-12-23
+last_updated: 2026-12-28
 update_trigger: Sprint completed and changes reflected in docs
 status: current
 ---
@@ -14,7 +14,11 @@ status: current
 
 ---
 
-## Unreleased
+## v2.31.0 — approvals and reviews that follow the work (2026-12-28)
+
+**MINOR**: workflow behavior changes; no new skill, the roster stays at 16, and the standard stays spec 0.22.0. A lane keeps its
+whole sprint, `quick` asks for scope with the goal in view, and the design and batch rules load only when a mode needs them.
+SPRINT-197, prepared on independent agent reviews of the shipped text and installed runs on Claude Code and Codex.
 
 ### Changed
 - `quick` includes the goal in the scope prompt. Choosing a route still requires separate scope approval. Work outside a sprint records review evidence in the task report. Design and batch instructions load when those modes need them.
@@ -167,66 +171,3 @@ SPRINT-190 and SPRINT-191 carry the evidence.
 - **A coordinator write gets the gate's finding before it is committed** (SPRINT-191 T5, TASK-722). `record-line precheck`
   runs the gate's own checks on a staged write. The dangling-ref check moved out of `qa-check.sh` into `check-corpus-refs.ts`.
 - **98 learnings a pasted pointer had marked promoted are active again** (SPRINT-191 T2, TASK-718): 138 promoted of 315.
-
-## v2.29.1 — the plugin installs as 100 files, and the README gives one short path (2026-12-02)
-
-**PATCH**: no new skill; the roster stays at 16, and the standard is spec 0.21.0. Claude Code users update with
-`claude plugin marketplace update lean-flow` and `claude plugin update lean-flow@lean-flow`, then start a new session.
-EPIC-027 work from SPRINT-187 to SPRINT-189, released on a Codex review of each task and the off-host gate.
-
-### Changed
-- **The Claude Code install holds only the plugin** (SPRINT-189 T4, TASK-713). The marketplace now installs from a `dist`
-  branch with `skills/`, `spec/STANDARD.md`, the manifest and `LICENSE`: about 100 files and 0.8 MB instead of 3,024 files and
-  57 MB. Most of the old weight was a `node_modules` that Claude Code installed because the repo root has `package.json` and
-  `bun.lock` (`docs/research/slim-plugin-install.md`). `bun scripts/build-release-branch.ts` builds the branch; push it before
-  `main`. Codex and Kimi still install the full repository. Run `conformance.sh` from a clone; the install no longer carries it.
-- **The README Quickstart is one short path** (SPRINT-189 T1, TASK-710): install, then `/orchestrator quick "<change>"`, with a
-  three-line glossary for skill, G1/G2 and TASK-NNN. The `/flow` and step-by-step blocks moved to GUIDE.md § Run the whole
-  loop. Timed on the published v2.29.0: install to a verified, committed change in 4 min 54 s (TASK-711).
-- **Intake can hand straight to the build** (SPRINT-189 T1). When `/orchestrator quick` sends an untracked task through
-  `/task-decomposer`, the hand-off now offers **Build it now (quick one-off)**, so a first change needs no sprint.
-- README's per-agent install sections moved to `INSTALL.md`; Quickstart links it.
-- The README is a short front door (was 592 lines): the sentence and the paste prompt fit the first screen at 1280×800. It
-  drops "Upgrading to 2.x" and "Design principles", and fixes the requirements (all three agents; `sh` and Bun only for the
-  optional check), the scaffolding and telemetry wording, and the mode count.
-
-### Added
-- **Install by pasting one prompt** (SPRINT-187 T2, TASK-706). README § Quickstart opens with a prompt an adopter pastes into
-  Claude Code, Codex or Kimi Code CLI; it points the agent at the new root `INSTALL.md`, which now holds each agent's install
-  steps and skill spelling. Proved on a fresh install: the agent ran both `claude plugin` commands and handed back the
-  new-session step, and `/prime` ran in the next session (`docs/work/evidence/TASK-706/install-proof.md`).
-- **A before/after of a gated session** at the top of README § Why lean-flow (SPRINT-187 T1, TASK-705): an ungated agent's
-  "Done" beside the same request through the loop.
-
-- **One benefit sentence everywhere an adopter first looks** (SPRINT-188 T1, TASK-707): "Stops your coding agent saying
-  'Done' before it is true: you sign the scope and the design, and a failing test comes before the code." It is the README's
-  first line, every manifest description and the GitHub About, which also gains topics.
-- **GUIDE.md** (SPRINT-188 T2, TASK-708): the loop, how it works, what you get, the conformance check, adapting lean-flow,
-  the repo layout and workflow packs, moved verbatim from the README.
-- **Tagged releases** (SPRINT-188 T3, TASK-709): v2.29.0 is tagged and published as a GitHub release; every MINOR from now on
-  is tagged the same way.
-
-## v2.29.0 — routine work runs in the session; a dispatch needs a named reason (2026-11-30)
-
-**MINOR** — no new skill; the roster stays at 16, and the standard is spec 0.21.0. Restart the session after installing.
-Released on a Codex review of the shipped diff since v2.28.0 (R1 NOT CLEAR: 2 High, 6 Med, 3 Low, all fixed in e574920b;
-R2 all resolved, one new Med fixed in f9d22a2b) and the off-host gate. SPRINT-186 (TASK-700 to TASK-704) carries the
-evidence; the consumer proof in a workdoo snapshot cut Agent calls per lane from 10 to 1 and relayed owner answers from 43 to 0.
-
-### Changed
-- **Routine work runs in the session; a sub-agent needs a named reason** (SPRINT-186 T1, TASK-700). `/orchestrator` no longer
-  dispatches every Implement step. It builds routine steps itself and dispatches only for bulky output, two or more parallel
-  disjoint units, a black-box review, verify or builder check, the cross-model route, or a worker on a host that supports one (the session already carries
-  a compaction summary, or the owner or a coordinator brief asks for one); the dispatch names its reason and gets its procedure skill. A lone ready task runs inline unless another named reason applies. ADR-010 carries the amendment.
-  Why: on a consumer repo the old rule produced 10 dispatches and 43 relayed messages in one lane against 17 edits of its own.
-- **Intake and promote run in the session** (SPRINT-186 T2, TASK-701). `/task-decomposer` and `/lean-doc-generator promote` ask
-  their own question rounds instead of relaying each answer to a worker. The worker briefs stay for an attended session with `Agent` and resumable subagents that
-  already carries a compaction summary, or where the owner or a coordinator asks for a worker; an unattended promote still parks. The opt-in intake draft check fires on either route's draft.
-- **One builder-check reader per G2 batch** (SPRINT-186 T3, TASK-702). The G2 fresh reader now reads every task design in the
-  batch in one pass and tags each finding with its task, instead of one reader per task. Each task still gets its own
-  `builder-check · Tn` line, so night-run pre-flight is unchanged.
-- **A lane is a separate session, never a sub-agent** (SPRINT-186 T4, TASK-703). Asking for a lane or a new session, or opening
-  one and asking to delegate to it, now loads the coordinator procedure even while one session runs. A requested lane is
-  proposed with its full brief and launched with `claude --bg` only after the owner approves it; a session the owner opened is found with `ListAgents` and sent
-  the full brief, which now carries the work rule (routine work inline, dispatch only on a named condition, ask your own popups).
-
