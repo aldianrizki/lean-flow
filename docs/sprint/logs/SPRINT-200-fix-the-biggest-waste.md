@@ -75,3 +75,7 @@ Owner popup, "Sign both (Recommended)": scope and designs at 54700e1c, the scope
 settings change. The Plan and TASK-771 now carry the three signed corrections.
 builder-check, second round · T1, T3, T4 · holds · T2 · holds once the scope change is signed
 consequence · T1 · behaviour:low · governance:low
+
+### 2026-12-28 | scope-change | T1, T3 and T4: one pooled test budget, signed
+Two baseline reviews stopped at a limit the coordinator had set too low, so T1 passes its share by about US$0.13 with one run left. Owner popup, "Pool US$5.50 (Recommended)":
+T1, T3, T4 and the reserve share US$5.50. T2 keeps US$9.50 and the total stays US$15. T3 and T4 run before T2, because neither depends on it.

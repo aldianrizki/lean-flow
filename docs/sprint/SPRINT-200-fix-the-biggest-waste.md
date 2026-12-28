@@ -80,7 +80,7 @@ Cites: TASK-758
 ## Owner-action checklist
 
 - [x] Test limit: US$15 of Claude's own cost estimates for the whole sprint. Stop and ask before passing it (owner popup, 2026-12-28).
-      Split: T1 US$2 · T2 US$9.50 · T3 US$1.25 · T4 US$1.75 · reserve US$0.50. A part that runs out ends as inconclusive.
+      Split: T2 US$9.50 · T1, T3 and T4 together US$5.50. A part that runs out ends as inconclusive.
 - [x] Sign the promote checklist and plan (owner popup, 2026-12-28).
 - [x] Sign G1 and G2 (owner popup, 2026-12-28).
 
