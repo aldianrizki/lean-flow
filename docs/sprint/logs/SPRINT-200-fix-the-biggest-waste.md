@@ -69,3 +69,9 @@ builder-check · T4 · changed: one change at a time, reconcile step added, orch
 3. **T1 and T3, correction.** The Plan says the older reviews missed one of two planted defects. They found both ("found route-as-approval on line 4 and omitted dependency invalidation on
    line 5", TASK-756 observations at `b245c296`). The coordinator misread it. The acceptance rule stays: every planted defect found and the clean sibling cleared.
 Impact: no new files, tasks or total spend. The Plan and TASK-771 are edited only after the owner signs.
+
+### 2026-12-28 | progress | G1 and G2 signed by the owner; T1 starts
+Owner popup, "Sign both (Recommended)": scope and designs at 54700e1c, the scope-change above, and tests up to US$15 in throwaway projects only. No push, release or
+settings change. The Plan and TASK-771 now carry the three signed corrections.
+builder-check, second round · T1, T3, T4 · holds · T2 · holds once the scope change is signed
+consequence · T1 · behaviour:low · governance:low

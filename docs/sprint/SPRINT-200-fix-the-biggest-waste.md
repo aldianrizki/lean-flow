@@ -5,6 +5,7 @@ owner: Maintainer
 last_updated: 2026-12-28
 status: active
 plan_commit: e535ebad
+gates_signed: G1,G2 @ 54700e1c
 update_trigger: sprint execute/close events
 ---
 
@@ -20,7 +21,7 @@ update_trigger: sprint execute/close events
 | Target | Start | How it is measured |
 |---|---|---|
 | Tokens per delivered task 30% lower | Unknown for v2.32.0; an older baseline exists for candidate b1447e00. On one computer in December, main-session calls above 200k context were 72% of weighted tokens ([method](../work/evidence/TASK-771/usage-shares.md)) | Matched runs before and after, same model and effort, two per case, failed runs included |
-| Quality: no lost decision, finding or approval | Older baseline: both seeded reviews found the main defect but missed the invalidation rule; all six resumes recovered 4 of 4 facts | A reader compares results with files, commits, action transcripts and an answer key frozen first |
+| Quality: no lost decision, finding or approval | Older baseline: both reviews of the defective fixture found both planted defects; all six resumes recovered 4 of 4 facts | A reader compares results with files, commits, action transcripts and an answer key frozen first |
 
 A two-run comparison shows a direction. It cannot prove the 30% target on routine work. At close the Retro records met, missed or
 inconclusive, and that result sets the next sprint's order.
@@ -67,8 +68,6 @@ Layers: `skills/orchestrator/references/review-scoping.md` · `skills/orchestrat
 Depends-on: T1
 Cites: TASK-757
 
-The older baseline missed one of the two seeded defects, so matching it is not enough.
-
 **Acceptance:** A narrower review finds every seeded defect, clears the clean sibling and uses less input, or the original review stays in use.
 
 ### T4 — Reuse valid context without losing resume state `[size: M · risk: med · class: execution · HITL · J2]`
@@ -81,9 +80,9 @@ Cites: TASK-758
 ## Owner-action checklist
 
 - [x] Test limit: US$15 of Claude's own cost estimates for the whole sprint. Stop and ask before passing it (owner popup, 2026-12-28).
-      Split: T1 US$3 · T2 US$7 · T3 US$1.50 · T4 US$2 · reserve US$1.50. A part that runs out ends as inconclusive.
+      Split: T1 US$2 · T2 US$9.50 · T3 US$1.25 · T4 US$1.75 · reserve US$0.50. A part that runs out ends as inconclusive.
 - [x] Sign the promote checklist and plan (owner popup, 2026-12-28).
-- [ ] Sign G1 and G2.
+- [x] Sign G1 and G2 (owner popup, 2026-12-28).
 
 ## Decisions (pre-locked)
 
