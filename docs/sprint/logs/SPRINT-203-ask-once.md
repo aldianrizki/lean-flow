@@ -40,3 +40,9 @@ review · T1 · Codex · behaviour:material · governance:high
 Review of 87585cc3: four findings, all fixed: a recorded G1 is kept while G2 waits; no-git promotion records only signed gates; the mode advice reads the draft plan; delegated promote raises no second offer.
 Nine paid runs, US$2.31 (`docs/work/evidence/TASK-759/results.md`). Separate answers, refusals and headless parking pass. The 50% target is missed: the old text used fewer popups because one answer signed the
 checklist, G1 and G2 together and the close asked in chat. No box is ticked until the owner rules on the target.
+
+### 2026-12-29 | scope-change | T1 / TASK-759: design may join the start popup; the popup target is waived
+Owner popup, two answers: "Yes, add it (Recommended)" and "Record as missed (Recommended)". What broke: with G2 always a second popup, a prepared sprint still takes two, against a median of three in real starts.
+Impact: when the design and its builder check are finished on the draft plan, the start popup carries G2 as its own fourth question. This answer re-confirms G2 for the changed design. TASK-759's first box gains the design
+question, and its Negative box now says a refused design builds nothing. Its second box (50% fewer popups) stays unticked and is waived by the owner as missed. `docs/work/evidence/TASK-759/` holds the count.
+D1 stands: no answer covers another question.

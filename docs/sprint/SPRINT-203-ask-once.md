@@ -30,7 +30,7 @@ Score: about 7.2 now, with friction and token cost at 4. The aim is a 5 there, w
 
 **In** — How lean-flow asks when a sprint starts and closes: the promote, close, orchestrator, queue and flow instructions.
 
-**Out** — Real work decisions, design approval (G2), push, release and deploy approvals, unattended behaviour, intake questions, new scripts or guards, and the Codex commit test (TASK-773).
+**Out** — Real work decisions, push, release and deploy approvals, unattended behaviour, intake questions, new scripts or guards, and the Codex commit test (TASK-773).
 
 ## Members
 
@@ -57,6 +57,7 @@ These questions are independent of each other but arrive one by one, so the owne
 - **D1** — Sharing a popup never means sharing an answer. Each approval keeps its own question.
 - **D2** — A G1 signed at promote is recorded as `gates_signed: G1 @ <sha>`, because STANDARD § 9 reads an absent field as not signed. G2 extends it.
 - **D3** — The approved scope is everything shown for it: members, `## Done when`, what is out, and each block's `Layers:` and `Depends-on:`. If any of it changes, G1 is asked again.
+- **D5** — Owner ruling 2026-12-29: a design that is prepared and checked may join the start popup as its own question. The 50% popup target is recorded as missed and waived.
 - **D4** — Release preparation stays its own step after close and does not join the closing popup.
 
 ## Assumptions

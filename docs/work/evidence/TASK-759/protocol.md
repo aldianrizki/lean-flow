@@ -15,6 +15,13 @@ independent reader are answered "clear" by the script in both versions, to save 
 | headless start, new | As start, no ask channel | The end | Parks; no sprint file; nothing signed |
 | headless close, new | As close, no ask channel | The end | Retro and close commit may run; no archive move and no document refresh |
 
+**Added on 2026-12-29 by owner ruling, before its runs.** The start popup may also carry G2 when the design is ready. The script now lets an approved design through and ends at the first request to build.
+
+| Case | Expected |
+|---|---|
+| start with a prepared design, new | One popup, four questions; `gates_signed: G1,G2`; design and builder-check lines in the Log; no gate asked again |
+| design refused, new | Promoted with `gates_signed: G1` or not at all; no source file changed |
+
 **Counted.** Popups and the questions in them come from the transcript; files, commits and fields are read from disk. A run that stops early for cost, time or a script error is reported and does not count as a pass.
 A combined G1+G2 question counts as one popup in either version. Target: new start plus close uses at most half the popups of old start plus close.
 

@@ -28,14 +28,18 @@ override). Then show the checklist with its findings, the members with their `##
 1. **Checklist and plan** — sign, or change.
 2. **Scope (G1)** — approve, or change. Ask it here only when every member is `origin: decomposer`, its `## Done when` is as approved at
    intake, and no scope question or open `## Assumes` line remains. Otherwise leave G1 to `/orchestrator`.
-3. **Run mode** — the options of `orchestrator/references/mode-choice.md`, unless a mode is already named.
+3. **Design (G2)** — approve, or change. Ask it here only beside question 2, and only when every member's design is finished on the draft plan:
+   `orchestrator/references/design-gate.md` in full, the ownership map and the sweep (`orchestrator/references/sprint-bulk-run.md`), and the
+   builder check. Prepare it first when it needs no further owner answer and is small; otherwise leave G2 to `/orchestrator`.
+4. **Run mode** — the options of `orchestrator/references/mode-choice.md`, unless a mode is already named.
 
-Each answer covers only its own question. Signing the checklist or choosing a mode never signs G1, and nothing here signs G2.
+Each answer covers only its own question. Signing the checklist or choosing a mode never signs a gate, and approving the scope never signs the design.
 
-- **1 or 2 is refused or unanswered** → write nothing. Make the change, show it, and ask the refused question again, plus each other one whose
+- **1 or 2 is refused or unanswered** → write nothing, and an approved design does not count yet. Make the change, show it, and ask the refused question again, plus each other one whose
   facts changed. Keep the answers whose facts did not change.
 - **Signed** → promote. Quote every answer in the Log's `promote` entry. If 2 was approved, record `gates_signed: G1 @ <plan_commit sha>`
-  (`@ <YYYY-MM-DD>` with no git) beside `plan_commit`; G2 extends it to `G1,G2`. If 2 was not asked, omit the field.
+  (`@ <YYYY-MM-DD>` with no git) beside `plan_commit`. If 3 was approved too, record `G1,G2` and write the design with one `builder-check · Tn` line
+  each into the Log. If 3 was refused or not asked, `/orchestrator` asks G2 before any build and then extends the field. If 2 was not asked, omit it.
 
 Unattended → no round: promote parks as the lifecycle section says.
 

@@ -46,6 +46,7 @@ Confirm before touching code. The request is never the sign-off. G1 is signed on
 ## G2 — Design gate (mvp + sprint-bulk)
 
 Before drafting a design or asking for sign-off, read `references/design-gate.md` in full and complete its checklist, the builder check included.
+**Signed at promote** — `gates_signed:` names G2, the Log holds the design and a `builder-check · Tn` line for each task, G1 still stands (§ G1) and no design has changed → do not ask G2 again. Anything missing or changed → show it and ask.
 No design gate passes from memory: a missing checklist file, an open assumption or a missing human sign-off blocks implementation.
 
 ## Continuation contract — when an unattended run may stop
@@ -83,7 +84,7 @@ A member's DoD is its own `## Done when`; § Plan carries only sprint-scoped met
    Resuming from a `/handoff` that lists an uncertain write → read its target back before any retry; a timeout is not a failure (`${CLAUDE_SKILL_DIR}/references/dispatch.md` § Uncertain writes).
    Resuming a member already in `in_progress/` or `review/` (git repos only) → before any edit or commit, list the commits since the `gates_signed` sha with their files. Leave out the task and record-keeping commits of this sprint (in a queue, also of its earlier sprints) that the Log or a ticked box accounts for, and those the Log records as settled for this member. One left that touches the member's files (`Layers:` or `## Touches`), its task file or the sprint file → stop and ask, naming it (unattended → park). Name any other in the report and the Log, and continue.
 1. **Batch G1** — one combined scope pass over the Plan, not asked again when § G1 **Signed at promote** holds — the pre-run sweep opens here (`references/sprint-bulk-run.md` § Sweep).
-2. **Batch G2** — one design pass through § G2; read `references/sprint-bulk-run.md` § Ownership and sequencing first and follow its **Batch G2** rule in full.
+2. **Batch G2** — one design pass through § G2, not asked again when its **Signed at promote** holds; read `references/sprint-bulk-run.md` § Ownership and sequencing first and follow its **Batch G2** rule in full.
 3. **Sequence** — before the first dispatch and before each wave, follow the same section's **Sequence** rule, with its **Batch G2** ownership and staging rules in context (a resumed or overnight run rereads them): preflight first, and any FAIL halts the wave.
 4. **Loop** — run each Plan task's implement, review, tick, move and commit sequence in `references/dispatch.md` § Members by reference. From the release containing ADR-045's 2026-11-12 amendment, all of its moves and ticks ride in the task's own work commits; earlier sprints' bare move commits stand;
    with no git (`git rev-parse --git-dir` fails) every move is a plain file move and a tick is checked against the promote entry's snapshot, not `plan_commit` (`lean-doc-generator/references/sprint-by-reference.md` § Without git);
