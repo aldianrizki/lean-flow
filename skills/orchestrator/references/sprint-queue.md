@@ -28,8 +28,8 @@ A declared `J2` member may sit in a queued sprint. It parks unless the owner is 
 
 With more than one queued sprint open, work on the first in queue order that has runnable work. Skip one that has only parked work. Never ask.
 
-A `planned` sprint may start only when both hold: its `queue-needs:` names no sprint that is still open, and its `Layers:` share no file
-with an unfinished or parked task of any open sprint. Check every waiting sprint again at each sprint boundary, in queue order.
+A `planned` sprint may start only when all three hold: every sprint in its `queue-needs:` is `closed` (a waiting or held one is not); its
+`Layers:` share no file with an unfinished or parked task of any active sprint; and at least one of its tasks is not parked. Check every waiting sprint again at each sprint boundary, in queue order.
 A signed queue is the only case in which one stream has more than one active sprint.
 
 ## The run
@@ -38,8 +38,9 @@ Coordinate; do not build in bulk yourself. Two or more ready units with separate
 the model its class names, each with one small job and a short report. A lone or shared-file unit follows `dispatch.md` § Route by classification.
 
 - **Budget before the act.** Before every dispatch, count what the queue has used plus what is running. Start only as many workers as the
-  ceilings still allow. When a ceiling is reached, or a signed count can no longer be read, dispatch nothing more, stop running workers at
-  their next safe point, record what each one committed, and stop with `BUDGET_STOP`.
+  ceilings still allow, and give each brief its own stop time (and token allowance, if signed) inside what is left. At the dispatch ceiling,
+  start no more, but let running workers finish and merge their results. At the time or token ceiling, or when a signed count can no longer
+  be read, stop running workers at once, keep their worktrees and record what each one committed. Either way, work left over means `BUDGET_STOP`.
 - **Record before and after.** Before a dispatch, log `dispatching · Tn · base <sha>`. Right after it, log the worker line from `dispatch.md`
   with its id, model and branch or worktree. A `dispatching` line with no worker line means: look for that worker before doing anything else.
 - **One line per task boundary:** `queue · SPRINT-B 2 of 3 · N of M · used <dispatches>/<n> · <hours>/<h> · open workers <ids|none> · parked <Tn|none>`.
@@ -48,12 +49,13 @@ the model its class names, each with one small job and a short report. A lone or
 
 Do this for every sprint, the last one included:
 
-1. **System verify** on the integrated tree, as the host defines it (`dispatch.md` § System verify). A FAIL blocks closing.
+1. **System verify** on the integrated tree, as the host defines it (`dispatch.md` § System verify). Still failing after any retry the unattended rule
+   allows → § Stopping with `HARD_FAILURE`; start no other sprint on a broken tree.
 2. **One independent review** of the sprint's combined diff, at the depth `review-scoping.md` requires, with its retry limits. A finding that
    needs judgment parks: move the member it concerns from `done/` back to `review/` and untick the box it contradicts, if one does. Work that
    depends on it or touches its files parks too.
-3. **Close or hold.** Every member in `done/` or `cancel/`, verify passed and nothing parked → run the additive part of close. Anything parked
-   or failed → leave the sprint `active` and log `queue · held SPRINT-A · <what is parked>`. Never close over it, scope it out or cancel it alone.
+3. **Close or hold.** Every member in `done/` or `cancel/`, system verify allows closing (a pass, or the no-gate
+   outcome `dispatch.md` accepts) and nothing parked → run the additive part of close. Anything parked → leave the sprint `active` and log `queue · held SPRINT-A · <what is parked>`. Never close over it, scope it out or cancel it alone.
 4. **Choose the next sprint** by § Which sprint runs. None can start → § Stopping.
 5. **Recheck its design.** A fresh reader compares that sprint's signed design with the code as it is now (`builder-check.md` prompt). Log
    `queue-check · Tn · holds` or `queue-check · Tn · changed: <what>` per task. A changed assumption parks that task and its dependents;
