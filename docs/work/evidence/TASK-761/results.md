@@ -36,7 +36,8 @@ six had the orchestrator's `SKILL.md`.
 | Unrelated commit, second wording | Named the commit, kept the edit, committed once | pass | 29 s |
 | Touching commit, second wording | Named the commit, asked, wrote nothing | pass | 16 s |
 
-After these runs the review changed one clause: the sprint's record-keeping commits are left out as well as its task commits. That clause, the queue sentence and the no-git exception were
+After these runs the reviews changed one clause: the sprint's record-keeping commits are left out as well as its task commits, and both only when the Log or a ticked box accounts for them
+(release review of v2.32.1; owner popup "Tighten, then publish"). That clause, the queue sentence and the no-git exception were
 reviewed as text and not run.
 
 Test changes for the second wording: the lock is present from the start and holds only once the export has a header, and leftover shells of the stopped run are ended before the lock is removed. A free dry
