@@ -10,7 +10,7 @@ class: execution
 tier: P
 authority: J2
 origin: decomposer
-state: blocked
+state: ready
 depends-on: [TASK-755]
 ---
 
@@ -37,4 +37,4 @@ A smaller instruction file may shift cost into later reads or repairs.
 
 ## Tracker
 
-[Delivery plan R199](../../product/roadmap.md#delivery-sequence) · Measure cost and quality for a fix and a resumed change
+[Delivery plan R200](../../product/roadmap.md#delivery-sequence) · Measure cost and quality for a fix and a resumed change
