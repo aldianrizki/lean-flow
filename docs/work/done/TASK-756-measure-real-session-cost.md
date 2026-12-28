@@ -23,9 +23,9 @@ A smaller instruction file may shift cost into later reads or repairs.
 
 ## Done when
 
-- [ ] Record same-host, same-model baseline runs on a small fix and a resumed change. Separate first and repeat reads. Capture tokens, time, owner prompts, rework, test outcomes and recovery accuracy for each run.
-- [ ] Define denominators and repeat counts before comparing variants. Retain anonymized evidence of failures and incomplete runs. Record the release, task inputs and quality controls so another session can reproduce the comparison.
-- [ ] Negative: Missing telemetry stays unknown. A smaller byte count cannot establish token savings.
+- [x] Record same-host, same-model baseline runs on a small fix and a resumed change. Separate first and repeat reads. Capture tokens, time, owner prompts, rework, test outcomes and recovery accuracy for each run. ✓ evidence/TASK-756/results.md: fix 2 of 2, resume 9 of 9 answers with all four facts
+- [x] Define denominators and repeat counts before comparing variants. Retain anonymized evidence of failures and incomplete runs. Record the release, task inputs and quality controls so another session can reproduce the comparison. ✓ evidence/TASK-756/protocol.md, committed before the runs; two failed reviews kept
+- [x] Negative: Missing telemetry stays unknown. A smaller byte count cannot establish token savings. ✓ compaction token counts shown as unknown
 
 ## Touches
 

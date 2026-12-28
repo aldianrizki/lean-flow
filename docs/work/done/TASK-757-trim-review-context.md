@@ -23,9 +23,9 @@ Successive reviews can reread unchanged material, but prior reviews caught real 
 
 ## Done when
 
-- [ ] Compare focused and original review on the same change with known defects and a clean sibling. Keep the governing decision, direct callers, tests and both review axes.
-- [ ] Record input tokens and detection results. Keep the change only if reads fall and all baseline findings remain detectable.
-- [ ] Negative: A changed dependency or governing decision must invalidate prior evidence. A missed seeded defect rejects the change.
+- [x] Compare focused and original review on the same change with known defects and a clean sibling, stopping after one focused run each if input does not fall. Keep the governing decision, direct callers, tests and both review axes. ✓ evidence/TASK-757/results.md; the fixtures have no tests
+- [x] Record input tokens and detection results. Keep the change only if reads fall and all baseline findings remain detectable. ✓ 143k against 143k: rejected, v2.32.0 text stays
+- [x] Negative: On the text that stays in use, a changed dependency or governing decision must invalidate prior evidence. A missed seeded defect rejects the change. ✓ both stale results rejected and reviewed again
 
 ## Touches
 

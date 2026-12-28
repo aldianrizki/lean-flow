@@ -3,7 +3,7 @@ sprint: 200
 slug: fix-the-biggest-waste
 owner: Maintainer
 last_updated: 2026-12-28
-status: active
+status: closed
 plan_commit: e535ebad
 gates_signed: G1,G2 @ 54700e1c
 update_trigger: sprint execute/close events
@@ -101,7 +101,32 @@ Cites: TASK-758
 
 | File | Task | Change |
 |---|---|---|
+| `docs/work/evidence/TASK-756/` | T1 | Protocol, answer key and v2.32.0 baseline |
+| `docs/work/evidence/TASK-771/` | T2 | Usage shares, protocol and results |
+| `docs/work/evidence/TASK-757/`, `TASK-758/` | T3, T4 | Protocols and results |
+
+No skill, template or manifest changed.
 
 ## Retro
 
-Written at close.
+**Goal:** tokens per delivered task 30% lower, **missed**: no tested change saved anything, so none was kept. Quality, **met** for the text in use: no lost decision, finding or approval in any finished run.
+
+**Score:** about 6.9 of 10, against an aim of 7.4. Friction and token cost stays at 4. Measurement goes from 6 to 7, because v2.32.0 now has a baseline with quality checks and the place where cost sits is
+known. This is the coordinator's judgment, not independently reviewed.
+
+**Cost:** US$8.24 of US$15. About US$0.87 went to three runs of unchanged text and US$0.51 to two reviews stopped by a limit set too low.
+
+**Worked**
+- Answer keys frozen before the runs made "reject" an easy call for both small ideas.
+- The free count of real sessions was the most useful result: 72% of weighted tokens sit in main-session calls above 200k.
+- The builder check found gaps in all four designs before any money was spent.
+
+**Friction**
+- The coordinator misread an older result and put it in the Plan; the builder check caught it.
+- Line endings broke two patches and one fixture change without stopping the run (L-285, count 2).
+- The long test could not have shown a saving at its size (L-348).
+
+**Limits:** small projects, one model, one to three runs each. Nothing here is proven for runs of hours.
+
+**Buckets routed:** Shipped → nothing, so no CHANGELOG entry. Tech debt → none new. Follow-ups → TASK-772. Learnings → L-348, and L-285 seen again, due for promotion at the next promote. TASK-759 stays in the
+backlog; its baseline found no repeated question to remove.

@@ -3,7 +3,7 @@ sprint: 200
 slug: fix-the-biggest-waste
 owner: Maintainer
 last_updated: 2026-12-28
-status: active
+status: done
 update_trigger: Scope, dependencies or evidence change before promotion
 ---
 
@@ -36,10 +36,10 @@ settings, worker model and job size, and any release.
 
 ## Members
 
-- [TASK-756 — Measure cost and quality for a fix and a resumed change](../../../docs/work/todo/TASK-756-measure-real-session-cost.md)
-- [TASK-771 — Keep long sessions small without losing work](../../../docs/work/todo/TASK-771-keep-long-sessions-small.md)
-- [TASK-757 — Reduce repeated review reads without losing findings](../../../docs/work/todo/TASK-757-trim-review-context.md)
-- [TASK-758 — Reuse valid context without losing resume state](../../../docs/work/todo/TASK-758-reuse-fresh-session-context.md)
+- [TASK-756 — Measure cost and quality for a fix and a resumed change](../../../docs/work/done/TASK-756-measure-real-session-cost.md)
+- [TASK-771 — Keep long sessions small without losing work](../../../docs/work/done/TASK-771-keep-long-sessions-small.md)
+- [TASK-757 — Reduce repeated review reads without losing findings](../../../docs/work/done/TASK-757-trim-review-context.md)
+- [TASK-758 — Reuse valid context without losing resume state](../../../docs/work/done/TASK-758-reuse-fresh-session-context.md)
 
 ## Plan
 

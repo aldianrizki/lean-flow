@@ -151,6 +151,12 @@ A worker's nested `claude -p` can be refused by the host's classifier (SPRINT-16
 
 ---
 
+## L-348 [tags: process] [status: active]: **Work out from known unit costs whether a paid test can show the effect before running it.** SPRINT-200 T2 paid US$1.89 for two short sessions to show that early compaction saves tokens. Each compaction writes about 45k tokens again, so the saving appears only after many more calls than the test had; the calibration numbers already said so.
+- seen: 2026-12-28 (SPRINT-200 T2)
+- count: 1
+- promoted: no
+- related: L-287 · TASK-771 · TASK-772
+
 ## L-347 [tags: process] [status: active]: **When agents skip a separate record twice, put its content in a line they already write; clearer wording for the extra record does not help.** SPRINT-198 T3 asked a resumed session for its own exit line for the dead one. Two live runs skipped it, the second after the rule was moved first and spelled out. Merged into the `resumed` line, it was written in the next run. Check such records in the files and tool calls, never in the session's report.
 - seen: 2026-12-28 (SPRINT-198 T3)
 - count: 1
@@ -668,7 +674,8 @@ SPRINT-172 made the error both ways. T3's first draft judged 9 must-FAIL fixture
 
 ## L-285 [tags: tooling] [status: active]: **A scratch development arm needs what a measured arm has: its snapshot is the research copy it runs on, and `inventory.json` sits beside it. Run a no-spend preflight before the paid batch.** SPRINT-160's first three development batches failed before any trial started: an arm JSON written with single backslashes, a scratch arms folder without the `inventory.json` that supplies the session model, and a snapshot naming the frozen A2 copy while `run-dev.ts` passes the research copy (a measured run refuses any repo other than the arm's snapshot). The last one showed only as `infra:harness-crash` with no message. A short preflight (load the arm, `freezePreflight`, `verifyPin`) named it and printed `PREFLIGHT-OK` before the paid launch.
 - seen: 2026-11-02 (SPRINT-160 T1/T2 development batch: three launches, no spend)
-- count: 1
+- seen: 2026-12-28 (SPRINT-200 T3 and T4: two patches failed to apply on line endings and three paid runs, about US$0.87, measured unchanged text)
+- count: 2
 - promoted: no
 - related: L-284 · TD-289
 

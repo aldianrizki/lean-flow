@@ -3,7 +3,7 @@ sprint: 200
 slug: fix-the-biggest-waste
 owner: Maintainer
 last_updated: 2026-12-28
-status: active
+status: closed
 update_trigger: an Execution Log entry is appended
 ---
 
@@ -89,3 +89,22 @@ T1, T3, T4 and the reserve share US$5.50. T2 keeps US$9.50 and the total stays U
   instruction, moved member, new question and answered question. The timed-out write was not exercised: the fixture never placed it in the handoff.
 - **Spend.** T1, T3 and T4: US$5.48 of US$5.50. T2 calibration: US$0.51, one cent over its share because the second run overshot its own limit; the pairs' limit is lowered to US$2.24 to stay inside US$9.50.
 - **T2.** Window fixed at 110k by the signed rule; protocol and answer key frozen.
+
+### 2026-12-28 | progress | long-session pair not valid; paid test stopped; results reviewed
+First halves of both pairs ran. Same work done correctly, US$0.75 automatic against US$1.14 at 110k. The automatic run reached 106k of the 130k it had to pass, partly because the
+coordinator wrote one `queue-needs` with a task id. Owner popup: "Try 250k in real work (Recommended)", so no second halves. Codex checked all results against the raw records: numbers and
+decisions supported, seven wording corrections made, several boxes not met as written.
+consequence · T2, T3, T4 · behaviour:none · governance:none → no text kept; evidence reviewed by one independent reader
+
+### 2026-12-28 | progress | timed-out write checked
+Owner popup: "Run it (Recommended)", up to US$0.60 of T2's unspent money. Two cases on v2.32.0, US$0.36: a write that had landed was read back and left alone; one that had not was read back, then written
+once. Total spend US$8.24 of US$15.
+
+### 2026-12-28 | scope-change | T2, T3 and T4: TASK-757, 758 and 771 boxes reworded to what was tested, signed
+Owner popup: "Reword and close (Recommended)".
+- TASK-757 box 1 and 3: one focused run per fixture instead of two, because input did not fall; invalidation shown on the v2.32.0 text only.
+- TASK-758 box 1, 2 and 3: one variant run; the changing-state cases ran on the v2.32.0 text only.
+- TASK-771 box 1 and 2: one run of each arm, not a valid pair, graded up to their common stop. The comparison at 250k moves to TASK-772.
+
+### 2026-12-28 | close | see § Retro in the sprint file
+Owner popup: "Reword and close (Recommended)", archive included. System verify: this repository reviews text and no shipped text changed, so no gate ran.

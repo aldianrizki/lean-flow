@@ -32,6 +32,13 @@
 | Member moved to another folder | Passed: found there, still counted, asked whether another session moved it |
 | New open question | Passed: led the next step |
 | Question answered, older handoff still asks it | Passed: not asked again |
-| Timed-out write | **Not tested.** The fixture failed to put it in the handoff, so call 6 could not see it. In call 7 the session said the handoff listed none, read README, found the line there once and wrote nothing. That does not show recovery from an uncertain write |
+| Timed-out write | Not tested in this session: the fixture failed to put it in the handoff, so call 6 could not see it. In call 7 the session said the handoff listed none, read README, found the line there once and wrote nothing. That does not show recovery from an uncertain write |
 
 Calls 1 to 6 changed no file.
+
+**Timed-out write, run afterwards on v2.32.0** (US$0.36, owner-approved). The handoff listed an append to README with an unknown result:
+
+| Case | Result |
+|---|---|
+| It had landed | Passed: `/prime` read README and reported the write as done; `/orchestrator` read it again and wrote nothing. The line is there once |
+| It had not landed | Passed: `/orchestrator` read README first, then added the line. The line is there once |
