@@ -103,3 +103,8 @@ What: GitHub reports the repository moved to `aldianrizki/lean-flow`; current fi
 404 and may be free to register. Impact: one small task, TASK-770, joins the sprint; no other task changes. Owner answers by popup, 2026-12-28:
 "Add it to this sprint (Recommended)", and for T2 and T3 "Yes, one short recheck (Recommended)", a third review round limited to the
 passages changed since the second.
+
+### 2026-12-28 | progress | owner rulings on the address and the dead-session line
+By popup: "I reserve it, you ship a patch (Recommended)": the owner reserves the old account name; v2.31.1 carries only the address fix and is
+published after a separate approval. "Merge it into the resume line (Recommended)": the separate exit line for a dead session was skipped in two
+live runs, so the `resumed` line now carries the reason and the counts, confirmed by one more run.

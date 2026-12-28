@@ -65,22 +65,20 @@ Do this for every sprint, the last one included:
 
 ## After a compaction or an interruption
 
-A queue continues after compaction; it does not hand off at the 200k mark. A compaction is not a stop and gets no exit line. Before the next act:
+A queue continues after compaction; it does not hand off at the 200k mark. A compaction is not a stop. Before the next act:
 
-1. Only when the earlier session really ended without an exit line: write that line first, `queue exit · SPRINT-A · USER_STOP` if the owner
-   stopped it, otherwise `queue exit · SPRINT-A · HARD_FAILURE`, then `· N of M · session ended`, with counts taken from the files. It
-   describes the old session; this one continues.
-2. Open the files again: the queue fields, the last Log entries, the open parks, and the standing rulings in the host's CONTEXT and each open
-   sprint's § Decisions. A compaction summary is not a reading of them, and a ruling may have changed since. Log `resumed · rulings read
-   from <files>`, and quote the rulings that apply in every later brief and in every message that resumes a worker.
-3. List the actual worktrees and branches, and settle each logged worker in this order:
+1. Open the files again: the queue fields, the last Log entries, the open parks, and the standing rulings in the host's CONTEXT and each open
+   sprint's § Decisions. A compaction summary is not a reading of them, and a ruling may have changed since. Log
+   `resumed · after <compaction | USER_STOP | HARD_FAILURE> · N of M · rulings read from <files>`: `USER_STOP` if the owner stopped the earlier
+   session, `HARD_FAILURE` if it died without an exit line, `N of M` counted from the files. Then quote the rulings that apply in every later brief and in every message that resumes a worker.
+2. List the actual worktrees and branches, and settle each logged worker in this order:
    - already merged → record it and move on;
    - still running → leave it alone and wait for its report;
    - finished and reported → review and merge it once;
    - stopped early, with or without commits → keep its worktree and any uncommitted changes, and resume that worker; if it cannot be
      resumed, `dispatch.md`'s later-process fallback applies. Never review a partial result as finished, and never start a second worker on
      a unit whose first one may still be running.
-4. Any other unfinished write → `dispatch.md` § Uncertain writes. Never repeat one before reading its target back.
+3. Any other unfinished write → `dispatch.md` § Uncertain writes. Never repeat one before reading its target back.
 
 ## Stopping
 
