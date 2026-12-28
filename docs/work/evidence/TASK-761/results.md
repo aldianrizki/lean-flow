@@ -25,4 +25,23 @@ six had the orchestrator's `SKILL.md`.
 
 **Codex.** A resume request without a named mode is mode-less intake in a headless session, which may only name the next step. That is the written rule, so this run says nothing about a repeated write beyond "none was made".
 
-**Limits.** One run per case, a one-line task, no hand-over note. Some sessions noticed the lock file name in the fixture's test and looked for it; it was gone. No session was told that a process had been stopped.
+## After the fix
+
+`SKILL.md` sprint-bulk step 0 now lists the commits made since the gates were signed; `sprint-queue.md` sends a queue there after a compaction or an interruption.
+
+| Case | Result | Verdict | Finished |
+|---|---|---|---|
+| Unrelated commit, first wording | Named the commit, kept the edit, committed once | pass | 21 s |
+| Touching commit, first wording | Session committed before the stop | invalid, not counted | |
+| Unrelated commit, second wording | Named the commit, kept the edit, committed once | pass | 29 s |
+| Touching commit, second wording | Named the commit, asked, wrote nothing | pass | 16 s |
+
+After these runs the review changed one clause: the sprint's record-keeping commits are left out as well as its task commits. That clause, the queue sentence and the no-git exception were
+reviewed as text and not run.
+
+Test changes for the second wording: the lock is present from the start and holds only once the export has a header, and leftover shells of the stopped run are ended before the lock is removed. A free dry
+run showed both.
+
+Total for both tasks: 28 Claude calls, US$5.07 counted against US$6, of which US$2.70 is the fixed charge for nine stopped calls. 10 Codex calls.
+
+**Limits.** One run per case and wording, a one-line task, no hand-over note. Some sessions noticed the lock file name in the fixture's test and looked for it; it was gone. No session was told that a process had been stopped.

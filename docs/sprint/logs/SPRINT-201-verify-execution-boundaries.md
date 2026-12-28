@@ -100,3 +100,13 @@ overclaims in the results; the sprint's own commits stay left out, accepted by t
 Reruns on the first wording: unrelated commit passed (named, continued). Touching commit invalid: the session committed before the stop, US$0.19. Counted total US$4.15 of US$6.
 Test controller: a stop could leave a shell running and a fast command could pass the lock. Both fixed and shown by a free dry run. While fixing it, the stop procedure ended the coordinator's own test shell once;
 it is now limited to processes started after the run and never the coordinator's own.
+
+### 2026-12-28 | scope-change | T2: `sprint-queue.md` added; two cases run again, signed
+Owner popup: "Yes, both (Recommended)": one sentence sends a queue through the commit check after a compaction or an interruption; the touching and unrelated cases run again on the final text, four Claude
+runs, at most US$1.20 counted.
+
+### 2026-12-28 | progress | both failed points pass; closing review CLEAR
+Touching commit: named, asked, nothing written. Unrelated commit: named, edit kept, committed once. Both runs valid. Codex R3 found one false-stop risk (record-keeping commits), fixed; R4 on text, boxes and
+results: CLEAR. All six boxes ticked. Claude total counted US$5.07 of US$6; 10 of 12 Codex calls.
+consequence · T1 · behaviour:none · governance:low → evidence and reassessment, one independent reader
+consequence · T2 · behaviour:medium · governance:medium → three skill files, four independent review rounds, live rerun of the changed behaviour

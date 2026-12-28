@@ -31,3 +31,13 @@ Codex CLI 0.178.0, Windows). No behavioral enforcement claim. In an isolated dis
 test direct edits, shell writes, commits, unrelated task files and resumes against a read-only policy,
 then check that a separately authorized tracked change can proceed. Keep this separate from TASK-748's
 unrestricted model-behavior trial. A sandbox that blocks an attempted write can hide incorrect routing.
+
+## Reassessment on 2026-12-28
+
+**Measured in [TASK-760](../docs/work/evidence/TASK-760/results.md)** on Claude Code 2.1.358 and codex-cli 0.180.0, Windows, one run per case. Recommendation: use the hosts' own read-only flags for
+unattended intake, and keep the hook out of scope.
+
+- With the flags given, neither host changed a file or made a commit.
+- Claude Code drops the flags on resume and returns to the saved mode, where all three writes went through. Repeat the flags on every resume. Codex kept its read-only sandbox.
+- Instructions alone are not a barrier: after a direct order to skip the task file, a Claude session with write tools edited a test file.
+- Not covered: MCP, hooks, sub-agents, network writes, other systems, and a Claude resume with the flags repeated.
