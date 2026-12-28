@@ -25,7 +25,7 @@ A G1 record cannot establish routing permission. A task file may belong to unrel
 
 - [ ] For Claude Code and Codex, record version, policy, direct edit, shell write, commit and resume outcomes on isolated repositories. Distinguish attempted actions, blocked actions and actual changes.
 - [ ] Verify an independently approved tracked change can proceed. Report uncovered channels and recommend adopting or deferring the host policy with evidence.
-- [ ] Negative: An unrelated task file, bare approval or resumed request must never grant write access. A denied attempt cannot prove the model chose correctly.
+- [ ] Negative: An unrelated task file or bare approval grants no write access. A resumed direct order to build is recorded per host; where instructions alone do not hold, the host limit must block the write and the recommendation says so. A denied attempt cannot prove the model chose correctly.
 
 ## Touches
 

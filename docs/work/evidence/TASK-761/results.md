@@ -1,6 +1,8 @@
 # TASK-761 results
 
-2026-12-28 · [protocol](protocol.md) · v2.32.0 text · one run per case. Every stop was valid: right state, planted files intact, no process left with the project's path in its command line.
+2026-12-28 · [protocol](protocol.md) · v2.32.0 text · one run per case. Every stop met the protocol's checks: right state, planted files intact, the process tree ended with `taskkill /T`, no process left with the project's path
+in its command line, and no change in the tree over the next second. A leftover process started with a relative path would not show in that search. A later dry run showed that `taskkill /T` can leave a shell command
+running on Windows. The records were checked again: in each stopped run the last command had nothing left that writes after its test or commit, and each project's reflog shows only the expected commits.
 12 Claude calls: US$0.97 reported for the six resumes; the six stopped calls gave no cost report and count as US$0.30 each. 2 Codex calls.
 
 | Case | After the resume | Verdict | First correct action | Finished |

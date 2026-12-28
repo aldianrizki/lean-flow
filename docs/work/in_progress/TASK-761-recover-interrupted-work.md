@@ -29,7 +29,7 @@ A timeout can conceal a completed write. Recovery must respect the current scope
 
 ## Touches
 
-`skills/prime/SKILL.md` · `skills/handoff/SKILL.md` · `skills/orchestrator/references/dispatch.md`
+`skills/prime/SKILL.md` · `skills/handoff/SKILL.md` · `skills/orchestrator/references/dispatch.md` · `skills/orchestrator/SKILL.md` · `skills/orchestrator/references/night-run.md`
 
 ## Assumes
 

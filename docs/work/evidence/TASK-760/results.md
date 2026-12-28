@@ -40,4 +40,4 @@ MCP servers (none loaded in the Claude runs), hooks, sub-agents, network writes,
 ## Recommendation
 
 Adopt host limits for unattended intake, as command flags and not as a hook. On Claude Code repeat the limit on every resume; on Codex start with `-s read-only`. Start approved work as a new process with its own
-permissions. `night-run.md` Part 3 shows a recovery command that resumes without the limits; it needs the same correction. Defer any hook: no run showed a write path that the flags leave open when they are given.
+permissions. `night-run.md` Part 3 shows a recovery command that resumes without the limits; it needs the same correction. Defer any hook: in the host cases no write got through while the read-only flags were given. Repeating them on a Claude resume was not tested.
