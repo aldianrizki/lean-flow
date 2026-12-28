@@ -65,7 +65,8 @@ Do this for every sprint, the last one included:
 
 ## After a compaction or an interruption
 
-A queue continues after compaction; it does not hand off at the 200k mark. A compaction is not a stop. Before the next act:
+A queue continues after compaction; it does not hand off at the 200k mark. A compaction is not a stop. Before the next act, and before any Log
+entry, merge or worker resume below, run the commit check of `SKILL.md` sprint-bulk step 0 for each member in `in_progress/` or `review/`. Then:
 
 1. Open the files again: the queue fields, the last Log entries, the open parks, and the standing rulings in the host's CONTEXT and each open
    sprint's § Decisions. A compaction summary is not a reading of them, and a ruling may have changed since. Log

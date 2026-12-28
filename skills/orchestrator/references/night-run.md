@@ -649,10 +649,11 @@ A small wrapper the OS scheduler runs alongside Part 2's `claude -p` call — no
   scaled to the run's task size — raise for large/slow tasks, lower for small ones).
 - **On stall**: SIGTERM the `claude -p` process — it runs `SessionEnd` then exits 143 (verified by
   testing), the same clean-exit path a closed terminal triggers.
-- **Recovery**: the kill handler fires one final `claude -p --resume <session-id> "/handoff"` so the
-  handoff doc lands in the OS temp dir exactly as a human-ended session would.
+- **Recovery**: the kill handler fires one final `claude -p "/handoff" --resume <session-id> --permission-mode dontAsk
+  --allowedTools "<built list>"` so the handoff doc lands in the OS temp dir exactly as a human-ended session would. Repeat the run's own
+  permission flags on every resume: Claude Code does not keep them and falls back to the saved default mode.
 - **Shape** (pseudo): `every K min → if idle > N min → SIGTERM → wait for exit 143 → claude -p
-  --resume <session-id> "/handoff"`.
+  "/handoff" --resume <session-id> <the run's permission flags>`.
 - **Resume**: next session opens with `/prime`, which already reads a referenced handoff doc — no
   new resume mechanism.
 - **The rollup still lands on a stall.** A SIGTERM'd run exits through the launcher's wrapper like any
