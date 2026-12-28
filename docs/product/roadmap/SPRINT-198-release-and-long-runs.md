@@ -3,13 +3,13 @@ sprint: 198
 slug: release-and-long-runs
 owner: Maintainer
 last_updated: 2026-12-28
-status: planned
+status: done
 update_trigger: Scope, dependencies or evidence change before promotion
 ---
 
 # SPRINT-198 — Release what is done and make long runs work
 
-> **Promoted 2026-12-28.** [Active Plan](../../sprint/SPRINT-198-release-and-long-runs.md). The text below is the earlier proposal, kept as history.
+> **Promoted 2026-12-28.** [Closed plan](../../sprint/archive/SPRINT-198-release-and-long-runs.md). The text below is the earlier proposal, kept as history.
 
 > The finished fixes reach installed copies, and one approved queue of sprints can run without the owner standing by.
 

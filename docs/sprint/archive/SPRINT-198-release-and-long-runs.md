@@ -6,6 +6,7 @@ last_updated: 2026-12-28
 status: closed
 gates_signed: G1,G2 @ b3ee4618
 plan_commit: e84fca32
+close_commit: 05ab54c6
 update_trigger: sprint execute/close events
 ---
 
@@ -16,7 +17,7 @@ update_trigger: sprint execute/close events
 
 ## Goal and measure
 
-[Roadmap R198](../product/roadmap.md#delivery-sequence)
+[Roadmap R198](../../product/roadmap.md#delivery-sequence)
 
 | Target | Start | How it is measured |
 |---|---|---|
