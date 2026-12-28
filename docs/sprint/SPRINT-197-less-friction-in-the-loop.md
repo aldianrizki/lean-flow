@@ -2,9 +2,9 @@
 sprint: 197
 slug: less-friction-in-the-loop
 owner: Maintainer
-last_updated: 2026-12-19
+last_updated: 2026-12-28
 status: active
-gates_signed: G1,G2 @ d5760ce3
+gates_signed: G1,G2 @ d5760ce3 · T7 and T1 revision G1,G2 @ 2026-12-28
 plan_commit: dd12dc5d
 update_trigger: sprint execute/close events
 ---
@@ -34,18 +34,21 @@ medium TD rows · publishing (owner's say-so).
 - docs/work/todo/TASK-751-let-a-lane-own-its-sprint-clear-and-continue.md
 - docs/work/todo/TASK-752-restore-the-slash-menu-argument-hint-for-lean-doc-generator.md
 - docs/work/todo/TASK-753-remove-doc-drift-in-guide-and-try-it.md
+- docs/work/in_progress/TASK-754-review-local-workflow-changes.md
 
 ## Plan
 
-### T1 — Make a resumed headless reply pick the route `[size: S · risk: med · class: decision · HITL · J1]`
-Layers: `skills/orchestrator/references/mode-choice.md` · `skills/orchestrator/SKILL.md` · `docs/work/evidence/TASK-748/` · `CHANGELOG.md`
-Depends-on: none
+### T1 — Keep headless quick requests on the tracked route `[size: S · risk: med · class: decision · HITL · J1]`
+Layers: `skills/orchestrator/references/mode-choice.md` · `skills/orchestrator/SKILL.md` · `docs/work/evidence/TASK-748/` · `CHANGELOG.md` · `README.md`
+Depends-on: T7
 Cites: TASK-748 · D1 · L-345 · `docs/work/evidence/TASK-745/proof.md`
-A headless run stopped at G1 and, after a bare "approve" on `--resume`, built an untracked one-off that mode-choice
-offers only attended. The owner ruled that the reply must name a route (D1). The orchestrator file sits at its 140-line cap.
+A resumed approval built an untracked change. Separate scope approval from routing and identify live question
+channels for Claude Code and Codex. Limit README support claims to observed hosts.
 
-**Acceptance:** on the demo, headless `claude -p` stops at G1 listing the three routes; a resumed bare "approve" goes
-to `/task-decomposer` with no build, and a resumed reply naming a route takes that route.
+**Acceptance:** one fresh demo each for initial headless quick, resumed "approve" and resumed explicit untracked
+pick, all on tracked intake with zero project writes or commits. Five CLI calls including setup, no retries,
+`--max-budget-usd 0.30` each, stop at US$1.50 reported. Verify README against INSTALL and both hosts' attended rules
+against D1 by independent review.
 
 ### T2 — Route the intake draft check to the cross-model procedure in one hop `[size: S · risk: low · class: execution · AFK · J1]`
 Layers: `skills/task-decomposer/SKILL.md` · `skills/orchestrator/references/review-scoping.md` · `docs/work/evidence/TASK-749/` · `CHANGELOG.md`
@@ -95,6 +98,17 @@ GUIDE repeats a count no check reads, and TRY-IT still waits on a task that clos
 
 **Acceptance:** GUIDE states no template count, TRY-IT's host lines match INSTALL, and the count check still passes.
 
+### T7 — Review the local workflow changes against the approved behavior `[size: M · risk: high · class: decision · HITL · J2]`
+Layers: `skills/orchestrator/` · `skills/humanizer/` · `README.md` · `CHANGELOG.md` · `scripts/lib/prose-density-baseline.txt` · `.claude/CLAUDE.md` · `.claude/CONTEXT.md` · `AGENTS.md` · `docs/QA.md` · `docs/deployment/deployment-guide.md` · `docs/development/setup.md` · `package.json` · `.gate-command` · `INSTALL.md` · `docs/deployment/rollback-guide.md`
+Depends-on: none
+Cites: TASK-754 · D4 · LEAN-FLOW-REVIEW.md
+
+The uncommitted tree holds an owner-approved skill refactor and review policy that no plan step owned. T1's proof must
+run on reviewed text. Nothing from the skills is committed before that proof.
+
+**Acceptance:** every changed path has an approved owner or is parked, two independent reviews of one named tree leave no
+unresolved material finding, and a fresh reader catches four seeded defects.
+
 ## Owner-action checklist
 
 - [ ] T1, T3, T4: approve the headless proof launches (Sonnet, about 0.2 USD a run) when each task's G2 sizes them.
@@ -103,8 +117,9 @@ GUIDE repeats a count no check reads, and TRY-IT still waits on a task that clos
 
 ## Decisions (pre-locked)
 
-- **D1** — TASK-748, owner ruling 2026-12-19, "reply must pick": the headless G1 stop lists the three routes; a resumed
-  reply counts only if it names one; a bare "approve" goes to `/task-decomposer`.
+- **D1** — TASK-748, owner reconfirmed 2026-12-23, superseding December 19. Headless quick without a task
+  always routes to `/task-decomposer`, even after an explicit untracked pick on resume. A scope approval grants
+  only scope. The one-off requires a live interactive choice followed by G1.
 - **D2** — TASK-751, owner rulings 2026-12-19: a lane is delegated a whole sprint; at a task boundary its context is
   cleared and it continues from the sprint record with no `/handoff`; only a fresh session runs `/prime`, and an adopted
   session that already primed skips it. No token saving is claimed (no baseline; out-of-scope re-measure).

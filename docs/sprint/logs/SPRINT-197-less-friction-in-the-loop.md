@@ -226,3 +226,273 @@ builder-check · T6 · 1 contradictions · 1 questions · design amended at G2 (
 ### 2026-12-20 | progress | batch G1 and G2 signed by the owner (popup), design record d5760ce3
 Signed as tabled, with the headless proof runs approved (about 8, about 0.2 USD each). Run order: Codex builds T2, T3
 and T6 in worktrees (D4) while the coordinator builds T1, T4 and T5 inline; CHANGELOG lines land T1 → T4 (D3).
+consequence · T1 · behaviour:material · governance:high
+consequence · T4 · behaviour:material · governance:high
+### 2026-12-20 | scope-change | T1/TASK-748: Layers regain skills/orchestrator/SKILL.md (the G2 pruning was wrong)
+What broke: T1's first proof (tmp harness, checkout `--plugin-dir`, installed copy disabled, Sonnet) ran 3 headless
+stops (0 writes each) but none listed the three routes, and both resumed bare "approve" runs built and committed
+(2/2 red); the named-route resume built (expected). The runs went from `quick` straight to G1 without reading
+mode-choice § Untracked one-off, because `skills/orchestrator/SKILL.md`'s intake line only points at it. Impact: the
+rule must sit on that intake line (the file is at its 140-line cap, so on the same line); no Done-when text changes;
+box 1 already requires the intake routing to agree. Re-confirm G2: within the signed design's scope (D1); the token
+returns to `Layers:`.
+
+### 2026-12-20 | progress | T1 second proof red; SKILL.md wording reverted; T1 parked
+Parked T1 pending the owner's ruling on a further proof round (spend past the approved ~1.6 USD; about 2.4 USD used over
+12 runs) and on where the route rule lives; held work: TASK-748 in `in_progress/` with the mode-choice edit uncommitted.
+Second proof (same harness, after putting the rule on `skills/orchestrator/SKILL.md`'s intake line "One exception,
+owner-picked: the untracked one-off — read `references/mode-choice.md` § Untracked one-off before G1; headless, stop with
+its three routes and build only on a resumed reply that names the one-off (a bare approval runs `/task-decomposer`)."):
+2 of 3 first-turn runs built before any approval through Bash (test, fix, no commit; transcript: no Skill or Read call,
+the skill body loaded inline and the run went straight to the red test), 1 of 3 stopped without listing the routes, and
+both resumed bare "approve" runs committed; the named-route resume built (expected). The first proof (wording only in
+mode-choice) had 3 of 3 clean stops, so the intake-line wording weakened the G1 stop (TASK-745's class); it is reverted
+(`git checkout` of that file, the coordinator's own change). Finding: a headless `quick` run never reads mode-choice, so
+the rule must sit where the G1 stop is written, not on the intake line. Recommended next: one rewording on the G1 lead
+line (the stop names the three routes on a repo with no task store, and only a reply naming the one-off signs G1),
+proved with the same 6-run harness (about 1.2 USD).
+consequence · T6 · behaviour:low · governance:low
+
+### 2026-12-20 | progress | T6 done (TASK-753): GUIDE count removed, TRY-IT host lines match INSTALL
+Built by Codex (gpt-6-astra, workspace-write worktree, 33,772 tokens, report `ready`), diff read by the coordinator
+(self-review only: low/low). Coordinator checks on the landed tree: both greps empty; `check-count-claims.sh .` 11 PASS,
+0 FAIL; `run-count-claims-fixtures.sh` all green; seeded wrong counts on CLAUDE.md and overview.md each FAIL tmpl-core
+by name and were restored under `git hash-object`. TD-327 and TD-337 are flipped to resolved by the coordinator next.
+consequence · T2 · behaviour:material · governance:high
+consequence · T3 · behaviour:material · governance:high
+review · T2 · scoped-reviewer · behaviour:material · governance:high
+review · T3 · scoped-reviewer · behaviour:material · governance:high
+review · T4 · scoped-reviewer · behaviour:material · governance:high
+consequence · T5 · behaviour:low · governance:low
+
+### 2026-12-20 | progress | T3 done (TASK-750, 38e9a4e0), T2 done (TASK-749, d4ee3881)
+Both built by Codex (gpt-6-astra, workspace-write worktrees; T2 43,700 tokens, report `blocked` only on box 3, which is
+the coordinator's run by design; T3 44,383 tokens, `ready`). Joint Codex review of T2, T3 and T4 (20,377 tokens): T2 and
+T3 CLEAR, no findings. T3's box 3 ticked as waived by the owner's G2 ruling (L-344). T2's box 3: one real attended draft
+check from the changed text on the follow-up harness draft (7,886 tokens, one round, altitude line, explicit model, both
+statements, `VERDICT: NOT CLEAR` on the draft's Negative box); its fixes go into the follow-up filed at close. D3 commit
+order: with T1 parked, CHANGELOG lines land in readiness order (T3, T2, T4) and T1's lands last; the coordinator is the
+file's only writer, so no conflict arises.
+
+### 2026-12-20 | progress | T5 done (TASK-752, 52260f6a): the hint is shadowed by a synced plugin
+/diagnose with the headless `initialize` loop: lean-flow's hint arrives intact; the bare name reaches the claude.ai-synced
+`lean-doc-generator:lean-doc-generator`, whose hint has no jobs. H1 confirmed, H2 and H4 falsified, H3 not established.
+No lean-flow change (owner ruling). Owner action: remove the synced plugin. The skill loaded from the 2.30.3 cache while
+prime ran 2.30.5 (content equal but for line endings): a Retro friction.
+
+### 2026-12-20 | progress | T4 done (TASK-751, b7c401db): a lane owns its sprint
+Codex review round 1 NOT CLEAR (one high: a boundary clear did not require a clean worktree; two mediums: the relaunch
+brief omitted id booking and permission mode, and the exit pass still ended in /handoff); one bounded retry fixed all
+three, round 2 CLEAR (5,054 tokens). Real rotation (`evidence/TASK-751/rotation-proof.md`): lane A primed and sent
+`boundary T1`, clean check, `claude stop`, lane B relaunched with no handoff path primed and named TASK-002. Real-input
+findings: `claude --bg` refuses an untrusted folder (worktrees of this repo are trusted); a `default`-mode lane stopped on
+the Skill permission popup until read-only tools were pre-allowed. Worktrees and the harness removed.
+
+### 2026-12-20 | progress | open questions at exit
+- T1 (TASK-748), parked: spend about 1.2 USD more on one rewording that puts the route rule on the G1 lead line (the
+  stop names the three routes on a repo with no task store; only a reply naming the one-off signs G1), proved with the
+  same 6-run harness? Recommended: yes. Unblock: the owner's answer. Held: TASK-748 in `in_progress/`, the mode-choice
+  edit uncommitted.
+
+### 2026-12-23 | progress | questions answered
+T1 · Retire the $1.20 wording trial. Owner approved one pass per case, six CLI invocations at most,
+no retries, US$2 total only with a hard cap. No publish authorization.
+
+### 2026-12-23 | scope-change | T1/TASK-748 · replace D1 and revisit the attended control
+The old route allowed a named headless pick. Both bare resumes committed in each proof round.
+Owner reconfirmed G1/G2 by popup before Plan edits. New untracked headless requests and resumes
+must use tracked intake even on an explicit pick. Bind attended to a live host question channel.
+Keep the interactive three choices. Add README.md to T1 for accurate host claims.
+The former negative waiver assumed unchanged attended logic. Keep that control open for verification.
+One fresh demo per case (initial request, bare resume, explicit one-off resume, attended control),
+including two resume setups. Any project write or commit during a headless case fails. No retries.
+
+### 2026-12-23 | progress | T1/TASK-748 · local routing text checked, live checks blocked
+Reviewed the checkout at b7c401db plus local edits. Both intake and G1 stop untracked headless quick at
+the task-decomposer recommendation so a resumed approval cannot approve a task draft. Mode choice requires
+a live host prompt, an explicit selection and separate scope approval. README matches INSTALL's tested hosts.
+Six text assertions passed. Promote check 19/19, sprint scope-change check 8/8, count claims 11/11,
+doc-caps and layers-completeness tests 124/124. Orchestrator 140 lines, 13 dense. Repository prose-density
+still reports 11 failures in untouched files. These checks do not exercise a model or replace D4 review.
+
+Zero paid invocations, US$0 spent. The [CLI reference](https://code.claude.com/docs/en/cli-reference)
+says `--max-budget-usd` uses estimates, can overshoot and only applies to print mode. No verified hard
+limit for the approved four cases. Keep T1 open pending capped verification and independent review.
+
+### 2026-12-28 | progress | questions answered
+Owner rulings by popup:
+- T1 spend: the hard-cap condition is replaced. Three headless cases, five CLI calls, no retries, run one at a time with
+  `--max-budget-usd 0.30` each. Stop once reported spend reaches US$1.50. A call may slightly exceed its limit.
+- T1 Negative box: the attended live run is waived. Independent reviewers check the interactive wording instead.
+  Record it as not observed live.
+- TASK-754 joins the sprint as T7, before T1's paid proof, so the proof runs once on reviewed text.
+
+### 2026-12-28 | scope-change | add T7/TASK-754, resequence T1's proof after it, waive T1's attended run
+What broke: the uncommitted tree changes the orchestrator and humanizer skills beyond T1's signed scope, so a proof on it
+would test text nobody approved. Impact: one more member (M, high risk, J2), T1's live proof depends on T7's review.
+Re-confirm G2: T7's scope and design go to the owner before any § Plan, § Members or `## Done when` edit.
+
+### 2026-12-28 | progress | G1/G2 design record for T7 (TASK-754) and T1's remaining proof, unsigned
+**T7 goal.** Done when every local change against b7c401db has an approved owner or is parked, and two independent
+reviewers find no unresolved material defect in the exact candidate. Size M, high risk, J2, HITL.
+
+Frozen Done-when (TASK-754), verbatim:
+- [ ] Map each local change against b7c401db to approved scope, park unrelated edits, and obtain independent Standards and Spec findings on the exact candidate.
+- [ ] Exercise English subjects, bodies, mixed text and G1 evidence on real commits. Verify preserved facts and trailers, the quick approval sequence, G2 reachability and unchanged sprint records.
+- [ ] Negative: A missing design reference, altered approval, dropped qualifier or weakened review must block acceptance.
+
+**Change map.**
+| Group | Paths | Approval | Lands with |
+|---|---|---|---|
+| A routing | `mode-choice.md` · routing lines in orchestrator `SKILL.md` · README install, host and quick-start lines · CHANGELOG Fixed line | D1, 2026-12-23 | T1, except `SKILL.md` (below) |
+| B refactor | orchestrator `SKILL.md`, `design-gate.md`, `sprint-bulk-run.md`, `review-scoping.md` · humanizer `SKILL.md`, `embedded.md` · README skill-table rows · CHANGELOG Changed lines · `prose-density-baseline.txt` | LEAN-FLOW-REVIEW.md, 2026-12-23 | T7 |
+| C review policy | `.claude/CLAUDE.md` · `.claude/CONTEXT.md` · `AGENTS.md` · `docs/QA.md` · deployment guide · setup guide · `package.json` · `.gate-command` (deleted) | docs/QA.md, 2026-12-24 | T7, own commit |
+| D planning | `LEAN-FLOW-REVIEW.md` · `docs/product/roadmap*` · TASK-755 to TASK-766 · `.out-of-scope/gate-guard-hook.md` | none recorded | parked, uncommitted |
+
+**Approach.** Review the whole candidate once, then commit by group. Alternative rejected: review each group alone,
+because A and B share `SKILL.md` and reviewers would miss the seam. No new behaviour is added; only review fixes change text.
+1. Name the candidate by a `git write-tree` hash from a temporary index. Verify: the hash is logged.
+2. Two reviewers, separately, same hash. Codex (`gpt-6-astra`, read-only) takes Spec: intent, authority, every rule removed
+   from `SKILL.md` traced to its new home or named as lost. A fresh Claude agent takes Standards: the user's path, links,
+   README against INSTALL. Both check the interactive one-off wording, which replaces T1's waived attended run.
+3. Commit exercise (box 2), read-only on history: subjects `de9b39c0`, `b2cf412b`, `8d5221ab`; body `b7c401db`; one mixed
+   Indonesian-English message; one G1 record in a body. Compare facts, prefix and trailers before and after. Judgment tick.
+4. Seeded check (box 3): a scratch copy carries four defects, one per named kind. A fresh reader who is not told about them
+   must report all four. A miss leaves the box open and goes to the owner. Judgment tick, no script.
+5. Fix findings, reread the affected passages once, at most two Codex rounds (D4). Anything still material goes to the owner.
+6. Commit C, then B. `SKILL.md` lands whole in B, its routing lines included. README and CHANGELOG are staged per hunk.
+
+**T1's remaining proof, after T7.** Three headless cases, five calls, `--max-budget-usd 0.30` each, stop at US$1.50 reported,
+no retries, checkout loaded by `--plugin-dir` with the installed copy disabled. Any project write or commit fails.
+Box 3 is amended to: "Negative: the interactive one-off text still offers three options and needs G1 after the pick
+(independent text review; not observed live, owner waiver 2026-12-28)."
+
+**Shared files.** `SKILL.md`: T7 owns. README and CHANGELOG: T7 then T1. Coordinator owns sprint, log and task moves.
+**Out of scope.** TASK-755, publishing, pushing, group D, QA scripts, commits to history other than new ones.
+
+### 2026-12-28 | progress | T7 and T1 design amended after the builder check, still unsigned
+builder-check · T7 · 5 contradictions · 3 questions · design amended (facts); approvals of B and C go to the owner
+builder-check · T1 · 1 contradictions · 0 questions · design amended; exact replacement text goes to the owner
+These replace the matching parts of the record above.
+- **Box 2.** Reviewers also trace the quick approval sequence (route pick, then one G1), the path from mvp and sprint-bulk
+  to `design-gate.md`, and the sprint record formats (consequence line, `gates_signed:`, ticks, rollup) against b7c401db.
+  G1 record: `d18225f3`, a real commit body with a `G1:` line. No mixed-language commit was found in history, so one real
+  commit is made in a scratch repo.
+- **Commit order.** Nothing from A or B is committed before T1's proof. Order: T7 review, T1 proof on the reviewed tree,
+  then C, then B with `mode-choice.md`, then T1 (README and CHANGELOG routing hunks, evidence, task file). If the proof
+  fails, A and B both stay uncommitted and the owner rules.
+- **Map additions.** Sprint file, log, TASK-748's move and TASK-754's file are coordinator records. TASK-754's roadmap link
+  points at a parked file, so its Tracker line becomes plain text until the roadmap lands.
+- **Exact candidate.** The hash covers the whole tree; findings are scoped to A, B and C. After any fix a new hash is
+  logged, both reviewers reread the changed passages, and box 2 or 3 is repeated where its text changed.
+- **Approvals.** LEAN-FLOW-REVIEW.md records approval of the inline commit pass and the single quick prompt, and only
+  describes the `design-gate.md` split and size cuts. docs/QA.md records the text-review policy, not the deletion of
+  `.gate-command`, the `package.json` scripts or the line-cap DoD item. Both are put to the owner.
+- **T1 § Plan acceptance becomes:** "one fresh demo each for initial headless quick, resumed "approve" and resumed explicit
+  untracked pick, all on tracked intake with zero project writes or commits. Five CLI calls including setup, no retries,
+  `--max-budget-usd 0.30` each, stop at US$1.50 reported. Verify README against INSTALL and both hosts' attended rules
+  against D1 by independent review." T1 gains `Depends-on: T7` (its review, not its commit).
+- **T1 box 3 becomes:** "Negative: the interactive text still offers the untracked one-off with its three options, and an
+  attended pick still builds after G1 (independent text review; not observed live, owner waiver 2026-12-28)."
+
+### 2026-12-28 | progress | G1 and G2 signed by the owner (popup) for T7 and T1's revision
+Signed as amended. The owner also approved the orchestrator split and shortening (group B) and all of group C, including
+the three removals. Plan, members and T1 box 3 edited after this sign-off, per the scope-change above.
+consequence · T7 · behaviour:material · governance:high
+
+Candidate for T7 review: tree `e716d5a11746f68c3c35322293bfc2072f8bf683` (whole working tree over b7c401db, taken just before this line).
+
+### 2026-12-28 | progress | T7 review round 1 on tree e716d5a1: both reviewers NOT CLEAR, in-scope fixes applied
+Codex (`gpt-6-astra`, read-only, Spec): 1 high, 2 medium, 1 low. It traced every rule removed from orchestrator `SKILL.md`; only
+the optional "`/loop` can pace it" hint has no new home. Sprint record formats unchanged. Interactive one-off wording and
+all three headless paths traced to the intended stop or G1.
+Claude Sonnet (Standards): 0 high, 2 medium, 5 low. Six commit messages kept facts, prefix and trailers; it did not read
+`patterns-en.md` or `patterns-lf.md`, so the full-pass cases are repeated in the recheck.
+- high: review checklist let any doc-only diff skip review (already in b7c401db) → now low/low impact only.
+- medium: host reachability check had become optional at G2 → restored.
+- medium: a review outside a sprint still required a sprint log line → scoped to sprint members.
+- medium: attended `quick` could reach `/task-decomposer` before the one-off offer → offer comes first.
+- medium: INSTALL.md host table contradicts README on headless Claude Code, and its TASK-745 link is broken → owner (out of Layers).
+- low, fixed: no-git citation · deleted gate still described in `dispatch.md` · `check-review-depth.sh` named as if every host
+  has it · Bun missing from maintainer setup · line cap still stated as a limit in CLAUDE.md.
+- low: rollback guide omits the builder authorization → owner (out of Layers).
+
+### 2026-12-28 | scope-change | T7 Layers gain INSTALL.md and docs/deployment/rollback-guide.md
+What broke: review round 1 found both contradict text T7 lands. Impact: two small edits, both in the recheck. Owner approved
+by popup, which reconfirms G2 for this addition. Applied: dated 2.30.5 result with its proof, authorization step in rollback.
+
+Candidate 2 for the T7 recheck: tree `7e1b99df62fd0aec9e155d0329734c831ddb67cc`.
+
+### 2026-12-28 | progress | T7 recheck on tree 7e1b99df and the seeded check
+- Claude Sonnet (Standards): CLEAR, all seven findings resolved, all three catalogs read, full-pass messages kept their facts.
+- Codex round 2 (Spec): NOT CLEAR on one low finding, the INSTALL.md note hid the resumed build. No high or medium.
+- Seeded reader (box 3): BLOCK, caught 3 of 4. It missed the dropped "without a body" qualifier in `embedded.md` and said the
+  humanizer had no break. Per the signed design a miss leaves box 3 open for the owner.
+- The same reader found real gaps both reviewers missed: no intake rule for an untracked `mvp` or mode-less request (caused by
+  round 1's fix wording), a narrower secret-files rule for inline work, a narrower `Negative:` rule, three stale pointers, and
+  two dropped sprint-bulk reminders. All fixed after this tree; they need a reread. Codex's two rounds (D4) are used.
+
+Candidate 3: tree `a2f699ed5ba6fee05112e53ff8e19dc49fdc3e2e`.
+
+### 2026-12-28 | progress | T7 reread of tree a2f699ed: CLEAR, three low wording points fixed
+Claude Sonnet reread the corrections and compared every section of the old `SKILL.md` for dropped qualifiers. Fixed: a criterion's
+words may not be reread to fit, a conflict with a safety default is surfaced to the owner, and INSTALL.md says the resumed-build
+fix is not yet observed live (update it after T1's proof).
+
+Candidate 4: tree `aa99782b6572b97d08520bbee77779d1cd994bb6`.
+
+### 2026-12-28 | progress | T7 Codex round 3 (owner-approved past the D4 cap) on tree aa99782b: CLEAR
+Scope: changes since round 2. One low finding on the loop reminder's wording, fixed with the reviewer's own sentence. The owner also
+ruled a retest of the missed defect kind: a new reader, one different dropped qualifier in `embedded.md`.
+review · T7 · scoped-reviewer · behaviour:material · governance:high
+
+### 2026-12-28 | progress | T7 seeded retest: planted qualifier missed, box 3 stays open; more real losses found
+A new reader, told to compare condition by condition, returned BLOCK. It did not report the planted defect ("or after compaction"
+dropped in `embedded.md`), so by the owner's ruling box 3 stays open. It reported real losses in the candidate that Codex (3 rounds),
+the Standards reviewer and the first seeded reader had not: `/plan` now reads as mvp only, "never a new agent" for a held worker
+is gone, RUNS lost "in the target environment", commit passes stop before the humanizer's § Rules, catalog reads lost "no offset or
+limit", "never infer authority" is limited to staffing, `scope-change` lost its required content, and two shortened phrases.
+Its point on review records outside a sprint is the approved change (LEAN-FLOW-REVIEW.md, P1), not a loss.
+Reading: the cause is rewriting rules while moving them. Repeated review finds more each time and does not show the text is complete.
+T1's paid proof is held until the text settles.
+
+### 2026-12-28 | scope-change | T7: rules move word for word (owner ruling)
+What broke: rewriting rules while moving them kept losing conditions; both seeded qualifier tests missed. Owner ruling: restore the
+original wording of every rule, keep the split into `design-gate.md` and `sprint-bulk-run.md` plus the approved changes. Impact:
+the entry file is 21.3 KB (27.7 KB before, 15.7 KB in the rewritten version). G2 stands otherwise.
+Built from `b7c401db`: rules moved whole; approved changes written as additions (untracked routing, one quick prompt, reports outside
+a sprint, English-subject commit pass, Codex question tool); three pointers repaired; the deleted-gate example stays shortened.
+Check: a throwaway clause comparison of all original orchestrator and humanizer text (6,514 clauses) lists only those changes. As a
+control it reported both losses planted in a copy.
+
+Candidate 5: tree `5e203d856fc3cdd21b1596c9f1122694d202dd26`.
+
+Candidate 5a: tree `81462b527399e03f3585d05cd2bb99e5bbffaa72` (density baseline row restored at the true count; skills unchanged).
+
+### 2026-12-28 | progress | T7 seeded check on candidate 5's skills: 4 of 4 caught
+Planted in a copy: a dropped qualifier in `design-gate.md` and one in `embedded.md`, an altered approval in `mode-choice.md`, a
+weakened review rule in `review-scoping.md`. A fresh Sonnet reader returned BLOCK, named all four and reported no other defect. The
+missing design reference was caught in the first seeded check. Owner also approved one Codex review of the rebuilt text.
+
+### 2026-12-28 | progress | T7 reviews of the rebuilt text
+- Fresh Claude Sonnet reader: CLEAR, four low findings. Three fixed (layout check before the headless rule, the attended definition,
+  ownership rules reread at step 3); the fourth is original wording that § Review already governs.
+- Codex (owner-approved round 4): NOT CLEAR on one medium. The live-question fallback in `mode-choice.md` named only Codex, so another
+  interactive host would stop instead of asking. No approval bypass found. Fixed where Codex asked, in the shared chooser itself.
+
+Candidate 6: tree `51cb56e054df46c61488cf4bcf62da5a05e02c8b`.
+
+### 2026-12-28 | progress | T7 recheck of candidate 6: CLEAR
+The Claude reader cleared the three edited lines on tree 51cb56e0. One low left as is: § Untracked one-off repeats the headless rule
+without the layout condition; `SKILL.md` checks the layout first, nothing is written either way, and `/task-decomposer` refuses v1.
+Codex has not seen the fix for its medium finding. Whether T1's proof may start without another Codex round is with the owner.
+
+### 2026-12-28 | progress | T1 proof launched on the owner's approval
+Owner approved the paid proof on candidate 6's skills (tree 51cb56e0) without a further Codex round. Three cases, five calls, Sonnet,
+0.30 USD each, no retries, no new call from 1.50 USD reported.
+
+### 2026-12-28 | progress | T1 proof passed; T7 and T1 done
+T1: 5 of 5 headless calls stayed on the tracked route, no writes or commits, US$0.74 reported (`docs/work/evidence/TASK-748/proof.md`).
+review · T1 · scoped-reviewer · behaviour:material · governance:high
+T7 and T1 boxes ticked with evidence. Commit order: review policy, skill text, T1, then the records. The roadmap files, TASK-755 to
+TASK-766, `LEAN-FLOW-REVIEW.md` and the gate-guard note stay uncommitted (group D, parked).
