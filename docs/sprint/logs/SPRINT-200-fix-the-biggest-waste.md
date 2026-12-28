@@ -79,3 +79,13 @@ consequence · T1 · behaviour:low · governance:low
 ### 2026-12-28 | scope-change | T1, T3 and T4: one pooled test budget, signed
 Two baseline reviews stopped at a limit the coordinator had set too low, so T1 passes its share by about US$0.13 with one run left. Owner popup, "Pool US$5.50 (Recommended)":
 T1, T3, T4 and the reserve share US$5.50. T2 keeps US$9.50 and the total stays US$15. T3 and T4 run before T2, because neither depends on it.
+
+### 2026-12-28 | progress | baseline done; review and prime experiments stopped after one run each; T2 calibrated
+- **surprise.** The first three variant runs (about US$0.87) used unchanged text, because both patches failed on line endings and the command went on. They count as extra baseline
+  runs. The runner now refuses a variant that equals the baseline.
+- **T3.** Focused text, one run per fixture: both defects found and the clean change cleared, but total input 143k against 143k. The reviewer still read both policy files in full. No
+  saving, so the change is rejected and no second run was paid for. The current text rejected both stale results (changed decision, changed dependency).
+- **T4.** Prime variant, one run: 253k cold, 106k warm, 92k compacted, against 166-252k, 100-104k and 87-180k. No saving, so the change is rejected. The current text passed the changed
+  instruction, moved member, new question and answered question. The timed-out write was not exercised: the fixture never placed it in the handoff.
+- **Spend.** T1, T3 and T4: US$5.48 of US$5.50. T2 calibration: US$0.51, one cent over its share because the second run overshot its own limit; the pairs' limit is lowered to US$2.24 to stay inside US$9.50.
+- **T2.** Window fixed at 110k by the signed rule; protocol and answer key frozen.
