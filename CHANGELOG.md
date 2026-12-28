@@ -14,6 +14,16 @@ status: current
 
 ---
 
+## v2.32.1 — safer resumes (2026-12-28)
+
+**PATCH**: two fixes to resuming work; no new skill. Tried in Claude Code on a small scratch project, one run per case. The wording for signed queues was reviewed, not run, and Codex was not tried with the new check.
+
+### Fixed
+- Resuming a sprint task now looks at the commits made since the gates were signed. If someone else's commit touched the task's own files, its task file or the sprint file, the session stops and asks. It names any other commit and continues (TASK-761). Root cause: no instruction compared new commits with the task, so a resumed session built on top of them without a word.
+- The overnight guide repeats the permission flags whenever a session is resumed. Root cause: Claude Code does not keep `--tools`, `--permission-mode` or `--allowedTools` on resume and returns to your saved default mode, so a read-only session could edit and commit (TASK-760).
+
+---
+
 ## v2.32.0 — signed sprints run back to back (2026-12-28)
 
 **MINOR**: new workflow behavior; no new skill, the roster stays at 16, and the standard stays spec 0.22.0. Built in SPRINT-198 and tried on a
