@@ -39,7 +39,7 @@ the model its class names, each with one small job and a short report. A lone or
 
 - **Budget before the act.** Before every dispatch, count what the queue has used plus what is running. Start only as many workers as the
   ceilings still allow, and give each brief its own stop time (and token allowance, if signed) inside what is left. At the dispatch ceiling,
-  start no more, but let running workers finish and merge their results. At the time or token ceiling, or when a signed count can no longer
+  start no more, but let running workers finish. Merge only results whose required review is complete, and keep the other worktrees. At the time or token ceiling, or when a signed count can no longer
   be read, stop running workers at once, keep their worktrees and record what each one committed. Either way, work left over means `BUDGET_STOP`.
 - **Record before and after.** Before a dispatch, log `dispatching · Tn · base <sha>`. Right after it, log the worker line from `dispatch.md`
   with its id, model and branch or worktree. A `dispatching` line with no worker line means: look for that worker before doing anything else.
@@ -69,8 +69,8 @@ A queue continues after compaction; it does not hand off at the 200k mark. A com
 
 1. Open the files again: the queue fields, the last Log entries, the open parks, and the standing rulings in the host's CONTEXT and each open
    sprint's § Decisions. A compaction summary is not a reading of them, and a ruling may have changed since. Log
-   `resumed · after <compaction | USER_STOP | HARD_FAILURE> · N of M · rulings read from <files>`: `USER_STOP` if the owner stopped the earlier
-   session, `HARD_FAILURE` if it died without an exit line, `N of M` counted from the files. Then quote the rulings that apply in every later brief and in every message that resumes a worker.
+   `resumed · after <compaction | the recorded exit state> · N of M · rulings read from <files>`. If the earlier session left no exit line, write
+   `USER_STOP` when the owner stopped it, otherwise `HARD_FAILURE`. `N of M` is counted from the files. Then quote the rulings that apply in every later brief and in every message that resumes a worker.
 2. List the actual worktrees and branches, and settle each logged worker in this order:
    - already merged → record it and move on;
    - still running → leave it alone and wait for its report;
