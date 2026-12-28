@@ -5,6 +5,7 @@ owner: Maintainer
 last_updated: 2026-12-28
 status: closed
 plan_commit: 301c535a
+close_commit: 8724f70c
 gates_signed: G1,G2 @ 00a7183d
 update_trigger: sprint execute/close events
 ---
@@ -14,7 +15,7 @@ update_trigger: sprint execute/close events
 > **Theme:** a developer can pause, lose and resume work without giving the agent more authority or losing a write. So far that rests on what the model chose,
 > not on what the host blocks or on a real interruption.
 
-[Roadmap R201](../product/roadmap.md#delivery-sequence)
+[Roadmap R201](../../product/roadmap.md#delivery-sequence)
 
 ## Goal and measure
 
@@ -26,7 +27,7 @@ update_trigger: sprint execute/close events
 
 At close the Retro records met, missed or inconclusive, and that result sets the next sprint's order.
 
-Score: judged at about 6.9 now. The aim is one point more in safety, recovery and host truthfulness, which would make about 7.4 ([Score](../product/roadmap.md#score)). An area rises only if its evidence does.
+Score: judged at about 6.9 now. The aim is one point more in safety, recovery and host truthfulness, which would make about 7.4 ([Score](../../product/roadmap.md#score)). An area rises only if its evidence does.
 
 ## Scope
 
