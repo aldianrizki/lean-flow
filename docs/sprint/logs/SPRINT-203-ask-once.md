@@ -1,0 +1,31 @@
+---
+sprint: 203
+slug: ask-once
+owner: Maintainer
+last_updated: 2026-12-29
+status: active
+update_trigger: an Execution Log entry is appended
+---
+
+# SPRINT-203 — Execution Log
+
+> Append-only companion to [`../SPRINT-203-ask-once.md`](../SPRINT-203-ask-once.md). Never edit a past entry; correct it with a new one.
+
+### 2026-12-29 | promote | plan locked, 1 member: TASK-759, no epic
+Source: owner popup of 2026-12-28 ("Start and close (Recommended)", TASK-773 left out, "Up to US$4") and of 2026-12-29 with four separate answers: plan "Sign it", G1 "Approve scope", G2 "Approve design", cleanup "Delete them".
+Promote governance checklist, signed by the owner:
+- ☑ L-promotion: none due.
+- ☑ TD aging: none high; nothing escalates.
+- ☑ doc-aging §11: SPRINT-197 is three closed sprints ago. TASK-751, TASK-752 and TD-321, 324, 325, 327, 337 deleted with the owner's approval in their own commit. Its other task files are still cited.
+- ☑ doc-aging §2: CLAUDE.md 82/80 lines, kept by the owner's earlier ruling. CONTEXT.md unchanged.
+- ☑ epic rollup and coverage, roadmap coverage: current; R203 is added with this plan. Handoff ledger: none outstanding.
+TASK-759 was re-stated from blocked to ready, because TASK-756 is done, and its Done when was reworded before the freeze with the owner's approval.
+
+### 2026-12-29 | progress | batch G1 and G2 signed, design
+**Design.** Promote gets § One start round: run the scan and draft the plan, settle any question that changes the members or scope, then one popup with separate questions for the checklist and plan, G1 (only when eligible)
+and run mode. A refused plan or scope writes nothing. Close turns its archive and document-refresh questions into one, after listing every change, and asks about removing text separately. Batch G1 honours a recorded
+`gates_signed: G1` for that sprint, active or planned, while the approved scope is unchanged. The brief, queue and flow follow. Rejected: dropping the questions, because a predictable answer is still an approval.
+**Tests.** Scratch projects and a throwaway driver on the Agent SDK. Old and new text: start until the G2 question, and close until housekeeping is done. New text only: scope refused, checklist refused, headless promote and headless close.
+Claude Sonnet, at most US$0.60 for each run, no automatic retry, US$4 in total.
+builder-check · T1 · Codex, 8 findings on the draft, all settled: G1 recorded in the field (D2); the whole scope shown is compared (D3); a kept mode answer after a refusal; release left out of the closing round (D4);
+flow updated; planned queue sprints included; log and Plan still archived in one commit; refusal and headless cases added.
