@@ -14,7 +14,7 @@ Several signed sprints back to back (`queue:` in the sprint frontmatter) → `sp
 
 1. **Open at batch G1.** Read every member's scope and `## Assumes` against the Plan. Collect scope-blocking
    questions (an answer changes what a member delivers) and exclusions across the sprint. Settle them in the rounds
-   below before G1 signs; apply owner-approved exclusions through step 5. Build G2's ownership map over the remaining members.
+   below before G1 signs. A G1 already signed at promote (orchestrator § G1) stands unless this reading finds a scope question or a changed scope. Apply owner-approved exclusions through step 5. Build G2's ownership map over the remaining members.
 2. **Continue at batch G2.** Across every remaining member, collect builder-check intent residue, every unconfirmed
    `## Assumes` line, foreseeable J2/HITL steps (owner-approved launches, owner actions, proofs needing an owner),
    and owner decisions left open by the designs. An open assumption is a line marked `**open:**` or asking to be

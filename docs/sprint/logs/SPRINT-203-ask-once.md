@@ -29,3 +29,8 @@ and run mode. A refused plan or scope writes nothing. Close turns its archive an
 Claude Sonnet, at most US$0.60 for each run, no automatic retry, US$4 in total.
 builder-check · T1 · Codex, 8 findings on the draft, all settled: G1 recorded in the field (D2); the whole scope shown is compared (D3); a kept mode answer after a refusal; release left out of the closing round (D4);
 flow updated; planned queue sprints included; log and Plan still archived in one commit; refusal and headless cases added.
+
+### 2026-12-29 | scope-change | T1: two readers of `gates_signed` join `Layers:`
+The field can now name G1 alone, so its other readers were traced. `skills/lean-doc-generator/templates/SPRINT.md.template` described only the full form, and
+`skills/orchestrator/references/night-run.md` must refuse to launch on G1 alone. Both are sprint-start instructions, inside the scope the owner approved ("across the promote, close, orchestrator, queue and flow
+instructions"), and no Done when changes.

@@ -8,7 +8,8 @@ A queue is `sprint-bulk` repeated over 2–3 sprints the owner signed together. 
 
 1. Promote each sprint in the owner's order (`lean-doc-generator/references/sprint-by-reference.md` § Promoting a queue). The first is
    `status: active`, the others stay `status: planned`.
-2. Run batch G1, G2, the sweep and the builder check for every sprint in the same sitting.
+2. Run batch G1, G2, the sweep and the builder check for every sprint in the same sitting. A sprint whose G1 was approved in its own start
+   round is not asked again (orchestrator § G1, Signed at promote).
 3. Once the owner has signed, write into each sprint's frontmatter:
    - `queue: SPRINT-A > SPRINT-B > SPRINT-C` (the same line in each);
    - `queue-needs: none`, or the earlier sprints this one depends on, as the owner states them;

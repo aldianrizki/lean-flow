@@ -39,7 +39,7 @@ Score: about 7.2 now, with friction and token cost at 4. The aim is a 5 there, w
 ## Plan
 
 ### T1 — Ask routine sprint questions once at the start and once at the end `[size: M · risk: med · class: execution · HITL · J2]`
-Layers: `skills/lean-doc-generator/SKILL.md` · `skills/lean-doc-generator/references/sprint-by-reference.md` · `skills/lean-doc-generator/references/promote-brief.md` · `skills/orchestrator/SKILL.md` · `skills/orchestrator/references/mode-choice.md` · `skills/orchestrator/references/sprint-bulk-run.md` · `skills/orchestrator/references/sprint-queue.md` · `skills/flow/SKILL.md` · `docs/work/evidence/TASK-759/`
+Layers: `skills/lean-doc-generator/SKILL.md` · `skills/lean-doc-generator/references/sprint-by-reference.md` · `skills/lean-doc-generator/references/promote-brief.md` · `skills/orchestrator/SKILL.md` · `skills/orchestrator/references/mode-choice.md` · `skills/orchestrator/references/sprint-bulk-run.md` · `skills/orchestrator/references/sprint-queue.md` · `skills/flow/SKILL.md` · `skills/lean-doc-generator/templates/SPRINT.md.template` · `skills/orchestrator/references/night-run.md` · `docs/work/evidence/TASK-759/`
 Depends-on: none
 Cites: TASK-759
 
