@@ -4,7 +4,7 @@ slug: release-and-long-runs
 owner: Maintainer
 last_updated: 2026-12-28
 status: active
-plan_commit: [set after the plan-locked commit]
+plan_commit: e84fca32
 update_trigger: sprint execute/close events
 ---
 
