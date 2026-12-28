@@ -4,7 +4,7 @@ This small, disposable orders project lets you try Lean-Flow without handing an 
 
 ## Start here
 
-The plugin does not include this demo. Get it with `git clone --depth 1 https://github.com/aldianriski/lean-flow`, then copy the whole `examples/second-session` folder to a fresh place outside any other repository. Keep `acceptance.test.mjs` next to `orders`. With Git configured and Node.js 20 or newer, open a terminal in your copy and run these commands.
+The plugin does not include this demo. Get it with `git clone --depth 1 https://github.com/aldianrizki/lean-flow`, then copy the whole `examples/second-session` folder to a fresh place outside any other repository. Keep `acceptance.test.mjs` next to `orders`. With Git configured and Node.js 20 or newer, open a terminal in your copy and run these commands.
 
 ```sh
 cd orders
@@ -14,7 +14,7 @@ git commit -m "Start order export example"
 node --test
 ```
 
-Expect one pass. Install Lean-Flow using [the project guide](https://github.com/aldianriski/lean-flow/blob/main/INSTALL.md). Open only this project in a new interactive agent session. Use either trial on a fresh copy. These are proposed prompts, not a transcript of a live agent run. The agent may make a local commit. Keep the repository local.
+Expect one pass. Install Lean-Flow using [the project guide](https://github.com/aldianrizki/lean-flow/blob/main/INSTALL.md). Open only this project in a new interactive agent session. Use either trial on a fresh copy. These are proposed prompts, not a transcript of a live agent run. The agent may make a local commit. Keep the repository local.
 
 ## Trial A · One small fix
 

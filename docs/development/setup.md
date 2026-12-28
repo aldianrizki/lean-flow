@@ -14,7 +14,7 @@ is maintainer-only.
 ## Install (consumers)
 
 ```bash
-claude plugin marketplace add https://github.com/aldianriski/lean-flow
+claude plugin marketplace add https://github.com/aldianrizki/lean-flow
 claude plugin install lean-flow@lean-flow
 ```
 
@@ -39,7 +39,7 @@ the session (L-021).
 ## Install (maintainers)
 
 ```bash
-git clone https://github.com/aldianriski/lean-flow
+git clone https://github.com/aldianrizki/lean-flow
 cd lean-flow
 ```
 

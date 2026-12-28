@@ -16,7 +16,7 @@ for the steps tested, known failures and unverified hosts.
 **1. Install.** Paste this into Claude Code or Codex:
 
 ```text
-Install lean-flow from https://github.com/aldianriski/lean-flow by following its
+Install lean-flow from https://github.com/aldianrizki/lean-flow by following its
 INSTALL.md for the agent you are. Run the commands you can run yourself, then tell me each step
 only I can do, such as starting a new session or choosing the plugin in a menu.
 ```
@@ -147,11 +147,11 @@ promote` (form sprint) → `/orchestrator` (build). Canonical roster · gates ·
 - [INSTALL.md](INSTALL.md) — install steps and skill spelling for each agent.
 - [`.claude/CONTEXT.md`](.claude/CONTEXT.md) — the loop, roster, gates and modes in one place; [`spec/STANDARD.md`](spec/STANDARD.md) — the documentation standard.
 - [ADR-001](docs/adr/ADR-001-curated-not-copied.md) — the design rule: curated, not copied.
-- [CHANGELOG.md](CHANGELOG.md) · [Releases](https://github.com/aldianriski/lean-flow/releases).
+- [CHANGELOG.md](CHANGELOG.md) · [Releases](https://github.com/aldianrizki/lean-flow/releases).
 
 ## Provenance
 
-lean-flow is the lean cut of [`dev-flow`](https://github.com/aldianriski/dev-flow), which bulk-imported every reference until its docs could not be managed; here every component is reviewed before it is added. Techniques are adapted from [mattpocock/skills](https://github.com/mattpocock/skills) (grilling, `/handoff`, `/triage`, `/tdd`, `/diagnose`, `/refactor-advisor`, `/prototype`, this README's failure-mode framing), [Karpathy's LLM-coding guidelines](https://github.com/multica-ai/andrej-karpathy-skills), the LLM Council method (`/council`) and [blader/humanizer](https://github.com/blader/humanizer) (MIT).
+lean-flow is the lean cut of [`dev-flow`](https://github.com/aldianrizki/dev-flow), which bulk-imported every reference until its docs could not be managed; here every component is reviewed before it is added. Techniques are adapted from [mattpocock/skills](https://github.com/mattpocock/skills) (grilling, `/handoff`, `/triage`, `/tdd`, `/diagnose`, `/refactor-advisor`, `/prototype`, this README's failure-mode framing), [Karpathy's LLM-coding guidelines](https://github.com/multica-ai/andrej-karpathy-skills), the LLM Council method (`/council`) and [blader/humanizer](https://github.com/blader/humanizer) (MIT).
 
 ## License
 
@@ -162,7 +162,7 @@ lean-flow is the lean cut of [`dev-flow`](https://github.com/aldianriski/dev-flo
 
 MIT — see [`LICENSE`](LICENSE). Built and maintained by [Aldian Rizki][website-url]. Found a problem? [Report a bug][issues-url].
 
-<sub>Doc owner: Maintainer · last updated 2026-12-28 · status: current · v2.31.0</sub>
+<sub>Doc owner: Maintainer · last updated 2026-12-28 · status: current · v2.31.1</sub>
 
 <!-- REFERENCE LINKS -->
 [license-shield]: https://img.shields.io/badge/license-MIT-green?style=for-the-badge
@@ -173,4 +173,4 @@ MIT — see [`LICENSE`](LICENSE). Built and maintained by [Aldian Rizki][website
 [skills-url]: #the-skills
 [website-shield]: https://img.shields.io/badge/website-aldianrizki.com-orange?style=for-the-badge
 [website-url]: https://aldianrizki.com/
-[issues-url]: https://github.com/aldianriski/lean-flow/issues
+[issues-url]: https://github.com/aldianrizki/lean-flow/issues

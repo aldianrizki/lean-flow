@@ -179,7 +179,7 @@ The documentation standard lean-flow follows lives in [`spec/STANDARD.md`](spec/
 independently of the plugin. One script tells you how your repository measures against it — **no install
 required**, and it works on a repo that has never heard of lean-flow:
 
-Run it from a clone of this repository (`git clone https://github.com/aldianriski/lean-flow`); the plugin
+Run it from a clone of this repository (`git clone https://github.com/aldianrizki/lean-flow`); the plugin
 install does not include it.
 
 ```sh

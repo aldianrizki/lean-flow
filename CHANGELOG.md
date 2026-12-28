@@ -14,6 +14,15 @@ status: current
 
 ---
 
+## v2.31.1 — the repository's new address (2026-12-28)
+
+**PATCH**: no skill or workflow change.
+
+### Fixed
+- The plugin files, README and install guides use the repository's new address, `aldianrizki/lean-flow` (TASK-770). Root cause: the GitHub account was renamed and only GitHub's redirect kept installs working. If you installed from the old address, remove the marketplace, add it again from the new address and reinstall.
+
+---
+
 ## v2.31.0 — approvals and reviews that follow the work (2026-12-28)
 
 **MINOR**: workflow behavior changes; no new skill, the roster stays at 16, and the standard stays spec 0.22.0. A lane keeps its
