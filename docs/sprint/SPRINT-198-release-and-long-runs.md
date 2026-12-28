@@ -39,6 +39,7 @@ proof of the stop rules.
 - docs/work/todo/TASK-769-keep-standing-rulings.md
 - docs/work/todo/TASK-767-run-a-signed-queue.md
 - docs/work/todo/TASK-762-verify-overnight-limits.md
+- docs/work/in_progress/TASK-770-use-the-new-repository-address.md
 
 ## Plan
 
@@ -76,6 +77,13 @@ A run may report success while leaving work incomplete.
 
 **Acceptance:** the approved sibling progresses while reserved work stays parked, and every stop reconciles with its
 final count.
+
+### T5 — use the new repository address `[size: S · risk: medium · class: execution · AFK · J1]`
+Layers: `.claude-plugin/marketplace.json` · `.codex-plugin/plugin.json` · `.antigravity-plugin/plugin.json` · `README.md` · `INSTALL.md` · `GUIDE.md` · `examples/second-session/TRY-IT.md` · `docs/development/setup.md` · `CHANGELOG.md`
+Depends-on: none
+Cites: TASK-770
+
+**Acceptance:** the member file's boxes hold.
 
 ## Owner-action checklist
 

@@ -17,7 +17,7 @@ they can do, such as starting a new session or choosing the plugin in a menu.
 Add the marketplace and install the plugin:
 
 ```bash
-claude plugin marketplace add https://github.com/aldianriski/lean-flow
+claude plugin marketplace add https://github.com/aldianrizki/lean-flow
 claude plugin install lean-flow@lean-flow
 ```
 
@@ -40,7 +40,7 @@ marketplace install is also present, disable it for that session so the checkout
 Add the GitHub repository as a Codex marketplace:
 
 ```bash
-codex plugin marketplace add aldianriski/lean-flow
+codex plugin marketplace add aldianrizki/lean-flow
 ```
 
 Then start Codex, enter `/plugins`, select the **lean-flow** marketplace, and install and enable
@@ -66,7 +66,7 @@ Adding the repository itself as a marketplace installs the published `dist` bran
 Install from GitHub. Antigravity uses the repository's default branch, `main`.
 
 ```bash
-agy plugin install https://github.com/aldianriski/lean-flow
+agy plugin install https://github.com/aldianrizki/lean-flow
 ```
 
 To use a local checkout, pass its repository root to the installer.

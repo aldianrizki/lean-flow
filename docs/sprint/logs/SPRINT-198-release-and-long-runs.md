@@ -97,3 +97,9 @@ Owner popup answers: "Release and publish now (Recommended)", covering the distr
 and GitHub release, and a fresh-install check, with rollback target v2.30.5; and "Remove the name first (Recommended)": the trial
 project's name was replaced by `project-l` in the unpushed commits, so their shas differ from any recorded outside this repository.
 The shipped files were identical before and after. Evidence: `docs/work/evidence/TASK-755/proof.md`. Claude spend so far about US$3.89 of 15.
+
+### 2026-12-28 | scope-change | T5 added: the repository address follows the account rename
+What: GitHub reports the repository moved to `aldianrizki/lean-flow`; current files still name `aldianriski`, an account name that now returns
+404 and may be free to register. Impact: one small task, TASK-770, joins the sprint; no other task changes. Owner answers by popup, 2026-12-28:
+"Add it to this sprint (Recommended)", and for T2 and T3 "Yes, one short recheck (Recommended)", a third review round limited to the
+passages changed since the second.
