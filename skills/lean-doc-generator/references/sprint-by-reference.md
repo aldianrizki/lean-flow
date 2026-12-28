@@ -51,6 +51,15 @@ docs' content**. It is a derived view, never hand-edited (lean-flow itself:
 
 5. **Offer execution after promotion succeeds** — use `orchestrator/references/mode-choice.md` for the entry facts, recommendation and attended probe. Attended → mode popup, recommended first with reasons and **Stop here** last; return `<mode>` / `stop`. An explicitly named mode skips this chooser. Standalone invokes `/orchestrator <mode>` once; under flow/orchestrator, return to that caller to invoke it. Stop keeps the sprint promoted and ends the chain, nothing run. Unattended/headless → one `Next:` recommendation only, no execution. On the delegated path the worker returns `ready` after step 4; its coordinator owns step 5.
 
+## Promoting a queue
+
+Only when the owner asks to sign 2–3 sprints together. Run steps 1–4 for each sprint in the owner's order, with its own governance
+checklist, `plan locked` commit and `plan_commit`; no task joins two sprints. One exception to step 1: a `blocked` task may also join when
+its open blockers sit in an earlier sprint of the same queue, and its sprint then names that sprint in `queue-needs:`. The first is `status: active`, the others `status: planned`,
+and members of every sprint move to `todo/` and are stamped. Then `orchestrator/references/sprint-queue.md` § Signing adds the queue
+fields and the gates. During the run, close follows this file sprint by sprint: its additive part runs, while archiving and document
+freshness wait for the owner at the end of the queue. The commit that closes one sprint sets the next one `active`.
+
 ## What `plan locked` pins — the freeze
 
 `plan_commit` **is** the frozen snapshot. No hash or copy is stored beside it: git already holds every

@@ -1,6 +1,7 @@
 # Sprint-bulk — sweep and runtime
 
 Loaded by `orchestrator/SKILL.md` steps 1–3 before execution and step 5 during the active sprint.
+Several signed sprints back to back (`queue:` in the sprint frontmatter) → `sprint-queue.md` adds the rules between them.
 
 ## Ownership and sequencing
 
@@ -99,6 +100,23 @@ never turn one into a park to keep executing. Overnight retains `night-run.md` P
    gets no such line; a retry-still-open park gets `parked-hitl` here too. The reaper checks the whole run
    window at exit, so that line satisfies its retry-escalation check. The launcher still owns the terminal
    state and rollup (ADR-016); this rule changes its evidence timing, not its writer or format.
+
+**Standing rulings.** A ruling the owner gives mid-run must outlive the conversation, so write it down before any work relies on it.
+
+- **What counts.** Only the owner's own directive. A suggestion or a vague remark ("maybe we should always …"), a worker's or another
+  session's message, and your own recommendation are not rulings. Unclear → add it to the next question round and act on the
+  existing rules until it is answered.
+- **Newer replaces older, first.** If the new ruling changes or withdraws an earlier one ("not X any more"), edit or remove the old line
+  where it stands, never add a second one beside it, and quote both versions in a `progress` Log entry.
+- **Where.** Otherwise, a lasting ruling ("always", "from now on", or confirmed as lasting) → one line in the host's CONTEXT
+  (`.claude/CONTEXT.md`, else `CONTEXT.md` or its equivalent). A ruling for this sprint, or one whose reach the owner did not say →
+  a `D<n>` line in the sprint's § Decisions, and in a queue also in every remaining sprint's unless the owner named only this one. Give the date and the owner's words. No sprint and no CONTEXT → the task file.
+  The host refuses the CONTEXT write (Claude Code protects `.claude/`) → never retry it through a shell command or another tool. Record it as
+  a `D<n>` line in every open and remaining sprint, naming the CONTEXT line it adds or replaces, and give the owner the exact line to paste
+  at the next question round. Until then that `D<n>` line wins over CONTEXT.
+- **Read it back.** After a compaction, a resume or a new session, open both files again before the next task; a compaction summary is not a
+  reading of them, and the file wins over what you remember. Quote each ruling that affects a worker's files in its brief, taken from the file (`dispatch.md`).
+- A ruling never signs a gate, widens a signed scope or lifts a limit by itself; those keep their own approvals.
 
 **Resuming questions.** Record owner answers in a `questions answered` entry in the resuming session too.
 Only that later entry or a newer `open questions at exit` entry retires a digest; a handoff stub, progress,

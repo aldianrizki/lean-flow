@@ -172,7 +172,8 @@ declared — the failure that reads as success, because a turn that simply ends 
 **The state goes in the rollup, and the launcher writes it** — the same division ADR-016 already
 fixed for the DoD count, and for the same reason: a run's own sense of "I am finished" is exactly
 what is unreliable when it ends early, so the process wrapper that outlives it records the ending.
-This changes *when a run stops*, never *who records it*. Format and placement → Part 4.
+This changes *when a run stops*, never *who records it*. Format and placement → Part 4. (A signed queue in a live session has no
+launcher, so the session writes its own exit lines: `sprint-queue.md` § Stopping.)
 
 **`PLAN_EXHAUSTED` means every task reached a `done` state — nothing weaker.** The six Part 4 task
 states are not interchangeable here: `done` is the only *resolved* one. `parked-hitl` and `blocked`

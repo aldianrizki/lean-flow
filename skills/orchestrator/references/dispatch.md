@@ -71,7 +71,8 @@ Every other role uses its class row, with the host's own effort rule if any. The
 When the host repo declares `build`, or the owner asks, the build may go to another provider's CLI per
 [cross-model-route.md](cross-model-route.md) § Delegated build, with the same worker brief.
 
-Every build dispatch pastes the worker contract, [worker-brief.md](worker-brief.md). Recon, builder-check and review passes
+Every build dispatch pastes the worker contract, [worker-brief.md](worker-brief.md), and quotes the standing rulings that affect its files, read from the file
+(`sprint-bulk-run.md` § Runtime, Standing rulings). Recon, builder-check and review passes
 do not: the contract is written for a builder, and `Explore` and `Plan` cannot be resumed. For each build dispatch, the
 coordinator appends its own `progress` Execution Log entry naming that `Tn`, holding one line,
 `worker · Tn · <agent id> · <model> · <isolation or none>`, so the holder survives compaction and `/handoff`; outside a sprint
@@ -116,7 +117,8 @@ a v1/mixed tree the skill has already refused (SKILL.md § Intake routing). In t
 
 1. **Active sprint** — candidates are the top-level `docs/sprint/SPRINT-*.md` files only (never
    `logs/` or `archive/`, whatever their frontmatter says) whose frontmatter reads `status: active`.
-   On a multi-stream repo keep the one whose `stream:` matches the work in hand; still more than one → ask.
+   On a multi-stream repo keep the one whose `stream:` matches the work in hand; still more than one → ask,
+   except sprints that share a `queue:` line, where `sprint-queue.md` § Which sprint runs decides.
 2. **Members** — the `## Members` paths ∪ every `docs/work/*/TASK-*.md` stamped `sprint: SPRINT-NNN`,
    whatever folder it sits in. A `## Members` path is resolved **by its TASK id** — the filename that
    starts `TASK-NNN-` in any of the six status folders (the trailing hyphen keeps `TASK-81` from
