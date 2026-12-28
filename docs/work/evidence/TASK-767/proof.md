@@ -51,3 +51,15 @@ passages: Claude Opus CLEAR; Codex NOT CLEAR with two medium wording gaps, both 
 ## Cost
 
 Reported Claude spend for the sprint: about US$11.0 of 15. Four killed starts report no cost; at about US$0.30 each that adds roughly US$1.2.
+
+## Added while preparing v2.32.0 (2026-12-28, after the sprint closed)
+
+- **Correction:** the runs above all started from a project whose queue was already signed, so signing itself had been reviewed as text only when
+  TASK-767's first box was ticked. It was then run live, with typed replies: checklist first with nothing written, both plans locked after that sign-off, gates,
+  run approval, order and one shared budget recorded only after the final approval, nothing built.
+- **Release review of `171e6839`:** Codex CLEAR, the three late edits included. A new Claude Opus reader NOT CLEAR, two medium: a queue stopped between two
+  sprints could not be restarted with the ordinary command, and the resume line could cite an outdated stop. Both fixed in `9a0a37bc`; Codex
+  CLEAR. The Opus reader confirmed both and found that the second fix would log a compaction as a crash; fixed with its wording.
+- **Restart between sprints, live:** first sprint closed, second still planned after `BUDGET_STOP`, budget raised. `/orchestrator sprint-bulk` logged
+  `resumed · after BUDGET_STOP`, rechecked the design, built, reviewed and closed the second sprint with 10 of 12 dispatches.
+- **Cost:** reported Claude spend about US$13.1 of 15, plus an estimated US$1.2 for killed starts.

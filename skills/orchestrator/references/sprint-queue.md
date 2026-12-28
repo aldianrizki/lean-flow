@@ -69,8 +69,9 @@ A queue continues after compaction; it does not hand off at the 200k mark. A com
 
 1. Open the files again: the queue fields, the last Log entries, the open parks, and the standing rulings in the host's CONTEXT and each open
    sprint's § Decisions. A compaction summary is not a reading of them, and a ruling may have changed since. Log
-   `resumed · after <compaction | the recorded exit state> · N of M · rulings read from <files>`. If no exit line is newer than the last work
-   entry in the Log, write `USER_STOP` when the owner stopped it, otherwise `HARD_FAILURE`. `N of M` is counted from the files. Then quote the rulings that apply in every later brief and in every message that resumes a worker.
+   `resumed · after <compaction | the recorded exit state> · N of M · rulings read from <files>`. After a compaction in the same live
+   session, write `compaction`. Otherwise, if no exit line is newer than the last work entry in the Log, write `USER_STOP` when the owner
+   stopped it, else `HARD_FAILURE`. `N of M` is counted from the files. Then quote the rulings that apply in every later brief and in every message that resumes a worker.
 2. List the actual worktrees and branches, and settle each logged worker in this order:
    - already merged → record it and move on;
    - still running → leave it alone and wait for its report;
