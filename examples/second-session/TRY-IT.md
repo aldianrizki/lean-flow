@@ -4,7 +4,7 @@ This small, disposable orders project lets you try Lean-Flow without handing an 
 
 ## Start here
 
-Unpack into a fresh folder outside any other repository. With Git configured and Node.js 20 or newer, open a terminal in the extracted folder and run these commands.
+The plugin does not include this demo. Get it with `git clone --depth 1 https://github.com/aldianriski/lean-flow`, then copy the whole `examples/second-session` folder to a fresh place outside any other repository. Keep `acceptance.test.mjs` next to `orders`. With Git configured and Node.js 20 or newer, open a terminal in your copy and run these commands.
 
 ```sh
 cd orders

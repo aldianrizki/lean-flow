@@ -126,15 +126,16 @@ or in the lane brief. Never stop, clear or rotate a lane mid-step; a task never 
   Route (CLI-version-dependent; Claude Code 2.1.353): `claude stop <id>`, then, in the lane's worktree,
   `claude --bg "<continue brief>" --name <lane> --permission-mode <the lane's mode>`. The continue brief cites every § 2
   item and the lane's booking (stream and sprint, worktree and branch @ the boundary sha, inventory "clean", gate records,
-  id-booking ranges from § 7, ceiling, permission mode, reply requested, work rule) and names no handoff path. The
-  fresh lane runs `/prime`, reads the sprint file and Log, and takes the first open member in Plan order that is not
+  id-booking ranges from § 7, ceiling, permission mode, reply requested, work rule) and names no handoff path. It also names
+  the execution mode the lane was running and whether it is attended, as `/orchestrator <mode>` on the same sprint, so the
+  fresh lane never stops to choose a mode. The fresh lane runs `/prime`, then that command, reads the sprint file and Log, and takes the first open member in Plan order that is not
   parked. An owner-run lane sends the owner one line instead: `/clear`,
-  then `/prime` and "continue SPRINT-NNN".
+  then `/prime` and `/orchestrator <mode>` for SPRINT-NNN, with the mode the lane was running.
 - **Mid-task rotation (`/handoff`).** Only a lane past the ceiling. It first lets its in-flight workers return and its pending
   owner popup be answered, then records any held worker, open park and uncommitted state: it writes `/handoff` and sends "rotate me `<path>`"; the coordinator, which can see the usage, may also
   rotate a lane above the target once its current coherent step is done. Route: `claude stop <id>` then
   `claude --bg "<brief + handoff path>" --name <lane> --permission-mode <the lane's mode> --add-dir <the handoff's directory>`.
-  The fresh lane runs `/prime`, reads the handoff, and reports; the coordinator logs the new id and name.
+  The brief names the same execution mode and attendance as a boundary clear does. The fresh lane runs `/prime`, reads the handoff, and reports; the coordinator logs the new id and name.
   List/inspect with `claude agents --json` (plain `claude agents` needs a terminal) and `claude logs <id>`.
 - Rules from real input, 2026-11-16: put the brief BEFORE variadic flags such as `--add-dir`, which swallows a trailing brief and starts the session idle.
   Give the fresh lane its predecessor's permission mode plus `--add-dir` for the handoff's directory; an `acceptEdits` lane stopped on a prompt to read the handoff.
