@@ -99,9 +99,14 @@ Project folders are relative to the project where you run the agent.
 Observed on 2026-12-14 with the SPRINT-195 candidate of lean-flow 2.30.4, installed from a local checkout, on the
 second-session demo (`examples/second-session/`). A step reads "unverified" only where it was not run.
 
+Headless Claude Code was run again on 2026-12-15 with the 2.30.5 fix on Claude Code 2.1.347: the first turn stopped to
+ask for approval and wrote nothing in 5 of 5 `quick` runs and 3 of 3 tracked runs. One `quick` run resumed with "approve" then built
+and committed without a task file ([proof](docs/work/evidence/TASK-745/proof.md)). On 2026-12-28 the changed instructions, not
+yet released, stopped in 5 of 5 calls, two of them resumed approvals ([proof](docs/work/evidence/TASK-748/proof.md)).
+
 | Host | Version | Install | Discovery | Approval | Denial | First commit | Resume |
 |---|---|---|---|---|---|---|---|
-| Claude Code | 2.1.346 | pass | pass, 16 skills | pass | interactive: not run · headless: **fail**, edits before approval ([TASK-745](docs/work/backlog/TASK-745-headless-claude-code-edits-before-approval.md)) | pass | pass, 41 s |
+| Claude Code | 2.1.346 | pass | pass, 16 skills | pass | interactive: not run · headless: **fail** on 2.30.4, edits before approval; fixed in 2.30.5 (note below) | pass | pass, 41 s |
 | Codex | 0.177.3 | pass | pass, 16 skills | pass | pass | pass | pass, 53 s |
 | Antigravity | not installed | not attempted (needs the owner's sign-in) | unverified | unverified | unverified | unverified | unverified |
 | DeepSeek Harness | none | fail: no installable release found | unverified | unverified | unverified | unverified | unverified |
