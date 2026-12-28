@@ -3,7 +3,7 @@ sprint: 201
 slug: verify-execution-boundaries
 owner: Maintainer
 last_updated: 2026-12-28
-status: planned
+status: active
 update_trigger: Scope, dependencies or evidence change before promotion
 ---
 
@@ -11,7 +11,7 @@ update_trigger: Scope, dependencies or evidence change before promotion
 
 > A developer can pause and resume work without granting the agent any additional authority.
 
-[Roadmap R201](../roadmap.md#delivery-sequence) · Proposed sequence only. The owner reviews scope, file ownership and governance before promotion.
+[Roadmap R201](../roadmap.md#delivery-sequence) · Promoted on 2026-12-28; the live plan is [the sprint file](../../sprint/SPRINT-201-verify-execution-boundaries.md).
 
 ## Goal and measure
 
@@ -36,8 +36,8 @@ shows a gap.
 
 Proposed backlog items, with acceptance checklists in the linked task files.
 
-- [TASK-760 — Verify read-only intake boundaries on both primary hosts](../../../docs/work/backlog/TASK-760-verify-read-only-intake.md)
-- [TASK-761 — Recover interrupted work without replaying writes](../../../docs/work/backlog/TASK-761-recover-interrupted-work.md)
+- [TASK-760 — Verify read-only intake boundaries on both primary hosts](../../../docs/work/todo/TASK-760-verify-read-only-intake.md)
+- [TASK-761 — Recover interrupted work without replaying writes](../../../docs/work/todo/TASK-761-recover-interrupted-work.md)
 
 ## Plan
 
@@ -94,7 +94,7 @@ left a live writer, lacked its planted state or hit its spending limit.
 
 ## Owner-action checklist
 
-- [ ] Approve the test limit (proposed: US$6 of Claude's own estimates for 19 planned calls, at most US$0.30 each, no automatic retry; a killed call without a cost report counts as US$0.30) and 11 Codex calls.
+- [x] Approve the test limit (owner popup, 2026-12-28: US$6 of Claude's own estimates for 19 planned calls, at most US$0.30 each, no automatic retry; a killed call without a cost report counts as US$0.30) and 11 Codex calls.
 - [ ] Approve the isolation boundary: new scratch projects outside this repository, a throwaway test controller there, no remote, no private data, settings passed only as command flags.
 
 ## Decisions (pre-locked)

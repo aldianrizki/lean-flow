@@ -9,6 +9,7 @@ autonomy: HITL
 class: decision
 tier: P
 authority: J2
+sprint: SPRINT-201
 origin: decomposer
 state: ready
 depends-on: [TASK-755]

@@ -9,6 +9,7 @@ autonomy: HITL
 class: execution
 tier: P
 authority: J2
+sprint: SPRINT-201
 origin: decomposer
 state: blocked
 depends-on: [TASK-760]
