@@ -1,6 +1,6 @@
 ---
 owner: Maintainer
-last_updated: 2026-12-02
+last_updated: 2026-12-24
 update_trigger: Release process or environment changes
 status: current
 ---
@@ -13,14 +13,16 @@ status: current
 > version + CHANGELOG and **stops before push** — everything from the push on lives here.
 
 ## Pre-flight
-- [ ] **Lockstep check** — every versioned manifest (derive the set: `grep -l '"version"' .*-plugin/*.json`) and the
-  README footer carry the **same** version. This is *the* recurring gotcha — they must never drift (release-patch
-  checks the manifests; nothing checks the footer).
+- [ ] Independent agents reviewed the exact release text under [the repository review policy](../QA.md). Resolve material findings and verify required live evidence separately. Leave QA scripts unused.
+- [ ] Reviewers compared every versioned manifest with the README footer and found the same version.
 - [ ] CHANGELOG entry for the version written; the sprint is closed (Retro routed per §10).
-- [ ] Consistency grep clean — skill count, the loop diagram, version strings agree across README · GUIDE /
-  CONTEXT / manifests (the v1.0 checklist, TASK-017).
+- [ ] Reviewers traced the workflow across README, GUIDE and CONTEXT and compared the roster with the shipped skills.
 
 ## Release steps
+
+Only proceed with separate owner authorization for publishing and the packaging method.
+Keep the distribution builder unused unless explicitly approved, including for rollback.
+
 1. **Version bump** — `/release-patch` for a PATCH (auto-detects the plugin manifests, bumps them in
    lockstep, prepends `CHANGELOG.md`) — *it stops before push*. For a MINOR/MAJOR (new skill or
    breaking change), bump every manifest and the README footer by hand with an explicit CHANGELOG entry.

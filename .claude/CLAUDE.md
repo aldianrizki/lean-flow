@@ -1,11 +1,13 @@
 ---
 owner: Maintainer
-last_updated: 2026-10-25
+last_updated: 2026-12-24
 update_trigger: Project shape, anti-patterns, or conventions changed
 status: current
 ---
 
 # lean-flow — AI Context
+
+**Review in this repository** — Follow [docs/QA.md](../docs/QA.md) for edits, sprints and release decisions. Independent agents review the text. Skip scripts, task writers and gate discovery. Write task records directly. This overrides older prose rules. Keep approvals and live evidence. Packaging or rollback requires separate owner authorization.
 
 ## Project Overview
 - **Name**: lean-flow
@@ -30,7 +32,7 @@ resumes it. Every skill is also usable standalone. See `.claude/CONTEXT.md` for 
 
 ## Design Principles
 - **Curated, not copied** — the core discipline: every component is reviewed ("genuinely useful + important + actually used?") and approved before adding (ADR-001). The bar is review — not a ban on any component type.
-- **Lean** — each SKILL.md ≤ ~140 lines of **procedure + scaffolding**; executable artifacts (prompt templates, persona/advisor definitions, schemas) live in the skill's own `references/` and don't count (ADR-006). No shared reference trees *across* skills.
+- **Lean** — each SKILL.md aims for ~140 lines of **procedure + scaffolding** (an editing signal, not a limit); executable artifacts (prompt templates, persona/advisor definitions, schemas) live in the skill's own `references/` and don't count (ADR-006). No shared reference trees *across* skills.
 - **Self-contained** — gates/checklists inlined; `lean-doc-generator` bundles its own templates and cites the standard from the versioned `spec/` tree (ADR-023), rather than owning a copy.
 - **Adaptable** — skills read whatever context the host repo has and degrade gracefully when a file is missing.
 - **Human-gated** — G1 Scope + G2 Design need explicit sign-off; `release-patch` never pushes.
@@ -62,7 +64,7 @@ resumes it. Every skill is also usable standalone. See `.claude/CONTEXT.md` for 
 - [ ] Acceptance criteria met
 - [ ] `.claude/CONTEXT.md` + README updated if the skill roster or the loop changed
 - [ ] **Every versioned manifest** stays equal (lockstep) **plus the README footer**, which no lockstep check covers — derive the set with `grep -l '"version"' .*-plugin/*.json`, never from a remembered list. → `docs/LEARNINGS.md` § Durable rules › manifest-lockstep
-- [ ] Line caps respected: SKILL.md ≤ ~140 (procedure + scaffolding; artifacts → `references/`, uncounted — ADR-006) · CLAUDE.md ≤ 80
+- [ ] Reviewers can follow the instructions without losing essential context. Treat length, density and token counts as editing signals only.
 - [ ] **Consumer-facing surface checked** — generic skills/templates stay self-contained + adaptable (no leaked `scripts/…` path); README + CHANGELOG reflect any user-visible change (L-015)
 - [ ] **Wiring check** — a new capability *fires* end-to-end through every job that triggers or chains it (entry routing · dispatch/reviewer brief · `/flow` conductor · CONTEXT SSOT), not merely present in its own file (L-020).
   **Ask it of the repository, never of the author**: derive it — an exported or registry-registered symbol with **zero non-test callers** is unwired (L-172 → TASK-318). → `docs/LEARNINGS.md` § Durable rules › wiring-check

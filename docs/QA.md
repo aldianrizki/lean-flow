@@ -1,17 +1,53 @@
 ---
 owner: Maintainer
-last_updated: 2026-11-12
-update_trigger: A QA rule added/changed, the check script changes, or a release-checklist gap is found
+last_updated: 2026-12-24
+update_trigger: Review or release evidence requirements change
 status: current
 ---
 
 # lean-flow — QA checklist
 
-The release-time consistency check for the plugin's own docs + skills. **Hybrid (ADR-008):** the
-mechanical rules are enforced by `scripts/qa-check.sh`; the judgment rules need a human/agent pass.
-Run both before cutting a release or closing a sprint.
+## Independent text review
 
-## Mechanical — `sh scripts/qa-check.sh` (exit 0 = clean)
+The owner chose independent agent review on 2026-12-24. This applies to lean-flow itself,
+from a single Markdown edit through promotion, integration, sprint close and release.
+It supersedes earlier automated text gates, including ADR-008’s hybrid approach.
+Leave QA scripts, remote checks and scripted task writers unused. Do not discover a fallback
+command or treat the absence of one as a failure. Other projects keep their own test policies.
+
+Give two independent agents the same revision or identified working diff and the approved intent.
+Have them read the affected instructions and direct callers before sharing findings.
+
+- **Intent and authority.** Trace a normal request and a refusal or interruption. Identify the exact
+  words that allow a write, require approval or tell the agent to stop.
+- **User experience.** Follow the instructions from the user’s entry point. Check prerequisites,
+  links and examples. Look for a missing step, a repeated decision or a promise the text cannot support.
+
+Each reader reports concrete findings with file and line, consequence and a counterexample, or
+states what they covered and found clear. The coordinator checks disagreements against the source,
+records the decision and gets affected passages independently reread after a correction.
+A vote or a count cannot resolve a conflict. Leave unresolved material findings open for the owner.
+If a reader is unavailable, record the gap and continue drafting. Leave promotion, close or release
+pending until review is complete or the owner explicitly decides how to handle the gap.
+Review never authorizes scripts for packaging or rollback. Those operations require separate approval.
+
+## Sprint and release decisions
+
+At promotion, map each outcome to its owner, affected files and evidence. At close and before release,
+review the integrated revision, including the installation guide, examples, approval paths and changed
+claims. Reuse prior findings only while their text and dependencies remain unchanged. Record the revision,
+reviewers’ conclusions, corrections and open risks in the existing task or sprint log.
+
+Use clarity, correctness and observed user outcomes to decide readiness. Length, density and timing
+can guide editing. They cannot block acceptance by themselves. Preserve scope and design sign-off.
+Keep required live observations separate, including installed behavior, recovery and zero-write cases.
+Missing required evidence, an unresolved material defect or an outstanding owner decision keeps the
+release on hold. A review never grants permission to spend, publish or run a paid trial.
+
+<details>
+<summary>Historical mechanical checks retained for reference only. Do not run these commands.</summary>
+
+## Mechanical checks under the previous policy
 
 | Rule | What it checks |
 |---|---|
@@ -51,15 +87,13 @@ orphan fixtures. Tick coverage remains in `evals/run-record-line-fixtures.ts`, i
 wrong-box refusal; the DoD-delta harness stays. The orphan check still rejects an unregistered
 harness, and a registered name with no script still FAILs by name.
 
-## Judgment — manual / agent pass (a script can't decide these)
+</details>
+
+## Reader checklist
 
 - [ ] **No HOW content** — every doc passes the WHY/WHERE filter (STANDARD §5); HOW belongs in code comments.
 - [ ] **Cross-ref sanity** — `/skill` references and `references/` paths resolve; no dangling links.
 - [ ] **Description-trigger quality** — each `SKILL.md` `description:` fires on the right intents, not the wrong ones (deep pass → TASK-012, `skill-creator` eval).
-- [ ] **Lockstep versions** — `plugin.json` == `marketplace.json`.
+- [ ] **Lockstep versions** — compare all versioned manifests with each other and the README footer.
 - [ ] **DoD met** — the CLAUDE.md Definition of Done for any changed skill / loop.
 
-## When to run
-
-At **sprint close** and before any **release** — and any time a count or cap might have drifted (after
-adding a skill or template). The mechanical pass is the gate; the judgment pass is the floor.

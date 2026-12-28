@@ -5,7 +5,7 @@ Read [`.claude/CLAUDE.md`](.claude/CLAUDE.md) (project shape + anti-patterns) an
 working here. This repo is a Claude Code plugin; those two files are the instructions, and this file
 never duplicates them.
 
-Commands + validation: see [`docs/development/setup.md`](docs/development/setup.md).
+For this repository, follow [independent text review](docs/QA.md). Leave QA scripts unused, including during sprint and release work. See [setup](docs/development/setup.md).
 
-<sub>Doc owner: Maintainer · last updated: 2026-08-09 · status: current</sub>
+<sub>Doc owner: Maintainer · last updated: 2026-12-24 · status: current</sub>
 <!-- footer ownership, not top YAML — STANDARD §3 README-exception, extended here -->

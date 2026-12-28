@@ -1,6 +1,6 @@
 ---
 owner: Maintainer
-last_updated: 2026-12-02
+last_updated: 2026-12-28
 update_trigger: Rollback process changes
 status: current
 ---
@@ -16,7 +16,8 @@ lean-flow is a Claude Code plugin — markdown only, no server, no build, no run
 nothing to migrate back.
 1. On `main`, restore the known-good plugin content: revert the changes that broke it, not the version bump.
    Keep the marketplace entry on `ref: dist`.
-2. Bump to a version above the bad one (a bad 2.29.1 is fixed by 2.29.2): installed users move only on a new
+2. Get separate owner authorization to run the `dist` builder and to push; a rollback does not imply either.
+3. Bump to a version above the bad one (a bad 2.29.1 is fixed by 2.29.2): installed users move only on a new
    version. Rebuild `dist` with `bun scripts/build-release-branch.ts`, then push `dist` before `main`.
 
 ## Rollback verification — by a real signal, not a proxy
