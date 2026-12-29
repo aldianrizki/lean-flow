@@ -14,6 +14,17 @@ status: current
 
 ---
 
+## Unreleased
+
+Three safety steps that some ways into the loop skipped. The changed text was reviewed by independent readers, not run.
+
+### Fixed
+- Resuming a sprint task in `quick` or `mvp` now looks for commits nobody accounted for before it writes anything, as `sprint-bulk` already did. Root cause: the check was written only into `sprint-bulk`'s own steps (TASK-777).
+- `/flow` now recognises a signed queue whose sprints are all still planned and follows the queue rules. It names what an unsigned queue is missing and never starts it, and it no longer offers a single-task mode for a queue on its own; if you name one, it asks which you want, or only suggests the next step when run unattended. Root cause: `/flow` counted only active sprints.
+- `/flow` now runs system-verify before it closes a finished sprint. It skips the run only when the latest result is a pass, or a failure you already accepted, that names the commit it checked, nothing is uncommitted, and only that sprint's own records changed since. A failure without your ruling needs one before any rerun. Root cause: that step was written only into `sprint-bulk`.
+
+---
+
 ## v2.33.0 — routine questions once, approvals still separate (2026-12-29)
 
 **MINOR**: how a sprint asks its questions changes; no new skill, the roster stays at 16, and the standard stays spec 0.22.0. Built in SPRINT-203. Tried with Claude Code on one small scratch project, one run for each case; a scope changed after G1, launching unattended on G1 alone, queues, the promote worker, `/flow` and removing text at close were reviewed, not run.
