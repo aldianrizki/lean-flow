@@ -88,6 +88,12 @@ so a queue whose signing stops at any point is still seen as one, and as unsigne
 queue fields and the gates. During the run, close follows this file sprint by sprint: its additive part runs, while archiving and document
 freshness wait for the owner at the end of the queue, as one closing round that lists each sprint. The commit that closes one sprint sets the next one `active`.
 
+**Dropping a queue that is not fully signed.** Only on the owner's word, never inferred. Log it in each of its sprints with the owner's
+words, and remove `queue:`, `queue-needs:`, `queue-budget:` and `approval_envelope:` from all of them in one commit (no git: one edit pass).
+Gates already signed stay while what they approved is unchanged. The `active` sprint is then an ordinary one. A `planned` one waits: the owner
+has it set `active` once no other sprint in its stream is, or its tasks go back to the backlog, each scoped out by its own `scope-change`
+entry, and the empty sprint is closed.
+
 ## What `plan locked` pins — the freeze
 
 `plan_commit` **is** the frozen snapshot. No hash or copy is stored beside it: git already holds every

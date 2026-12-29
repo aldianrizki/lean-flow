@@ -16,7 +16,7 @@ An open assumption is marked `**open:**` or asks for confirmation; informational
 One definition for every entry point (`/prime`, `/flow`, `sprint-bulk`, close). Look at top-level sprints that are `active` or `planned`.
 
 - **In a queue** — its frontmatter carries `queue:`, or another such sprint's `queue:` line names it. The second case is a signing that stopped halfway; that sprint is unsigned and never runs as an ordinary one. Sprints whose `queue:` lines share no sprint form separate queues, each judged alone. An **ordinary** sprint is in no queue.
-- **Signed** — in every one of its sprints that is not closed yet, each field `sprint-queue.md` § Signing asks for is there and none holds a placeholder; `gates_signed:` names G1 and G2; `approval_envelope:` names all ten parts and the `@ <sha>` they are pinned to (`night-run.md` Part 1a, step 4b); and the `queue:` and `queue-budget:` lines are the same in all of them. Anything less is unsigned: name what is missing or differs, and start nothing in it.
+- **Signed** — in every one of its sprints that is not closed yet, each field `sprint-queue.md` § Signing asks for is there and none holds a placeholder; `gates_signed:` names G1 and G2; `approval_envelope:` names all ten parts and the `@ <sha>` they are pinned to (`night-run.md` Part 1a, step 4b); and the `queue:` and `queue-budget:` lines are the same in all of them. Anything less is unsigned: name what is missing or differs, and start nothing in it. The owner either finishes the signing or drops the queue (`lean-doc-generator/references/sprint-by-reference.md` § Promoting a queue); name both.
 
 ## Recommendation and options
 
