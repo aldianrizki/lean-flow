@@ -83,8 +83,9 @@ Unattended → no round: promote parks as the lifecycle section says.
 Only when the owner asks to sign 2–3 sprints together. Run steps 1–4 for each sprint in the owner's order, with its own governance
 checklist, `plan locked` commit and `plan_commit`; no task joins two sprints. One exception to step 1: a `blocked` task may also join when
 its open blockers sit in an earlier sprint of the same queue, and its sprint then names that sprint in `queue-needs:`. The first is `status: active`, the others `status: planned`,
-and members of every sprint move to `todo/` and are stamped. Then `orchestrator/references/sprint-queue.md` § Signing adds the queue
-fields and the gates. During the run, close follows this file sprint by sprint: its additive part runs, while archiving and document
+and members of every sprint move to `todo/` and are stamped. Put the full `queue:` line in each sprint's frontmatter in its own `plan locked` commit,
+so a queue whose signing stops at any point is still seen as one, and as unsigned. Then `orchestrator/references/sprint-queue.md` § Signing adds the other
+queue fields and the gates. During the run, close follows this file sprint by sprint: its additive part runs, while archiving and document
 freshness wait for the owner at the end of the queue, as one closing round that lists each sprint. The commit that closes one sprint sets the next one `active`.
 
 ## What `plan locked` pins — the freeze
