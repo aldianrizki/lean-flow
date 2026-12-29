@@ -13,6 +13,8 @@ An open assumption is marked `**open:**` or asks for confirmation; informational
 
 ## Recommendation and options
 
+A sprint that carries `queue:` gets no recommendation and no options from this section: `sprint-queue.md` decides what runs and how it closes. A `quick` or `mvp` the user names is still never replaced silently.
+
 A finished sprint (every member in `docs/work/done/` or `cancel/`; a member elsewhere is open, even with every box ticked) → advise sprint close, not an execution mode. Otherwise apply this order to the open members; advice never selects a mode or signs a gate:
 
 1. Every member in the proposed run is **AFK and explicitly J0/J1**, with no `needs-info` or open assumptions → recommend `overnight` first. Label it **preparation — pre-flight not yet run** until `night-run.md` Part 1's full pre-flight passes. TD-109 STRICT: any declared J2 blocks launch, even if another task is AFK/J1.

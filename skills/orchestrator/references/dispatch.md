@@ -840,10 +840,30 @@ FAIL(...)` line it resolves:
 owner-ruling: system-verify — <ruling + reason>
 ```
 
-`<ruling>` is `overridden` (close proceeds despite the FAIL) or `fixed-and-rerun` (the gate was fixed
+`<ruling>` is `overridden` (close proceeds despite the FAIL, or despite a missing result) or `fixed-and-rerun` (the gate was fixed
 and reissued a PASS); `<reason>` is the one-line why. This is the only recorded-ruling shape any
 mechanical check may assert against — a park record (unattended) never needs this line, since Part 0
 blocks the close before a ruling exists to record.
+
+**When a recorded result still counts — the one rule, for every caller** (`/flow`, `sprint-bulk`, a queue,
+a direct close). Apply it before running the pass at the end of a sprint, wherever a caller's own step says
+to run it, and again before the close is written. The sprint's records are its file, its log and its member
+files. Whoever runs the pass ends its line with ` · on <sha>`, the `HEAD` it checked, when nothing outside
+those records was uncommitted during the run. Then read the latest `system-verify ·` line in the sprint's
+Execution Log, and any ruling under it:
+
+- `FAIL` or `no-gate-discovered(material)` with no ruling under it → the ruling comes before any rerun
+  (unattended → park).
+- `PASS`, `no-gate-discovered(low)`, or a result the owner accepted (`overridden`) → it counts while it names
+  its commit, nothing outside the records is uncommitted, and every later commit changed only the records.
+- The same results with no commit named (uncommitted work, or no git) → they count only in the session that
+  ran them, for this close, while no file outside the records has changed since.
+- Anything else does not count: run the pass. An older `PASS` above a newer line never counts.
+
+A result that counts is neither run nor asked about again. The owner may also rule to close with a missing or
+outdated result: `owner-ruling: system-verify — overridden: no current result at <sha>, <reason>`, appended to
+the Log. It counts by the same test, on the commit it names. In a queue, no ruling lets a sprint close over a
+`FAIL` or a missing result (`sprint-queue.md`).
 
 **Read the gate's OUTPUT, never only its exit code** (CLAUDE.md edit-safety (c)) — a gate piped through
 a formatter, or a redirect that failed before the gate ran, can report a verdict about the wrong thing

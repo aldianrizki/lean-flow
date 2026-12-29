@@ -185,7 +185,19 @@ Plan boxes (there are none to count) — and re-runs the freeze check above. A m
 `todo/`, `in_progress/` or `review/` blocks close; first finish it, move it to `cancel/` (`git mv` in the git case), or
 scope it out (a `scope-change` entry, then its `sprint:` cleared and its `## Members` line removed).
 
-1. After your pre-close verification, **sweep the full session** (Execution Log + any TD/follow-up
+**System-verify comes first, whoever called close.** Apply `orchestrator/references/dispatch.md` § System verify,
+**When a recorded result still counts**. A result that counts → go on, without asking. None that counts → write
+nothing. Say what is missing, that `/orchestrator sprint-bulk` runs it for a finished sprint, and that the owner may
+instead rule to close without it. Then stop until there is a result that counts or a recorded ruling (unattended → park).
+
+**A sprint that carries `queue:`** closes only when `orchestrator/references/sprint-queue.md` § When a sprint has no
+runnable work left allows it: system verify as that section accepts it (a pass, or an accepted no-gate outcome, never a
+ruled `FAIL` or a ruled missing result), a Log entry showing the independent review of the sprint's **combined** diff
+(`review · Tn` lines for single tasks do not show it), and nothing parked. When the queue itself calls close, those
+steps have just run and are not repeated. A ruling never stands in for one of these. Any of them missing → write
+nothing, name it, point to that section and stop.
+
+1. After that and the folder and freeze checks above, **sweep the full session** (Execution Log + any TD/follow-up
    surfaced mid-run but not yet filed). Write the **Retro**, route its buckets (STANDARD §10), and
    append a `close` Log entry pointing to the Retro, without a second narrative. Set `status: closed`.
 2. If the sprint carries `epic:`, roll up before committing: complete its § Member sprints row's

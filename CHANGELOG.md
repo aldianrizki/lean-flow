@@ -14,6 +14,16 @@ status: current
 
 ---
 
+## Unreleased
+
+Built in SPRINT-207. Independent readers compared the old and new text; no live session was run for these fixes.
+
+### Fixed
+- `/prime` now recognises sprints signed as a queue. It names the queue and points to `/flow`, or lists what an unsigned one is missing; it no longer suggests a single-task mode or a direct close for them. Root cause: it looked only for active sprints and knew nothing about queues.
+- `/lean-doc-generator close` run on its own now stops when the sprint has no system-verify result that still counts and no owner ruling. A sprint in a queue also needs its combined review and nothing parked. Root cause: only `/flow` and `sprint-bulk` mentioned the check, and only `/flow` said when an earlier result may be reused. That rule now sits in one place, and all of them follow it.
+
+---
+
 ## v2.33.1 — three skipped safety steps connected (2026-12-29)
 
 **PATCH**: three fixes to safety steps that some ways into the loop skipped; no new skill. Built in SPRINT-206. Independent readers compared the old and new text on 20 cases; no live session was run. `/prime` does not see a planned queue yet, and a close run on its own does not check system-verify; both are planned as TASK-778.
