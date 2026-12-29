@@ -46,6 +46,9 @@ release on hold. A review never grants permission to spend, publish or run a pai
 
 ## Paid test runs
 
+Before asking the owner to approve a paid test, work out the likely effect from saved runs or known unit costs, and show that figure with the request.
+If it cannot plausibly reach the target, do not propose the test.
+
 Before a paid batch, check at no cost that each intended difference between the runs is present, each planted state is really in the fixture, and each limit fits the
 longest expected run. If one check fails, do not start the batch. Passing them authorizes neither spending nor scripts.
 

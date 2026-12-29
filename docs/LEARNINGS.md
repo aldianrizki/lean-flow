@@ -169,10 +169,10 @@ A worker's nested `claude -p` can be refused by the host's classifier (SPRINT-16
 - **L-349 → promoted: `docs/QA.md` § Paid test runs** · disposition: move-to-reference — paid trials here start from that file (SPRINT-205 promote); the body is collapsed to this pointer.
 - related: L-285 · TASK-761
 
-## L-348 [tags: process] [status: active]: **Work out from known unit costs whether a paid test can show the effect before running it.** SPRINT-200 T2 paid US$1.89 for two short sessions to show that early compaction saves tokens. Each compaction writes about 45k tokens again, so the saving appears only after many more calls than the test had; the calibration numbers already said so.
+## L-348 [tags: process] [status: promoted]: **Work out from known unit costs whether a paid test can show the effect before running it.**
 - seen: 2026-12-28 (SPRINT-200 T2) · 2026-12-29 (SPRINT-205 T1: the owner approved a test on a hopeful estimate; the likely saving, worked out from saved runs only after the draft was built, was too small to pass)
 - count: 2
-- promoted: no
+- **L-348 → promoted: `docs/QA.md` § Paid test runs** · disposition: move-to-reference — paid trials here start from that file (SPRINT-206 promote); the body is collapsed to this pointer.
 - related: L-287 · TASK-766 · TASK-771 · TASK-772
 
 ## L-347 [tags: process] [status: active]: **When agents skip a separate record twice, put its content in a line they already write; clearer wording for the extra record does not help.** SPRINT-198 T3 asked a resumed session for its own exit line for the dead one. Two live runs skipped it, the second after the rule was moved first and spelled out. Merged into the `resumed` line, it was written in the next run. Check such records in the files and tool calls, never in the session's report.
