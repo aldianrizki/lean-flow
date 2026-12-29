@@ -83,9 +83,16 @@ Unattended → no round: promote parks as the lifecycle section says.
 Only when the owner asks to sign 2–3 sprints together. Run steps 1–4 for each sprint in the owner's order, with its own governance
 checklist, `plan locked` commit and `plan_commit`; no task joins two sprints. One exception to step 1: a `blocked` task may also join when
 its open blockers sit in an earlier sprint of the same queue, and its sprint then names that sprint in `queue-needs:`. The first is `status: active`, the others `status: planned`,
-and members of every sprint move to `todo/` and are stamped. Then `orchestrator/references/sprint-queue.md` § Signing adds the queue
-fields and the gates. During the run, close follows this file sprint by sprint: its additive part runs, while archiving and document
+and members of every sprint move to `todo/` and are stamped. Put the full `queue:` line in each sprint's frontmatter in its own `plan locked` commit,
+so a queue whose signing stops at any point is still seen as one, and as unsigned. Then `orchestrator/references/sprint-queue.md` § Signing adds the other
+queue fields and the gates. During the run, close follows this file sprint by sprint: its additive part runs, while archiving and document
 freshness wait for the owner at the end of the queue, as one closing round that lists each sprint. The commit that closes one sprint sets the next one `active`.
+
+**Dropping a queue that is not fully signed.** Only on the owner's word, never inferred. Log it in each of its sprints with the owner's
+words, and remove `queue:`, `queue-needs:`, `queue-budget:` and `approval_envelope:` from all of them in one commit (no git: one edit pass).
+Gates already signed stay while what they approved is unchanged. The `active` sprint is then an ordinary one. A `planned` one waits: the owner
+has it set `active` once no other sprint in its stream is, or its tasks go back to the backlog, each scoped out by its own `scope-change`
+entry, and the empty sprint is closed.
 
 ## What `plan locked` pins — the freeze
 
@@ -185,7 +192,25 @@ Plan boxes (there are none to count) — and re-runs the freeze check above. A m
 `todo/`, `in_progress/` or `review/` blocks close; first finish it, move it to `cancel/` (`git mv` in the git case), or
 scope it out (a `scope-change` entry, then its `sprint:` cleared and its `## Members` line removed).
 
-1. After your pre-close verification, **sweep the full session** (Execution Log + any TD/follow-up
+**A sprint in a queue** (`orchestrator/references/mode-choice.md` § Queue membership and signature) closes only when
+`orchestrator/references/sprint-queue.md` § When a sprint has no runnable work left allows it, which means all three:
+- a system-verify result that still counts (`orchestrator/references/dispatch.md` § System verify): a pass or an accepted
+  no-gate outcome, never a ruled `FAIL` or a ruled missing result;
+- the latest `queue · reviewed` line in its Log says `clear` for the sprint's **combined** diff, ends at `HEAD` or an
+  ancestor of it and covers its last work commit, with nothing outside the sprint's records uncommitted. No git: a dated
+  line, logged in this session, with no file outside those records changed since. `review · Tn` lines do not show this;
+- nothing parked.
+
+When the queue itself calls close, those steps have just run and are not repeated. No ruling stands in for one of these.
+Any of them missing → write nothing, name it, point to that section and stop (unattended → park).
+
+**Any other sprint: system-verify comes first, whoever called close.** Apply `orchestrator/references/dispatch.md`
+§ System verify, **When a recorded result still counts**. A result or a ruling that counts → go on, without asking.
+Neither → write nothing. Say what is missing or outdated, that `/orchestrator sprint-bulk` runs the check for a finished
+sprint, and that the owner may instead rule to close without it. Then stop until one that counts is recorded
+(unattended → park).
+
+1. After that and the folder and freeze checks above, **sweep the full session** (Execution Log + any TD/follow-up
    surfaced mid-run but not yet filed). Write the **Retro**, route its buckets (STANDARD §10), and
    append a `close` Log entry pointing to the Retro, without a second narrative. Set `status: closed`.
 2. If the sprint carries `epic:`, roll up before committing: complete its § Member sprints row's

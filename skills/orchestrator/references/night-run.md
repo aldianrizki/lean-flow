@@ -806,8 +806,12 @@ merge-back** — supplementary to the header count above, never a new task state
 line:
 
 ```
-system-verify · PASS | FAIL(<named finding>) | no-gate-discovered(low|material) · <gate command>
+system-verify · PASS | FAIL(<named finding>) | no-gate-discovered(low|material) · <gate command>[ on <sha>]
 ```
+
+The ending names the commit that was checked and stays inside the last field, so a reader that splits on ` · ` still
+finds the result. When it is written, and when a result still counts → dispatch.md
+§ System verify.
 
 `PASS` lets the run proceed to close. **`no-gate-discovered` carries the change's risk class in the
 same parenthesis `FAIL(...)` already uses**, and the class is what decides the outcome

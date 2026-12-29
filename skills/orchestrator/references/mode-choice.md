@@ -11,7 +11,16 @@ Read facts once at the entry point; pass them with the result, never reconstruct
 
 An open assumption is marked `**open:**` or asks for confirmation; informational bullets are not open. Absent authority is **J2**, never inferred from AFK. Unknown readiness cannot establish “nothing open”; unknown overlap/dependencies get no parallelism claim.
 
+## Queue membership and signature
+
+One definition for every entry point (`/prime`, `/flow`, `sprint-bulk`, close). Look at top-level sprints that are `active` or `planned`.
+
+- **In a queue** — its frontmatter carries `queue:`, or another such sprint's `queue:` line names it. The second case is a signing that stopped halfway; that sprint is unsigned and never runs as an ordinary one. Sprints whose `queue:` lines share no sprint form separate queues, each judged alone. An **ordinary** sprint is in no queue.
+- **Signed** — in every one of its sprints that is not closed yet, each field `sprint-queue.md` § Signing asks for is there and none holds a placeholder; `gates_signed:` names G1 and G2; `approval_envelope:` names all ten parts and the `@ <sha>` they are pinned to (`night-run.md` Part 1a, step 4b); and the `queue:` and `queue-budget:` lines are the same in all of them. Anything less is unsigned: name what is missing or differs, and start nothing in it. The owner either finishes the signing or drops the queue (`lean-doc-generator/references/sprint-by-reference.md` § Promoting a queue); name both.
+
 ## Recommendation and options
+
+A sprint in a queue gets no recommendation and no options from this section: `sprint-queue.md` decides what runs and how it closes. A `quick` or `mvp` the user names is still never replaced silently.
 
 A finished sprint (every member in `docs/work/done/` or `cancel/`; a member elsewhere is open, even with every box ticked) → advise sprint close, not an execution mode. Otherwise apply this order to the open members; advice never selects a mode or signs a gate:
 

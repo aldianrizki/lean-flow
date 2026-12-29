@@ -20,6 +20,8 @@ Hand each review pass a brief, not the repo. The brief states: Never open `.env`
   finds the files that document how code should be written (CONTRIBUTING, coding-standards, style
   guides, CLAUDE.md / AGENTS.md) and passes their paths plus the relevant excerpts, including the whole
   `## Standards adopted` section when present; when there are none, the brief says so. The reviewer never searches the repo for them.
+- on a **test-touching** diff, the request to list the untested branches and boundary cases, in the first review and in
+  any second look;
 - the host's **pinning tests** — for each changed file, the existing tests and harnesses that reference it, found by
   searching for its path, its file name, and the names it exports or defines (a `git grep` over the host's test and harness
   files). Run all pinning tests and harnesses found; name any search hit excluded as unrelated, with a one-line reason each.
@@ -122,6 +124,11 @@ revise message**, takes the revised diff, and re-runs the same scoped reviewer o
   (night-run.md Part 4). An external reviewer (e.g. a Codex review loop, or any reviewer outside Claude's
   built-ins) records as `scoped-reviewer`. A review that lives only in prose is not a record, and the
   absence check refuses it. Outside a sprint there is no Log: the task report carries the same result and its evidence, and no sprint log is created. Use the host's review writer where provided (lean-flow's own: `bun scripts/lib/record-line.ts review`); otherwise append the line above with both classifications explicit.
+- **A queue's review of a whole sprint gets its own line.** When the independent review of a queued sprint's combined
+  diff closes (`sprint-queue.md`), append `queue · reviewed SPRINT-NNN · combined diff <base>..<sha> · <clear | what is
+  open>` to that sprint's Log (no git: the date in place of the range). Close needs the latest such line to say `clear`: once an
+  open finding is settled and what changed has been reviewed again, append a new line. `review · Tn` lines
+  cover single tasks only.
 
 Guarded by a retained must-FAIL fixture (`evals/fixtures/revise-loop/`, L-058 · TD-012): the planted
 violation must surface as the named worst finding on its axis, and an inadequate fix must end at the
@@ -291,12 +298,24 @@ repo under review) and attach that report instead of the five checks. Its first 
 lowers the floor. If the matched skill cannot be loaded, record the reason and apply the five floor checks instead.
 Without such a skill the floor applies and nothing errors.
 
-## Adversarial floor — 0 findings ⇒ re-run
+## Adversarial floor — an empty first review of a high-consequence change
 
-If a scoped reviewer returns **0 findings**, re-run it once with an assume-guilty framing —
-*"a flaw exists in this diff; find it"* — before accepting a clean pass. LLM reviewers under-report;
-a forced second look catches what a sycophantic first pass waves through. On a **test-touching** diff,
-add a branch/boundary enumeration lens (list the untested branches / boundary cases). (bmad-method K5.)
+When the first review of a diff finds nothing and the change is covered, send **one** scoped reviewer a second look
+with an assume-guilty framing, *"a flaw exists in this diff; find it"*, before accepting the clean pass. LLM reviewers
+under-report. (bmad-method K5.)
+
+Covered, by owner ruling of 2026-12-29 (lean-flow SPRINT-207):
+- `governance:high`;
+- any material class named in `dispatch.md` § System verify other than an ordinary behaviour change;
+- secrets or data exposure;
+- a diff that got the full `/code-review`;
+- any case where this is unclear.
+
+Not covered: a review with findings, an ordinary small behaviour change outside these classes, a draft review, and the re-review after a fix.
+`/security-review` is never repeated, and an empty one never cancels the second look: when it was the only review of a
+covered change, the one scoped reviewer still looks at the diff. When several reviewers form the first review, it is empty only if all of them found nothing, and
+there is still one second look. What the second look finds enters the revise loop like any first finding. This section
+removes no review that another rule requires. Say in the review report that the second look ran and what it found.
 
 ## QA suggestion (raise, never gate) — and the evidence boundary (ADR-021)
 
@@ -336,6 +355,7 @@ delete-only diff that changes a rule, approval or gate still needs its reviewer.
 - [ ] Edge cases / error paths handled?
 - [ ] No secret, debug print, or commented-out block left behind?
 - [ ] Tests or a manual check confirm the behaviour?
+- [ ] Diff touches tests? List the untested branches and boundary cases.
 - [ ] Adjacent files left consistent (no half-renamed symbols)?
 - [ ] No code slop:
   - Comment tells: decorative banners or ALL-CAPS separators · a comment that restates the next line or the signature · step-by-step workflow narration · empty labels and vague to-do notes · decorative emoji and end-of-block markers · one comment running past two lines for a one-line fact.
