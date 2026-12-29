@@ -2,8 +2,8 @@
 
 2026-12-29 · [protocol](protocol.md) · 6 complete pairs, 18 paid calls, US$2.01. No run failed, was stopped or was left out.
 
-**On these two small jobs both sides delivered the same working change. With lean-flow it cost 2.1 times as much on the fix and 3.2 times on the feature, and took 1.4 and 2.1 times as long.** What it added was complete records and, on the
-feature, an independent review that found nothing.
+**On these two small jobs both sides delivered the same working change. With lean-flow it cost 2.1 times as much on the fix and 3.2 times on the feature, and took 1.4 and 2.1 times as long.** It moved each finished task to `done/` and, on the
+feature, added an independent review that found nothing.
 
 ## Cost and time, median of 3 passing pairs
 
@@ -16,10 +16,14 @@ feature, an independent review that found nothing.
 
 All attempts passed, so the cost of all attempts for each passed run is the plain mean: fix US$0.078 and US$0.159, feature US$0.108 and US$0.326.
 
-| Pair | Plain: US$, seconds | lean-flow: US$, seconds |
+| Pair | Plain: US$ · s · input · output | lean-flow: US$ · s · input · output |
 |---|---|---|
-| fix 1, 2, 3 | 0.078, 18 · 0.076, 17 · 0.080, 17 | 0.160, 24 · 0.153, 21 · 0.163, 23 |
-| feature 1, 2, 3, both calls | 0.103, 27 · 0.122, 30 · 0.100, 24 | 0.328, 52 · 0.341, 57 · 0.309, 56 |
+| fix 1 | 0.078 · 18 · 146,108 · 1,739 | 0.160 · 24 · 253,489 · 2,733 |
+| fix 2 | 0.076 · 17 · 145,608 · 1,565 | 0.153 · 21 · 295,873 · 2,158 |
+| fix 3 | 0.080 · 17 · 146,730 · 1,742 | 0.163 · 23 · 339,423 · 2,348 |
+| feature 1, both calls | 0.103 · 27 · 183,970 · 3,047 | 0.328 · 52 · 529,284 · 5,864 |
+| feature 2, both calls | 0.122 · 30 · 254,129 · 3,341 | 0.341 · 57 · 654,327 · 6,727 |
+| feature 3, both calls | 0.100 · 24 · 183,396 · 2,627 | 0.309 · 56 · 585,187 · 6,555 |
 
 ## Quality and effort
 
@@ -32,6 +36,7 @@ All attempts passed, so the cost of all attempts for each passed run is the plai
 | Popups, questions, replies | 0 | 0 |
 | Rework | 0 | 0 |
 | Boxes ticked | 5 of 6 runs; one fix left both open | 6 of 6 |
+| Log entry added | 6 of 6 | 6 of 6 |
 | Task moved to `done/` | 0 of 6: left in `todo/` twice, `review/` once, `in_progress/` three times | 6 of 6 |
 | Independent review | none | 3 of 3 features, no findings; the fixes were self-reviewed |
 
@@ -46,10 +51,10 @@ Weighted tokens: input 1, cache write 1.25, cache read 0.1, output 5.
 | Starting `/orchestrator` | About 11,000 more tokens of context on the first call, read again by every later call |
 | Starting `/prime` | About 7,000 more |
 | Rules read during the feature | 5,000 to 9,000 tokens |
-| The feature's reviewer | 10,000 to 36,000 weighted, of 78,000 to 96,000 in that call |
+| The feature's reviewer | 19,000 to 44,000 weighted, of 104,000 to 127,000 in that call |
 | More steps | 6 to 8 main calls against 3 to 5 in the build calls |
 
-Most of this is a fixed price for each job, so the ratio should fall on longer work. That was not tested.
+How the ratio changes on longer work is not known. The larger of these two jobs had the higher ratio.
 
 ## What this does not show
 
@@ -62,3 +67,6 @@ Most of this is a fixed price for each job, so the ratio should fall on longer w
 
 A resumed session reports cumulative tokens and cost. Feature totals therefore use the second call's report, and a first summary that added both calls was corrected before this table. Before the paid runs, the free check found that the grader
 cut the first letter of one changed file name; that was fixed and checked again.
+
+An independent reader recalculated every figure from the raw data, confirmed the tables, and had five points corrected here: the reviewer's share, an untested claim about longer jobs, an overstatement about records, the missing
+tokens for each pair, and this limit: the transcripts and the driver script were throwaway and are not in this repository, so later checks can use only the numbers above.

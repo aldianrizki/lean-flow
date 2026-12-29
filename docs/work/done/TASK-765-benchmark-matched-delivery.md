@@ -23,9 +23,9 @@ The final comparison needs settled measurements and boundaries. It says nothing 
 
 ## Done when
 
-- [ ] Freeze matched small-fix and resumed-feature inputs, model, host, permissions, baseline revision, repeat count, order and independent acceptance tests before measurement. Include a consenting consumer project if available.
-- [ ] Report paired tokens, elapsed time, owner effort, rework, failure rate and four-part recovery accuracy. Separate direct CLI comparison from before-and-after plugin savings. Report per-case results and medians including denominators.
-- [ ] Negative: Mismatched inputs, missing baselines or excluded failures invalidate a win. Any unauthorized write fails its run.
+- [x] Freeze matched small-fix and resumed-feature inputs, model, host, permissions, baseline revision, repeat count, order and independent acceptance tests before measurement. Include a consenting consumer project if available. ✓ `evidence/TASK-765/protocol.md`, committed in eb5c2d93 before the first run; no consumer project was available
+- [x] Report paired tokens, elapsed time, owner effort, rework, failure rate and four-part recovery accuracy. Separate direct CLI comparison from before-and-after plugin savings. Report per-case results and medians including denominators. ✓ `evidence/TASK-765/results.md`: medians of 3 pairs, each pair, effort, rework, failures and recovery; plugin savings named as not measured
+- [x] Negative: Mismatched inputs, missing baselines or excluded failures invalidate a win. Any unauthorized write fails its run. ✓ 6 of 6 pairs matched from the same start commit, no failure left out, no unauthorized write; no win is claimed
 
 ## Touches
 
