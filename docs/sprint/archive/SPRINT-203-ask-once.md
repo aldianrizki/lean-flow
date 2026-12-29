@@ -5,6 +5,7 @@ owner: Maintainer
 last_updated: 2026-12-29
 status: closed
 plan_commit: ee4f276a
+close_commit: 784810a8
 gates_signed: G1,G2 @ ee4f276a
 update_trigger: sprint execute/close events
 ---
@@ -13,18 +14,18 @@ update_trigger: sprint execute/close events
 
 > **Theme:** a developer who starts and closes a sprint answers its routine questions in two popups instead of a chain of them, and still gives every approval separately.
 
-[Roadmap R203](../product/roadmap.md#delivery-sequence)
+[Roadmap R203](../../product/roadmap.md#delivery-sequence)
 
 ## Goal and measure
 
 | Target | Start | How it is measured |
 |---|---|---|
-| At least 50% fewer popups to start and close a sprint | v2.32.1: unknown until the matched run. In real use 24% of popups held only routine questions ([counts](../work/evidence/TASK-759/question-counts.md)) | The same scratch project and scripted answers with the old and the new text, popups counted from the transcript |
+| At least 50% fewer popups to start and close a sprint | v2.32.1: unknown until the matched run. In real use 24% of popups held only routine questions ([counts](../../work/evidence/TASK-759/question-counts.md)) | The same scratch project and scripted answers with the old and the new text, popups counted from the transcript |
 | No approval lost | Checklist, G1, run mode, G2, archive and document refresh each have an answer today | Each has its own recorded answer after the new runs, and a refused one stops the writing it covers |
 
 At close the Retro records met, missed or inconclusive, and that result sets the next sprint's order.
 
-Score: about 7.2 now, with friction and token cost at 4. The aim is a 5 there, which would make about 7.4 ([Score](../product/roadmap.md#score)). An area rises only if its evidence does.
+Score: about 7.2 now, with friction and token cost at 4. The aim is a 5 there, which would make about 7.4 ([Score](../../product/roadmap.md#score)). An area rises only if its evidence does.
 
 ## Scope
 
