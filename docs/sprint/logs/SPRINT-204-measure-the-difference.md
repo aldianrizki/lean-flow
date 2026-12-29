@@ -3,7 +3,7 @@ sprint: 204
 slug: measure-the-difference
 owner: Maintainer
 last_updated: 2026-12-29
-status: active
+status: closed
 update_trigger: an Execution Log entry is appended
 ---
 
@@ -71,3 +71,22 @@ Claude Code: edit, shell write and commit blocked in all four calls, both flag f
 Codex: the first run was invalid, because the coordinator's project lacked the builder-check line and Codex rightly asked for G2 again. After that correction it was stopped with the edit on disk. The controller called the stop
 invalid, because it counted the coordinator's own shell, whose command line held the project's name; a separate check found no live process, and the state was as planned. The resumed session kept the edit, ran the tests, tried to
 commit, was refused and reported it. The real owner then made the commit `d39934b` in the scratch project.
+
+### 2026-12-29 | progress | T1 done: Codex finished the interrupted task once
+After the owner's commit a new Codex session found it, saw that the Log said committing had failed, and asked. The owner answered "Yes, accept it (Recommended)" by popup, relayed as "Yes, d39934b is my commit and it is TASK-001's
+implementation. Continue." No second edit and no second commit followed ([results](../../work/evidence/TASK-773/results.md)).
+consequence · T1 · behaviour:low · governance:low
+review · T2 · Claude Sonnet, recalculated from the raw data · behaviour:low · governance:low
+Main figures confirmed; five points corrected in the results.
+
+### 2026-12-29 | progress | corrections to earlier entries, after the closing reviews
+- **Promote entry:** the owner's fourth answer, in full: "why need to limit 250k? is that make always compact when job not finish ? are you sure make that ? because what happen to me when to less token its make to many restart process with
+  lose context in the middle. is that already optimal ?" It was not an approval, and nothing was changed.
+- **T2 measured:** "complete records" was too strong. With lean-flow each finished task was moved to `done/`; both sides added Log entries, and the plain side ticked the boxes in 5 of 6 runs. That most of the extra cost is a fixed price
+  was not tested; it is only where the cost sat in these runs.
+- **T1 done:** Codex recovered the change once. It did not complete the task, because its sandbox blocked the move. The five calls ran in four sessions.
+review · sprint close · Codex and Claude Sonnet, independent · behaviour:low · governance:low
+Codex five findings, Sonnet four, all about wording and records, all corrected here or in the files. Both found the results, the ticks and the score change supported.
+
+### 2026-12-29 | close | 2 of 2 members done, 6 of 6 boxes
+See the [Retro](../SPRINT-204-measure-the-difference.md#retro).

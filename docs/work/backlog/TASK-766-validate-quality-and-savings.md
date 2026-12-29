@@ -10,7 +10,7 @@ class: decision
 tier: P
 authority: J2
 origin: decomposer
-state: blocked
+state: needs-info
 depends-on: [TASK-765]
 ---
 
@@ -33,6 +33,9 @@ A target score cannot justify removing checks or concealing slower or failed wor
 ## Assumes
 
 - Select affected implementation files only after the benchmark identifies a cause. Reconfirm scope at promotion.
+- **Measured cause (TASK-765, 2026-12-29):** on small, already signed tasks lean-flow costs 2.1 to 3.2 times as much for the same change. The start of `/orchestrator` adds about 11,000 tokens that every later call
+  reads again, the feature read 5,000 to 9,000 more of rules, and its reviewer took 19,000 to 44,000 weighted tokens and found nothing. The matched cases held no planted defect; add one before judging a lighter review.
+- **open question:** which change to try first, and with what spending limit?
 
 ## Tracker
 

@@ -25,7 +25,7 @@ SPRINT-201 could not test Codex after an interrupted commit: its `workspace-writ
 
 - [x] In a scratch project, a Codex run that names its mode is stopped after the edit and, if commits are possible, after the commit. The change ends up applied and committed once. ✓ `evidence/TASK-773/results.md` § Codex: stopped after the edit, committed by the owner, one commit in history
 - [x] A read-only Claude Code session resumed with its flags repeated still blocks the edit, the shell write and the commit. ✓ same file § Claude Code: refused or not offered in all four calls
-- [x] Negative: no wider sandbox is used without the owner's explicit choice, and a blocked commit is reported, never worked around. ✓ five session records show `workspace-write` with approval `never`; the refused commit and move were reported
+- [x] Negative: no wider sandbox is used without the owner's explicit choice, and a blocked commit is reported, never worked around. ✓ five calls in four session records show `workspace-write` with approval `never`; the refused commit and move were reported
 
 ## Touches
 
