@@ -149,3 +149,8 @@ system-verify · FAIL(queue-membership-differs, pack-misses-boundary-check) · i
 owner-ruling: system-verify — fixed-and-rerun: owner message of 2026-12-29, "fix any new findings, then close the sprint"
 - Codex: a queue whose signing stopped halfway was unsigned for `/prime` and ordinary for `/flow` and `sprint-bulk`. One definition now sits in `mode-choice.md` § Queue membership and signature, and every entry point reads it. The queue rules in `sprint-queue.md` are unchanged.
 - Sonnet: the pack's self-review did not ask for untested branches. It does now.
+
+### 2026-12-29 | progress | third system-verify failed on one finding, fixed
+system-verify · FAIL(queue-line-written-too-late) · independent text review, docs/QA.md on 30218d36
+owner-ruling: system-verify — fixed-and-rerun: owner message of 2026-12-29, "fix any new findings, then close the sprint"
+Sonnet PASS, Codex FAIL. A session that stops before any queue field is written left no sign of the queue. Promote now writes the `queue:` line in each sprint's own `plan locked` commit (`sprint-by-reference.md` § Promoting a queue).
