@@ -2,6 +2,7 @@
 id: TASK-777
 title: "Close three gaps around resume, planned queues and system-verify"
 type: feature
+sprint: SPRINT-206
 priority: P2
 size: S
 risk: med
