@@ -163,10 +163,10 @@ A worker's nested `claude -p` can be refused by the host's classifier (SPRINT-16
 - promoted: no
 - related: L-349 · TASK-759
 
-## L-349 [tags: tooling] [status: active]: **On Windows, ending a process tree does not prove its shell commands stopped; rehearse the stop for free and read the project's history afterwards.** SPRINT-201's test controller used `taskkill /T`, and in a dry run the Git Bash child kept going and made the commit the test was meant to prevent. The first repair matched processes by project name and ended the coordinator's own shell. Limit such a stop to processes started after the run, and exclude the caller's own parents.
+## L-349 [tags: tooling] [status: promoted]: **On Windows, ending a process tree does not prove its shell commands stopped; rehearse the stop for free and read the project's history afterwards.**
 - seen: 2026-12-28 (SPRINT-201 T2) · 2026-12-29 (SPRINT-204 T1: the reused controller counted the caller's shell as a leftover process and rejected a valid stop)
 - count: 2
-- promoted: no
+- **L-349 → promoted: `docs/QA.md` § Paid test runs** · disposition: move-to-reference — paid trials here start from that file (SPRINT-205 promote); the body is collapsed to this pointer.
 - related: L-285 · TASK-761
 
 ## L-348 [tags: process] [status: active]: **Work out from known unit costs whether a paid test can show the effect before running it.** SPRINT-200 T2 paid US$1.89 for two short sessions to show that early compaction saves tokens. Each compaction writes about 45k tokens again, so the saving appears only after many more calls than the test had; the calibration numbers already said so.
@@ -690,11 +690,11 @@ SPRINT-172 made the error both ways. T3's first draft judged 9 must-FAIL fixture
 
 ---
 
-## L-285 [tags: tooling] [status: promoted]: **A scratch development arm needs what a measured arm has: its snapshot is the research copy it runs on, and `inventory.json` sits beside it. Run a no-spend preflight before the paid batch.** SPRINT-160's first three development batches failed before any trial started: an arm JSON written with single backslashes, a scratch arms folder without the `inventory.json` that supplies the session model, and a snapshot naming the frozen A2 copy while `run-dev.ts` passes the research copy (a measured run refuses any repo other than the arm's snapshot). The last one showed only as `infra:harness-crash` with no message. A short preflight (load the arm, `freezePreflight`, `verifyPin`) named it and printed `PREFLIGHT-OK` before the paid launch.
+## L-285 [tags: tooling] [status: promoted]: **A scratch development arm needs what a measured arm has: its snapshot is the research copy it runs on, and `inventory.json` sits beside it. Run a no-spend preflight before the paid batch.**
 - seen: 2026-11-02 (SPRINT-160 T1/T2 development batch: three launches, no spend)
 - seen: 2026-12-28 (SPRINT-200 T3 and T4: two patches failed to apply on line endings and three paid runs, about US$0.87, measured unchanged text)
 - count: 2
-- promoted: yes → `docs/QA.md` § Paid test runs · disposition: move-to-reference — paid trials here start from that file
+- **L-285 → promoted: `docs/QA.md` § Paid test runs** · disposition: move-to-reference — paid trials here start from that file; the body is collapsed to this pointer.
 - related: L-284 · TD-289
 
 ---

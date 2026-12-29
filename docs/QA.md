@@ -1,6 +1,6 @@
 ---
 owner: Maintainer
-last_updated: 2026-12-28
+last_updated: 2026-12-29
 update_trigger: Review or release evidence requirements change
 status: current
 ---
@@ -48,6 +48,9 @@ release on hold. A review never grants permission to spend, publish or run a pai
 
 Before a paid batch, check at no cost that each intended difference between the runs is present, each planted state is really in the fixture, and each limit fits the
 longest expected run. If one check fails, do not start the batch. Passing them authorizes neither spending nor scripts.
+
+Before a controller that ends processes guards a paid run, rehearse its stop for free and read the scratch project's history afterwards. Stop or count only processes
+started after the run began, and never the caller or its parents.
 
 <details>
 <summary>Historical mechanical checks retained for reference only. Do not run these commands.</summary>
