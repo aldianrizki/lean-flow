@@ -49,3 +49,8 @@ A target score cannot justify removing checks or concealing slower or failed wor
 ## Tracker
 
 [Delivery plan R202](../../product/roadmap.md#delivery-sequence) · Validate one measured improvement and decide release readiness
+
+## Amended 2026-12-29
+
+Cancelled in SPRINT-205 (owner, popup: "Stop, close as missed (Recommended)"). Moving text and dropping rule lookups projects to about 15% of a small task's cost at best, so no paid run was made and no skill text changed. No box is
+ticked. Reason and numbers: [results](../evidence/TASK-766/results.md) · condition for another look: `.out-of-scope/light-path-small-tasks.md`.
