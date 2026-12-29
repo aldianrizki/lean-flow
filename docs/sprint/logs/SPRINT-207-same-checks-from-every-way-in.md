@@ -143,3 +143,9 @@ T2 live proof: a fresh Sonnet agent, told only to follow the review step, on a o
 
 system-verify · FAIL(three-material-text-findings) · independent text review, docs/QA.md on e32985a7
 Codex FAIL, Sonnet PASS. All three Codex findings held against the source: a queue sprint could close on a combined review with an open finding; a test-only change with self-review missed the boundary check; the changelog gave a wrong root cause. Fixed under the same owner message, which was given for the earlier reviews; no result was accepted and the check runs again.
+
+### 2026-12-29 | progress | second system-verify failed on two findings, both fixed
+system-verify · FAIL(queue-membership-differs, pack-misses-boundary-check) · independent text review, docs/QA.md on c7edbc2c
+owner-ruling: system-verify — fixed-and-rerun: owner message of 2026-12-29, "fix any new findings, then close the sprint"
+- Codex: a queue whose signing stopped halfway was unsigned for `/prime` and ordinary for `/flow` and `sprint-bulk`. One definition now sits in `mode-choice.md` § Queue membership and signature, and every entry point reads it. The queue rules in `sprint-queue.md` are unchanged.
+- Sonnet: the pack's self-review did not ask for untested branches. It does now.
