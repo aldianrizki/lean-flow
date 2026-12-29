@@ -101,7 +101,7 @@ the diff + its blast radius** — never the whole repo (the fan-out re-scan is t
 
 **A first review that finds nothing on a high-consequence change is not accepted yet**: send one second look first. Covered are
 `governance:high`, any diff that got the full `/code-review`, and, whatever the size, a change to permissions, input validation,
-secrets, data, an API contract, an integration, deployment, security or money (full list → `references/review-scoping.md`
+secrets, data, an API contract, an integration, deployment, security, or money and other business calculations (full list → `references/review-scoping.md`
 § Adversarial floor). Unclear counts as covered; an ordinary small behaviour change outside these does not.
 
 A pass's worst finding **per axis** feeds **one bounded builder retry** — automatic in attended modes, one retry per
