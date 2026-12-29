@@ -35,6 +35,9 @@ A target score cannot justify removing checks or concealing slower or failed wor
 - Select affected implementation files only after the benchmark identifies a cause. Reconfirm scope at promotion.
 - **Measured cause (TASK-765, 2026-12-29):** on small, already signed tasks lean-flow costs 2.1 to 3.2 times as much for the same change. The start of `/orchestrator` adds about 11,000 tokens that every later call
   reads again, the feature read 5,000 to 9,000 more of rules, and its reviewer took 19,000 to 44,000 weighted tokens and found nothing. The matched cases held no planted defect; add one before judging a lighter review.
+- **Startup split, estimated from file sizes and first-call context (2026-12-29):** of the 11,000 tokens about 4,000 are the plugin's list of 16 skills, which any session pays, and about 7,000 are the orchestrator's own
+  text. Its `sprint-bulk`, Review and Red flags sections are the largest. The rules already send a low-impact change to self-review; the feature runs still used a reviewer, so find out why first.
+- **Owner direction (popup 2026-12-29):** "Make small tasks cheaper (Recommended)". It starts planning only; scope, design and spending are not approved.
 - **open question:** which change to try first, and with what spending limit?
 
 ## Tracker
