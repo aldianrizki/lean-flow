@@ -18,6 +18,33 @@ metadata-carrying docs** (LEARNINGS · ADR · research), and include it **in the
 docs' content**. It is a derived view, never hand-edited (lean-flow itself:
 `sh scripts/gen-index.sh` → `docs/knowledge-index.md`).
 
+## One start round
+
+An attended promote asks its routine questions once, before it writes the sprint, its moves or its stamps. (Repairs the governance review needs first, such as a learning
+promoted into a rule, follow their own approval and come earlier.) Run the governance scan and draft the plan. First settle every
+question whose answer changes the members, their order or their scope (a split, a debt item to pull in, an epic or stream choice, a coverage
+override). Then show the checklist with its findings, the members with their `## Done when`, what is out, and each block's `Layers:` and
+`Depends-on:`. Raise one popup with these as separate questions:
+
+1. **Checklist and plan** — sign, or change.
+2. **Scope (G1)** — approve, or change. Ask it here only when every member is `origin: decomposer`, its `## Done when` is as approved at
+   intake, and no scope question or open `## Assumes` line remains. Otherwise leave G1 to `/orchestrator`.
+3. **Design (G2)** — approve, or change. Ask it here only beside question 2, and only when every member's design is finished on the draft plan:
+   `orchestrator/references/design-gate.md` in full, the ownership map and the sweep (`orchestrator/references/sprint-bulk-run.md`), and the
+   builder check. Prepare it first when it needs no further owner answer and is small; otherwise leave G2 to `/orchestrator`.
+4. **Run mode** — the options of `orchestrator/references/mode-choice.md`, unless a mode is already named.
+
+Each answer covers only its own question. Signing the checklist or choosing a mode never signs a gate, and approving the scope never signs the design.
+
+- **1 or 2 is refused or unanswered** → write no sprint, move or stamp, and an approved design does not count yet. Make the change, show it, and ask the refused question again, plus each other one whose
+  facts changed. Keep the answers whose facts did not change.
+- **Signed** → promote. Quote every answer in the Log's `promote` entry. If 2 was approved, record `gates_signed: G1 @ <plan_commit sha>`
+  (`@ <YYYY-MM-DD>` with no git) beside `plan_commit`. If 3 was approved too, record `G1,G2` and write the design with one `builder-check · Tn` line
+  each into the Log. If 3 was refused, build nothing in any mode until the changed
+  design is approved. If it was not asked, `/orchestrator` asks G2 before the build in every mode that has one (`quick` has only G1). Either way extend the field then. If 2 was not asked, omit it.
+
+Unattended → no round: promote parks as the lifecycle section says.
+
 ## Promote by reference
 
 1. Pick the `state: ready` tasks from `docs/work/backlog/` (governance review and size-check first, as
@@ -46,10 +73,10 @@ docs' content**. It is a derived view, never hand-edited (lean-flow itself:
    `promote` entry carrying the signed governance checklist, then commit the stamp + sprint file + that log as `sprint(N): plan locked`, then record **that commit's sha** as
    `plan_commit:` — the first commit in which both the Plan and the stamped members exist.
    **With no git** there is no commit: write each member's `## Done when` verbatim into the `promote` entry
-   (one block per member, headed by its TASK id) and set `plan_commit: none (no git)`; sign the batch gates
-   as `gates_signed: G1,G2 @ <YYYY-MM-DD>`. § Without git.
+   (one block per member, headed by its TASK id) and set `plan_commit: none (no git)`; record signed
+   gates by date, `gates_signed: G1 @ <YYYY-MM-DD>` until G2 is signed (§ One start round). § Without git.
 
-5. **Offer execution after promotion succeeds** — use `orchestrator/references/mode-choice.md` for the entry facts, recommendation and attended probe. Attended → mode popup, recommended first with reasons and **Stop here** last; return `<mode>` / `stop`. An explicitly named mode skips this chooser. Standalone invokes `/orchestrator <mode>` once; under flow/orchestrator, return to that caller to invoke it. Stop keeps the sprint promoted and ends the chain, nothing run. Unattended/headless → one `Next:` recommendation only, no execution. On the delegated path the worker returns `ready` after step 4; its coordinator owns step 5.
+5. **Hand over after promotion succeeds** — return the `<mode>` / `stop` chosen in the start round; never ask it again. Its options come from `orchestrator/references/mode-choice.md` (entry facts, recommendation, attended probe), recommended first with reasons and **Stop here** last. An explicitly named mode skips this chooser. Standalone invokes `/orchestrator <mode>` once; under flow/orchestrator, return to that caller to invoke it. Stop keeps the sprint promoted and ends the chain, nothing run. Unattended/headless → one `Next:` recommendation only, no execution. On the delegated path the worker returns `ready` after step 4; its coordinator owns step 5.
 
 ## Promoting a queue
 
@@ -58,7 +85,7 @@ checklist, `plan locked` commit and `plan_commit`; no task joins two sprints. On
 its open blockers sit in an earlier sprint of the same queue, and its sprint then names that sprint in `queue-needs:`. The first is `status: active`, the others `status: planned`,
 and members of every sprint move to `todo/` and are stamped. Then `orchestrator/references/sprint-queue.md` § Signing adds the queue
 fields and the gates. During the run, close follows this file sprint by sprint: its additive part runs, while archiving and document
-freshness wait for the owner at the end of the queue. The commit that closes one sprint sets the next one `active`.
+freshness wait for the owner at the end of the queue, as one closing round that lists each sprint. The commit that closes one sprint sets the next one `active`.
 
 ## What `plan locked` pins — the freeze
 
@@ -169,7 +196,13 @@ scope it out (a `scope-change` entry, then its `sprint:` cleared and its `## Mem
    `sprint(N): <summary>` — **one close commit**. Regenerate any knowledge index with its source
    docs in this commit (§ Writing docs and commits).
    **`close_commit` is the sha of this close commit itself**, the commit carrying those four things.
-4. **Run §11 retention as one propose→approve pass.** Apply only on owner approval:
+4. **One closing round** covers §11 retention and document freshness. Work out both first: the retention items below, and the refreshes from
+   mapping Files Changed against §2's update triggers. Show every file with its change, then raise one popup with these as separate questions:
+   - **Housekeeping** — the archive moves and the document refreshes: apply all, choose, or none.
+   - **Removing text** — only when something would be deleted, compacted or superseded. Name each item. The housekeeping answer never covers it.
+
+   An answer covers only what was listed; a change found later is asked again. Release (step 5) is not part of this round.
+   Apply only what the owner approved:
    - **Archive:** move the closed sprint → `docs/sprint/archive/` **and its log →
      `docs/sprint/archive/logs/` in the same commit**, adding a line in `docs/sprint/INDEX.md`.
      Write `close_commit` and the epic rollup row's **same sha** in this archive commit, alongside
@@ -184,9 +217,7 @@ scope it out (a `scope-change` entry, then its `sprint:` cleared and its `## Mem
    - **Compaction sweep** (periodic, same gate): promoted `L-NNN` bodies → one-line pointers;
      superseded/duplicated research → set `status: superseded`, then move → `docs/research/archive/`
      **only once nothing live still cites it** (§11). Report the measured line delta.
-5. **Doc-freshness check:** map Files Changed against §2 update triggers and propose refreshes for
-   affected docs (propose→approve, never silent).
-6. Then **fixes-only → `/release-patch` (PATCH) · feature sprint → MINOR by hand** (release-patch is
+5. Then **fixes-only → `/release-patch` (PATCH) · feature sprint → MINOR by hand** (release-patch is
    PATCH-only).
 
 **The rollup is checked, not trusted:** an active epic whose member closed without a row, whose row
@@ -207,7 +238,7 @@ approved text is a **snapshot in the `promote` entry** and every git step takes 
   step 4 above (tick state, the ` ✓ <evidence>` tail, line endings ignored). A difference needs a
   `scope-change` entry naming the id that comes **after** the `promote` entry — in an append-only log,
   entry order stands in for commit order. A task that joins later needs its own entry and snapshot.
-- **Sign-off and close.** `gates_signed: G1,G2 @ <YYYY-MM-DD>`; at close, `close_commit: none (no git) ·
+- **Sign-off and close.** `gates_signed:` with the signed gates only, `@ <YYYY-MM-DD>`; at close, `close_commit: none (no git) ·
   closed <YYYY-MM-DD>`, and the archive moves and the `docs/sprint/INDEX.md` line carry the same date.
 
 No conformance rule reads the snapshot yet; `S9.PLANFROZEN` reports "history unavailable" and names it.

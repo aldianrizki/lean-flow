@@ -14,7 +14,7 @@ Several signed sprints back to back (`queue:` in the sprint frontmatter) → `sp
 
 1. **Open at batch G1.** Read every member's scope and `## Assumes` against the Plan. Collect scope-blocking
    questions (an answer changes what a member delivers) and exclusions across the sprint. Settle them in the rounds
-   below before G1 signs; apply owner-approved exclusions through step 5. Build G2's ownership map over the remaining members.
+   below before G1 signs. A G1 already signed at promote (orchestrator § G1) stands unless this reading finds a scope question or a changed scope. Apply owner-approved exclusions through step 5. Build G2's ownership map over the remaining members.
 2. **Continue at batch G2.** Across every remaining member, collect builder-check intent residue, every unconfirmed
    `## Assumes` line, foreseeable J2/HITL steps (owner-approved launches, owner actions, proofs needing an owner),
    and owner decisions left open by the designs. An open assumption is a line marked `**open:**` or asking to be
@@ -44,7 +44,7 @@ Several signed sprints back to back (`queue:` in the sprint frontmatter) → `sp
    over the retained members. If the owner declines, G2 stays unsigned and no run starts.
 6. **Sign only after the sweep closes.** No retained member may carry an open assumption or unresolved foreseeable
    intent question. Record `gates_signed: G1,G2 @ <sha>` in sprint frontmatter only after both approvals (`@ <YYYY-MM-DD>`
-   without git); until then omit the field, since its absence means not signed (`/lean-doc-generator` promote). Re-read the retained members'
+   without git); until then keep a recorded `G1` as it is, and omit the field when neither gate is signed, since a gate not named is not signed (`/lean-doc-generator` promote). Re-read the retained members'
    `## Assumes`: `night-run.md` Part 1's zero-open-assumes check still applies at launch; a settled marker or a plain
    informational bullet is not open. A declared J2 still blocks overnight launch under Part 1 item 3, even with its
    questions answered. Unforeseeable questions arising after G2 belong to runtime handling, not this sweep.

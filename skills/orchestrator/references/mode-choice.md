@@ -5,7 +5,8 @@
 Read facts once at the entry point; pass them with the result, never reconstruct a second chooser in a caller.
 
 - Decomposer: the `state: ready` tasks just written, their count, size/risk, `## Touches`, `depends-on:`, open `needs-info` / `## Assumes`, and declared `autonomy:` / `authority:`. Advice is **provisional — after promote the Plan decides**; there are no frozen `Layers:` yet.
-- Promote, orchestrator intake and flow entering Build cold: resolve active members by id (`dispatch.md` § Members by reference); read member size/risk, state, open `## Assumes`, autonomy/authority, and the frozen Plan's `Layers:` overlap + `Depends-on:` chain. Count the members in the proposed run, not completed members.
+- Promote's start round, before anything is written: read the same facts from the proposed members' files and the draft Plan's `Layers:` and `Depends-on:`, never from another active sprint.
+- Orchestrator intake and flow entering Build cold: resolve active members by id (`dispatch.md` § Members by reference); read member size/risk, state, open `## Assumes`, autonomy/authority, and the frozen Plan's `Layers:` overlap + `Depends-on:` chain. Count the members in the proposed run, not completed members.
 - Prime: use only the member frontmatter and open-DoD counts it already reads (count, size/risk, autonomy, authority, state); do not load Plan bodies or Assumes for advice. Missing facts remain unknown; say which confirmation execution needs.
 
 An open assumption is marked `**open:**` or asks for confirmation; informational bullets are not open. Absent authority is **J2**, never inferred from AFK. Unknown readiness cannot establish “nothing open”; unknown overlap/dependencies get no parallelism claim.
@@ -32,12 +33,12 @@ Put the recommendation first, give **every** option a fact-based reason, and put
 ## Offer and return
 
 Attended means the trigger did not say unattended and the `ToolSearch select:AskUserQuestion` probe succeeds. On a host without AskUserQuestion, its own live question tool that returns the owner's actual reply (in Codex, `request_user_input` or `request_user_input_async`) replaces the probe only; a trigger that said unattended still rules it out. Headless runs (`claude -p`, `codex exec`) and their resumes never qualify, and an uncertain channel counts as missing. Otherwise, at a hand-off or a mode-less intake, return `stop` with one `Next:` recommendation: no popup, no promotion/execution. Before promotion, that line names `/lean-doc-generator promote` with provisional mode advice; afterwards it names `/orchestrator <mode>`. A denied, defaulted, timed-out or unanswered offer is not a pick. This does not stop a named, already-approved unattended execution from following its run contract.
-Each offer returns `promote` · `stop` · `<mode>` with its task/sprint and entry facts. `stop` ends the chain; emit `Next:` advice only. Never ask the same transition twice.
+Each offer returns `promote` · `stop` · `<mode>` with its task/sprint and entry facts. `stop` ends the chain; emit `Next:` advice only. Never ask the same transition twice: promote asks for the mode in its start round (`lean-doc-generator/references/sprint-by-reference.md` § One start round), so nothing asks it again after that promotion.
 
 - Standalone: decomposer consumes `promote` by invoking `/lean-doc-generator promote` for those tasks; promote consumes `<mode>` by invoking `/orchestrator <mode>` once.
 - Under `/flow`: return to flow; only flow invokes the next stage. Under orchestrator intake: return to that orchestrator; it consumes `promote`, then treats the returned `<mode>` as named. A mode already explicitly named is carried through promotion and skips its mode chooser.
 - A `quick` returned by the decomposer's offer is the explicit quick one-off of orchestrator's Backlog routing: build that task with G1 and no sprint, never asking promote-or-quick again.
-- Delegated intake/promote: the worker returns its completed result as `ready`, never offers or invokes the next stage; the coordinator raises the offer and passes its result to the caller above.
+- Delegated intake: the worker returns its completed result as `ready`, never offers or invokes the next stage; the coordinator raises the offer and passes its result to the caller above. Delegated promote: the coordinator already has the mode from the start round and passes it on after `ready`, without a second offer.
 
 ## Untracked one-off
 
