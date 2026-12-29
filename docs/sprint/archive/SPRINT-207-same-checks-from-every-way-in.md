@@ -6,6 +6,7 @@ last_updated: 2026-12-29
 status: closed
 gates_signed: G1,G2 @ 579c3977
 plan_commit: 9a9a09d1
+close_commit: 64aaafa0
 update_trigger: sprint execute/close events
 ---
 
@@ -96,6 +97,6 @@ The rule sits at the end of a reference file and fires on every empty review. It
 - The approved design said no script reads the new part of the result line. One checker had been looked at, not every reader; the overnight launcher would have misread it.
 - The session ran plugin 2.30.5 against a repository at 2.33.1, so the procedure was read by hand again.
 
-**Retrieval check:** yes. L-188 already says that when review rounds keep finding faults in the same small area, the design is the fault. It was not applied until the third failure.
+**Retrieval check:** yes. L-188 already says that when review rounds keep finding faults in the same small area, the design is the fault. It was not applied until the second failure.
 
 **Buckets routed:** Shipped → `CHANGELOG.md` Unreleased (3 fixes with root causes, 1 change). Tech debt → none. Follow-ups → TASK-779. Learnings → L-188 seen again, `failed`; no new entry.
