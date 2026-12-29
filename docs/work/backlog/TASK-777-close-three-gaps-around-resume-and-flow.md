@@ -22,14 +22,14 @@ Two readers of the SPRINT-205 design found three places in v2.33.0 where a safet
 
 ## Done when
 
-- [ ] A resumed `quick` or `mvp` member already in `in_progress/` or `review/` gets the check for unaccounted commits that `sprint-bulk` step 0 has, before any edit.
-- [ ] `/flow` started with no active sprint and a signed queue whose sprints are only `planned` reaches the queue rules instead of stopping or promoting.
-- [ ] `/flow` that finds every member in `done/` or `cancel/` runs system-verify, or finds its recorded result, before it closes the sprint.
-- [ ] Negative: a normal resume with every commit accounted for asks nothing new, and `/flow` on an ordinary active sprint behaves as before.
+- [ ] A resumed `quick` or `mvp` sprint member already in `in_progress/` or `review/` gets the check for unaccounted commits that `sprint-bulk` step 0 has, before any write, the approval stamp included. It counts from the sign-off recorded before the resume. An unaccounted commit that touches the member stops and asks; unattended, it parks.
+- [ ] `/flow` started with no active sprint and a signed queue whose sprints are only `planned` reaches the queue rules instead of stopping, triaging, promoting or offering a mode. An active sprint of a signed queue follows the same rules and is not offered a single-task mode. A planned sprint that is not signed is never started.
+- [ ] `/flow` that finds every member in `done/` or `cancel/` runs system-verify, or finds that the latest recorded result is a pass with no later change to the project, before it closes the sprint. A failure or a missing gate follows the existing system-verify rules and never closes silently. A finished sprint of a queue follows the queue's closing steps, its independent review included.
+- [ ] Negative: a normal resume with every commit accounted for asks nothing new, and `/flow` on an ordinary active sprint outside a queue behaves as before.
 
 ## Touches
 
-`skills/orchestrator/SKILL.md` · `skills/orchestrator/references/mode-choice.md` · `skills/flow/SKILL.md`
+`skills/orchestrator/SKILL.md` · `skills/orchestrator/references/mode-choice.md` · `skills/flow/SKILL.md` · `CHANGELOG.md`
 
 ## Assumes
 
