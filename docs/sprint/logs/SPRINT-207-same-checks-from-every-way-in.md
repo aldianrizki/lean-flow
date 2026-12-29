@@ -154,3 +154,8 @@ owner-ruling: system-verify — fixed-and-rerun: owner message of 2026-12-29, "f
 system-verify · FAIL(queue-line-written-too-late) · independent text review, docs/QA.md on 30218d36
 owner-ruling: system-verify — fixed-and-rerun: owner message of 2026-12-29, "fix any new findings, then close the sprint"
 Sonnet PASS, Codex FAIL. A session that stops before any queue field is written left no sign of the queue. Promote now writes the `queue:` line in each sprint's own `plan locked` commit (`sprint-by-reference.md` § Promoting a queue).
+
+### 2026-12-29 | progress | fourth system-verify failed on one finding, fixed on the owner's word
+system-verify · FAIL(no-way-to-drop-a-queue) · independent text review, docs/QA.md on c59f3854
+owner-ruling: system-verify — fixed-and-rerun: owner popup of 2026-12-29, "Fix now, then close (Recommended)", told that this adds to how queues are promoted
+Sonnet PASS, Codex FAIL. An owner who drops a half-signed queue had no written way back to ordinary sprints. `sprint-by-reference.md` § Promoting a queue now has one, and `mode-choice.md` and `/prime` name it.
