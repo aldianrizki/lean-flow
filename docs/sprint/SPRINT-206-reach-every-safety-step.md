@@ -49,7 +49,7 @@ The commit check sits only in `sprint-bulk` step 0, so a resumed `quick` or `mvp
 ## Owner-action checklist
 
 - [x] Sign the checklist and plan, and choose the run mode (owner popup, 2026-12-29).
-- [ ] Approve scope (G1) and design (G2) in `/orchestrator`, because this task came from a Retro and not from the intake questions.
+- [x] Approve scope (G1) and design (G2) in `/orchestrator`, because this task came from a Retro and not from the intake questions (owner popups, 2026-12-29).
 
 ## Decisions (pre-locked)
 

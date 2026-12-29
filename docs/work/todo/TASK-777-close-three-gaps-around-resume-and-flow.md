@@ -3,7 +3,7 @@ id: TASK-777
 title: "Close three gaps around resume, planned queues and system-verify"
 type: feature
 sprint: SPRINT-206
-gates_signed: G1 @ 695e9fa4
+gates_signed: G1,G2 @ 92cbb44e
 priority: P2
 size: S
 risk: med
@@ -28,6 +28,11 @@ Two readers of the SPRINT-205 design found three places in v2.33.0 where a safet
 - [ ] `/flow` started with no active sprint and a signed queue whose sprints are only `planned` reaches the queue rules instead of stopping, triaging, promoting or offering a mode. An active sprint of a signed queue follows the same rules and is not offered a single-task mode. A planned sprint that is not signed is never started.
 - [ ] `/flow` that finds every member in `done/` or `cancel/` runs system-verify, or finds that the latest recorded result is a pass with no later change to the project, before it closes the sprint. A failure or a missing gate follows the existing system-verify rules and never closes silently. A finished sprint of a queue follows the queue's closing steps, its independent review included.
 - [ ] Negative: a normal resume with every commit accounted for asks nothing new, and `/flow` on an ordinary active sprint outside a queue behaves as before.
+
+## Approved design
+
+Point each entry to the rule that exists, with its stop named; the full wording is in the SPRINT-206 log, G2 entry of 2026-12-29. A resumed `quick` or `mvp` member runs the step 0 commit check before G1 and any write, counted from the latest recorded sign-off. `/flow` sends a signed queue to the queue rules and never starts an unsigned one. `/flow` reuses a system-verify pass only when it names its commit and only sprint records changed since; otherwise it runs again.
+builder-check · T1 · 4 contradictions · 1 question · settled: all in the design; the headless exception by owner ruling
 
 ## Touches
 

@@ -31,3 +31,40 @@ Plan review: Codex and one Claude Sonnet reader, independent, on the draft. Both
 Codex reread the corrected text once and raised two points: an active queue sprint, and a pass followed by a failure. Both were fixed, and those two fixes were not reread.
 
 The installed plugin is 2.30.5; this promote followed the repository's own v2.33.0 procedure.
+
+### 2026-12-29 | progress | G1 and G2 signed; the approved design, T1
+Owner popups: G1 "Approve scope (Recommended)", with reading as proof instead of a live run. G2 "Approve design (Recommended)".
+Owner ruling with G2 on TASK-777's second box: `/flow` run unattended with no named mode still only suggests the next step, even for a signed queue. The box's "instead of stopping" does not cover that case.
+builder-check · T1 · 4 contradictions · 1 question · settled: a pass must name the commit it checked; the later of two sign-offs counts; a placeholder means unsigned; an ordinary active sprint goes first; the headless exception by owner ruling. The corrected design was not reread.
+
+#### Approach
+Each entry point gets a short pointer to the rule that already exists, with its stop named. Rejected: copying the commit check into `quick` and `mvp` (a second copy that would drift), and sending every finished sprint through `/orchestrator sprint-bulk` step 6 (it always reruns system-verify, so a recorded pass could not count). Text only: no script, no new check, no new gate. `/flow` still calls stages and approves nothing (ADR-005).
+
+#### Exact changes
+
+1. `skills/orchestrator/SKILL.md`, Intake routing, the "Task is in an active sprint" bullet. Replace
+   "Named or chosen quick/mvp follows its § Promoted member before dispatch."
+   with
+   "Named or chosen quick/mvp follows its § Promoted member before G1 and before any write."
+   Sprint-bulk step 0 keeps its place, name and text, because `sprint-queue.md` points to it.
+
+2. `skills/orchestrator/references/mode-choice.md` § Promoted member, new paragraph after the first:
+   "A member already in `in_progress/` or `review/` is being resumed. Before anything is written, a new `gates_signed:` stamp included, run the resume check of `SKILL.md` sprint-bulk step 0 for it, with that step's outcomes: stop and ask, park, or name it and continue. Count from the latest sign-off recorded before this resume: the later of the member's own `gates_signed:` sha and the sprint's, or `plan_commit` when neither has one. Read it first; a stamp written now would hide the commits it should find."
+
+3. `skills/flow/SKILL.md`
+   a. New paragraph after the "Assess from the store" paragraph, before stage 1:
+   "**A queue comes before Feed, Plan and any mode offer** — an ordinary active sprint (one without `queue:`) in this stream goes on as usual. With none, after Orient, a top-level sprint in this stream that is `active` or `planned` and carries `queue:` → read `orchestrator/references/sprint-queue.md`. Signed (every field its § Signing asks for is there and none holds a placeholder) → skip Feed and Plan, offer no mode, and invoke `/orchestrator sprint-bulk` once; that file decides which sprint runs. A finished sprint that is still `active` goes through its § When a sprint has no runnable work left before that call, the independent review included. Not signed → never start it: name what is missing and stop. Headless with no named mode → `Next:` only, as in Build."
+   b. Stage 4, first sentence: "an active sprint" → "an active sprint outside a queue".
+   c. Stage 5 becomes:
+   "**Close** — every member of the active sprint (outside a queue) in `docs/work/done/` or `cancel/` → **system-verify first**: look for the latest `system-verify ·` line in the sprint's Execution Log. It counts only if it is a `PASS` that names the commit it checked, nothing is uncommitted, and every commit after that one changed only this sprint's records (its file, its log, its member files). Otherwise, or when git cannot show that, run system-verify as the host defines it (`orchestrator/references/dispatch.md` § System verify) and log its line, ending `on <sha>`. A `FAIL` or `no-gate-discovered(material)` gets that section's owner ruling (unattended → park), never a silent close. Then `/lean-doc-generator close` (Retro → §10 buckets), then **`/release-patch` …** [rest unchanged]"
+
+4. `CHANGELOG.md`: a new `## Unreleased` block above v2.33.0 with a `### Fixed` list, one line for each gap with its root cause, saying the text was reviewed by reading and not run.
+
+#### Steps
+1. Pin: the old text of the three entry points is at `92cbb44e`. 2. Edit files 1 to 3. 3. Write the changelog. 4. Two independent readers (`docs/QA.md`) compare old and new text on these cases: resumed quick and mvp with a member sign-off older and newer than the sprint's, with an unaccounted commit to a member file, with an unrelated one, with none, and without git; planned signed queue; queue with its first sprint closed and the rest planned; planned unsigned queue; active queue sprint with one small member; finished queue sprint; ordinary finished sprint with no result, a current pass, a pass then a change, a pass then a failure, a failure, no gate, and an interrupted close; ordinary active sprint; headless `/flow`. 5. One correction round, then affected text is reread.
+
+#### Verification
+All four boxes are judgment ticks: no mechanical method reaches agent behaviour from text, and this repository runs no scripts (`docs/QA.md`). Evidence is the two readers' case tables. Reading shows the text leads to the step, not that a session always follows it.
+
+#### Business facts
+Humans approve gates and nothing closes silently: every new stop asks or parks, and no approval is assumed. The change adds no question to a normal resume.
