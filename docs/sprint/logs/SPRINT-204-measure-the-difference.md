@@ -60,3 +60,14 @@ Where these differ from the entry above, these hold.
 
 ### 2026-12-29 | progress | batch G1 and G2 signed
 Owner popup, two separate answers: G1 "Approve scope (Recommended)", G2 "Approve design (Recommended)". The design is the proposed one with amendments A1 to A8, and its spending is up to US$5.
+
+### 2026-12-29 | progress | T2 measured: same result, higher cost with lean-flow
+Six complete pairs, 18 paid calls, US$2.01, no failure and nothing left out ([results](../../work/evidence/TASK-765/results.md)). Both sides passed every acceptance check. With lean-flow the fix cost 2.1 times as much and the
+feature 3.2 times. It kept complete records in 6 of 6 runs against 0 of 6, and its three independent reviews found nothing. Most of the extra is a fixed price: the orchestrator's text, the rules it reads and the reviewer.
+consequence · T2 · behaviour:low · governance:low
+
+### 2026-12-29 | progress | T1 half done: read-only holds, Codex case A passes
+Claude Code: edit, shell write and commit blocked in all four calls, both flag forms, before and after the resume. US$0.15.
+Codex: the first run was invalid, because the coordinator's project lacked the builder-check line and Codex rightly asked for G2 again. After that correction it was stopped with the edit on disk. The controller called the stop
+invalid, because it counted the coordinator's own shell, whose command line held the project's name; a separate check found no live process, and the state was as planned. The resumed session kept the edit, ran the tests, tried to
+commit, was refused and reported it. The real owner then made the commit `d39934b` in the scratch project.
