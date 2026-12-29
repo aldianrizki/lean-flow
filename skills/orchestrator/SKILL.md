@@ -100,8 +100,9 @@ the diff + its blast radius** — never the whole repo (the fan-out re-scan is t
 **scale-depth** rule decide what fires — keyed on **consequence, never file type**: low behaviour *and* low governance impact → self-review only · governance impact at any size (spec/STANDARD semantics · an implementation-binding ADR · a workflow or protocol contract) → one scoped `sonnet` reviewer, whatever the extension · small/med → one scoped `sonnet` reviewer · large/high-risk → `/code-review` · behaviour change → `/run` + `/verify` · auth/input/secrets → `/security-review` · bug → `/diagnose`. The material-risk classes are defined **once** in `references/dispatch.md` § System verify and consumed here; unclear ⇒ material.
 
 **A first review that finds nothing on a high-consequence change is not accepted yet**: send one second look first. Covered are
-`governance:high` and the sensitive classes listed in `references/review-scoping.md` § Adversarial floor; unclear counts as
-covered, an ordinary small behaviour change does not.
+`governance:high`, any diff that got the full `/code-review`, and, whatever the size, a change to permissions, input validation,
+secrets, data, an API contract, an integration, deployment, security or money (full list → `references/review-scoping.md`
+§ Adversarial floor). Unclear counts as covered; an ordinary small behaviour change outside these does not.
 
 A pass's worst finding **per axis** feeds **one bounded builder retry** — automatic in attended modes, one retry per
 pass, re-reviewed once; whatever is still open goes to the owner (the revise loop). Unattended, it fires only under

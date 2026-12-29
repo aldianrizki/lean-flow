@@ -43,8 +43,8 @@
       axis and a "declined to judge" list (each item with a reason; "none" if empty).
    5. Adversarial floor: when the first review finds nothing on a high-consequence change, one reviewer looks once more, told "a
       flaw exists in this change; find it". High consequence: high governance impact; any material class in step 1 other than an
-      ordinary behaviour change; secrets or data exposure; a change that got the fuller multi-reviewer pass; or unclear. Not
-      after a security pass or a re-review → an accepted clean pass or new findings (execution).
+      ordinary behaviour change; secrets or data exposure; a change that got the fuller multi-reviewer pass; or unclear. A
+      security pass is never repeated and never cancels this look; a re-review after a fix gets none → an accepted clean pass or new findings (execution).
    6. Revise loop: if the worst finding on either axis is a concrete violation (a failed comparison, or a named project
       convention, not a style suggestion), send both axes' worst findings to the maker in one revise message, take the revised
       change, and re-review once on the delta → `finding → retry → fixed | still-open` per axis, each outcome naming its

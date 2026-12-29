@@ -124,6 +124,10 @@ revise message**, takes the revised diff, and re-runs the same scoped reviewer o
   (night-run.md Part 4). An external reviewer (e.g. a Codex review loop, or any reviewer outside Claude's
   built-ins) records as `scoped-reviewer`. A review that lives only in prose is not a record, and the
   absence check refuses it. Outside a sprint there is no Log: the task report carries the same result and its evidence, and no sprint log is created. Use the host's review writer where provided (lean-flow's own: `bun scripts/lib/record-line.ts review`); otherwise append the line above with both classifications explicit.
+- **A queue's review of a whole sprint gets its own line.** When the independent review of a queued sprint's combined
+  diff closes (`sprint-queue.md`), append `queue · reviewed SPRINT-NNN · combined diff <base>..<sha> · <clear | what is
+  open>` to that sprint's Log (no git: the date in place of the range). Close looks for this line; `review · Tn` lines
+  cover single tasks only.
 
 Guarded by a retained must-FAIL fixture (`evals/fixtures/revise-loop/`, L-058 · TD-012): the planted
 violation must surface as the named worst finding on its axis, and an inadequate fix must end at the
@@ -306,8 +310,9 @@ Covered, by owner ruling of 2026-12-29 (lean-flow SPRINT-207):
 - a diff that got the full `/code-review`;
 - any case where this is unclear.
 
-Not covered: a review with findings, an ordinary small behaviour change, `/security-review`, a draft review, and the
-re-review after a fix. When several reviewers form the first review, it is empty only if all of them found nothing, and
+Not covered: a review with findings, an ordinary small behaviour change outside these classes, a draft review, and the re-review after a fix.
+`/security-review` is never repeated, and an empty one never cancels the second look: when it was the only review of a
+covered change, the one scoped reviewer still looks at the diff. When several reviewers form the first review, it is empty only if all of them found nothing, and
 there is still one second look. What the second look finds enters the revise loop like any first finding. This section
 removes no review that another rule requires. Say in the review report that the second look ran and what it found.
 
