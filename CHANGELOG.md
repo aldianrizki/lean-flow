@@ -21,7 +21,7 @@ Three safety steps that some ways into the loop skipped. The changed text was re
 ### Fixed
 - Resuming a sprint task in `quick` or `mvp` now looks for commits nobody accounted for before it writes anything, as `sprint-bulk` already did. Root cause: the check was written only into `sprint-bulk`'s own steps (TASK-777).
 - `/flow` now recognises a signed queue whose sprints are all still planned and follows the queue rules. It names what an unsigned queue is missing and never starts it, and it no longer offers a single-task mode for a queue on its own; if you name one, it asks which you want, or only suggests the next step when run unattended. Root cause: `/flow` counted only active sprints.
-- `/flow` now runs system-verify before it closes a finished sprint. It skips the run only when the latest result is a pass, or a failure you already accepted, that names the commit it checked, nothing is uncommitted, and only that sprint's own records changed since. A failure without your ruling needs one before any rerun. Root cause: that step was written only into `sprint-bulk`.
+- `/flow` now runs system-verify before it closes a finished sprint. It skips the run only when the latest result is a pass, or a failure or missing check you already accepted, that names the commit it checked, nothing is uncommitted, and only that sprint's own records changed since. A failure, or a risky change with no check to run, needs your ruling before any rerun. Root cause: that step was written only into `sprint-bulk`.
 
 ---
 
