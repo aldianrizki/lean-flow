@@ -14,9 +14,9 @@ status: current
 
 ---
 
-## Unreleased
+## v2.33.2 — the same checks from every way in (2026-12-29)
 
-Built in SPRINT-207. Independent readers compared the old and new text; no live session was run for these fixes.
+**PATCH**: three fixes to queues and closing, and a narrower review rule; no new skill. Built in SPRINT-207. Independent readers compared the old and new text. The review rule was also seen working in one live run; the fixes were not run live. A few small gaps around dropped queues remain, planned as TASK-779.
 
 ### Fixed
 - `/prime` now recognises sprints signed as a queue. It names the queue and points to `/flow`, or lists what an unsigned one is missing; it no longer suggests a single-task mode or a direct close for them. Root cause: it looked only for active sprints and knew nothing about queues.
