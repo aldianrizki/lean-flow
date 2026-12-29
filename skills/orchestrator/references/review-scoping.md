@@ -20,6 +20,8 @@ Hand each review pass a brief, not the repo. The brief states: Never open `.env`
   finds the files that document how code should be written (CONTRIBUTING, coding-standards, style
   guides, CLAUDE.md / AGENTS.md) and passes their paths plus the relevant excerpts, including the whole
   `## Standards adopted` section when present; when there are none, the brief says so. The reviewer never searches the repo for them.
+- on a **test-touching** diff, the request to list the untested branches and boundary cases, in the first review and in
+  any second look;
 - the host's **pinning tests** — for each changed file, the existing tests and harnesses that reference it, found by
   searching for its path, its file name, and the names it exports or defines (a `git grep` over the host's test and harness
   files). Run all pinning tests and harnesses found; name any search hit excluded as unrelated, with a one-line reason each.
@@ -291,12 +293,23 @@ repo under review) and attach that report instead of the five checks. Its first 
 lowers the floor. If the matched skill cannot be loaded, record the reason and apply the five floor checks instead.
 Without such a skill the floor applies and nothing errors.
 
-## Adversarial floor — 0 findings ⇒ re-run
+## Adversarial floor — an empty first review of a high-consequence change
 
-If a scoped reviewer returns **0 findings**, re-run it once with an assume-guilty framing —
-*"a flaw exists in this diff; find it"* — before accepting a clean pass. LLM reviewers under-report;
-a forced second look catches what a sycophantic first pass waves through. On a **test-touching** diff,
-add a branch/boundary enumeration lens (list the untested branches / boundary cases). (bmad-method K5.)
+When the first review of a diff finds nothing and the change is covered, send **one** scoped reviewer a second look
+with an assume-guilty framing, *"a flaw exists in this diff; find it"*, before accepting the clean pass. LLM reviewers
+under-report. (bmad-method K5.)
+
+Covered, by owner ruling of 2026-12-29 (lean-flow SPRINT-207):
+- `governance:high`;
+- any material class named in `dispatch.md` § System verify other than an ordinary behaviour change;
+- secrets or data exposure;
+- a diff that got the full `/code-review`;
+- any case where this is unclear.
+
+Not covered: a review with findings, an ordinary small behaviour change, `/security-review`, a draft review, and the
+re-review after a fix. When several reviewers form the first review, it is empty only if all of them found nothing, and
+there is still one second look. What the second look finds enters the revise loop like any first finding. This section
+removes no review that another rule requires. Say in the review report that the second look ran and what it found.
 
 ## QA suggestion (raise, never gate) — and the evidence boundary (ADR-021)
 

@@ -31,7 +31,8 @@
       high-risk (broad blast radius, core abstraction): a fuller multi-reviewer pass. A security surface gets its own separate
       pass.
    3. Brief the reviewer: the difference, the changed files, their direct callers, the earliest artifact for the Spec axis, the
-      standards documents. Tell it to ignore the rest of the project → the brief (execution).
+      standards documents. Tell it to ignore the rest of the project. If the change touches tests, also ask for the untested
+      branches and boundary cases → the brief (execution).
    4. Review on two axes, reported separately and never merged or re-ranked → findings per axis (execution).
       **Spec**: compared against the earliest artifact that predates the work, taking the first that exists: a ruling the
       change implements, quoted into the brief; a template the artifact must match; a retained failing example that must
@@ -40,8 +41,10 @@
       change leaves unhandled is a finding. **Standards**: the project's rules, naming the documents judged against, or saying
       none were supplied. Each finding gives severity, location and a concrete fix. The report ends with the worst finding per
       axis and a "declined to judge" list (each item with a reason; "none" if empty).
-   5. Adversarial floor: a pass with zero findings is re-run once, told "a flaw exists in this change; find it". If the change
-      touches tests, also list the untested branches and boundary cases → an accepted clean pass or new findings (execution).
+   5. Adversarial floor: when the first review finds nothing on a high-consequence change, one reviewer looks once more, told "a
+      flaw exists in this change; find it". High consequence: high governance impact; any material class in step 1 other than an
+      ordinary behaviour change; secrets or data exposure; a change that got the fuller multi-reviewer pass; or unclear. Not
+      after a security pass or a re-review → an accepted clean pass or new findings (execution).
    6. Revise loop: if the worst finding on either axis is a concrete violation (a failed comparison, or a named project
       convention, not a style suggestion), send both axes' worst findings to the maker in one revise message, take the revised
       change, and re-review once on the delta → `finding → retry → fixed | still-open` per axis, each outcome naming its
@@ -70,6 +73,6 @@
    retry, and only where the project has declared that policy. A failed whole check, or a material change with no check, then
    leaves the close unfinished and parked until someone rules.
 8. **`risk policy`** — Never choose depth from file type or size alone: a one-line rule change can outweigh fifty lines of
-   ordinary code. Never review the whole project. Never merge the two axes into one ranking. Never accept a zero-finding pass
-   unrepeated. Never run the whole check before integration finishes. Never treat a missing check as a pass, or default an
+   ordinary code. Never review the whole project. Never merge the two axes into one ranking. Never accept a zero-finding first review of
+   a high-consequence change without the second look. Never run the whole check before integration finishes. Never treat a missing check as a pass, or default an
    unclear change to low. Never let the same context that made a change be its only reviewer above the lowest depth.
