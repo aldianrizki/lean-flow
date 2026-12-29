@@ -2,7 +2,7 @@
 sprint: 202
 slug: prove-delivery-improvements
 owner: Maintainer
-last_updated: 2026-12-28
+last_updated: 2026-12-29
 status: planned
 update_trigger: Scope, dependencies or evidence change before promotion
 ---
@@ -31,23 +31,15 @@ At close the Retro records met, missed or inconclusive, and that result sets the
 
 Proposed backlog items, with acceptance checklists in the linked task files.
 
-- [TASK-765 — Compare matched delivery with and without lean-flow](../../../docs/work/backlog/TASK-765-benchmark-matched-delivery.md)
 - [TASK-766 — Validate one measured improvement and decide release readiness](../../../docs/work/backlog/TASK-766-validate-quality-and-savings.md)
 
 ## Plan
 
-### T1 — Compare matched delivery with and without lean-flow `[size: M · risk: med · class: execution · HITL · J2]`
-Layers: `examples/second-session/` · `docs/work/evidence/TASK-765/`
-Depends-on: TASK-756, TASK-761, TASK-762
-Cites: TASK-765
+TASK-765 moved to [SPRINT-204](../../sprint/SPRINT-204-measure-the-difference.md) on 2026-12-29.
 
-The final comparison needs settled measurements and boundaries. It says nothing about outside developers.
-
-**Acceptance:** A reviewer can compare both task shapes under matched conditions and identify unsupported claims.
-
-### T2 — Validate one measured improvement and decide release readiness `[size: M · risk: high · class: decision · HITL · J2]`
+### T1 — Validate one measured improvement and decide release readiness `[size: M · risk: high · class: decision · HITL · J2]`
 Layers: `docs/product/roadmap.md` · `docs/work/evidence/TASK-766/`
-Depends-on: T1
+Depends-on: TASK-765
 Cites: TASK-766
 
 A target score cannot justify removing checks or concealing slower or failed work.

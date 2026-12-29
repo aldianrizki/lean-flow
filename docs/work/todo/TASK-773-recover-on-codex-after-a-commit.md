@@ -9,8 +9,9 @@ autonomy: HITL
 class: decision
 tier: P
 authority: J2
+sprint: SPRINT-204
 origin: close-retro
-state: needs-info
+state: ready
 depends-on: []
 ---
 
@@ -32,7 +33,7 @@ SPRINT-201 could not test Codex after an interrupted commit: its `workspace-writ
 
 ## Assumes
 
-- **open question:** may a scratch Codex run use a policy that lets it commit, or does the owner make the commit?
+- May a scratch Codex run use a policy that lets it commit, or does the owner make the commit? **settled (owner popup 2026-12-29):** the owner makes the commit; the sandbox stays as it is.
 
 ## Tracker
 

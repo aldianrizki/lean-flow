@@ -34,6 +34,7 @@ SPRINT-200's scratch test was too short to show whether compacting near 250k sav
 ## Assumes
 
 - **blocked-by:** the owner has run such a session on this computer and says so. It costs no extra test money.
+- **Owner concern, 2026-12-29:** compaction can come before a job is finished and lose context in the middle. The owner did not approve a saved 250k window, so none is set. Count what is lost or redone before any saving.
 
 ## Tracker
 

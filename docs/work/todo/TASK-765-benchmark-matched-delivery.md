@@ -9,8 +9,9 @@ autonomy: HITL
 class: execution
 tier: P
 authority: J2
+sprint: SPRINT-204
 origin: decomposer
-state: blocked
+state: ready
 depends-on: [TASK-756, TASK-761, TASK-762]
 ---
 
@@ -32,8 +33,8 @@ The final comparison needs settled measurements and boundaries. It says nothing 
 
 ## Assumes
 
-- Outside trials are not a precondition (owner ruling 2026-12-28). Whichever of TASK-757 to TASK-759 the measurements select lands first. Obtain a separate budget before paid work.
+- Outside trials are not a precondition (owner ruling 2026-12-28). Whichever of TASK-757 to TASK-759 the measurements select lands first. Obtain a separate budget before paid work. **settled (owner popup 2026-12-29):** US$5 for all paid Claude calls of SPRINT-204, shared with TASK-773.
 
 ## Tracker
 
-[Delivery plan R202](../../product/roadmap.md#delivery-sequence) · Compare matched delivery with and without lean-flow
+[Delivery plan R204](../../product/roadmap.md#delivery-sequence) · Compare matched delivery with and without lean-flow
