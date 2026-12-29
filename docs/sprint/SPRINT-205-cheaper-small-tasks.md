@@ -4,7 +4,8 @@ slug: cheaper-small-tasks
 owner: Maintainer
 last_updated: 2026-12-29
 status: active
-plan_commit: [sha — set after plan locked]
+plan_commit: 749302cf
+gates_signed: G1,G2 @ 749302cf
 update_trigger: sprint execute/close events
 ---
 
