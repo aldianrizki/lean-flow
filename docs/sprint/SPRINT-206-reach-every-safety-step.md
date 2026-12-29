@@ -71,6 +71,10 @@ The commit check sits only in `sprint-bulk` step 0, so a resumed `quick` or `mvp
 
 | File | Task | Change (WHY) | Risk | Test |
 |------|------|--------------|------|------|
+| `skills/orchestrator/SKILL.md` | T1 | Send `quick` and `mvp` to the member rules before G1 and any write | med | Two independent readers |
+| `skills/orchestrator/references/mode-choice.md` | T1 | A resumed member gets the existing commit check | med | Two independent readers |
+| `skills/flow/SKILL.md` | T1 | Queues reach the queue rules; a finished sprint is verified before close | med | Two independent readers, two rereads |
+| `CHANGELOG.md` | T1 | Tell users what changed, under Unreleased | low | Same readers; the last two clauses not reread |
 
 ## Retro
 

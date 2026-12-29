@@ -68,3 +68,16 @@ All four boxes are judgment ticks: no mechanical method reaches agent behaviour 
 
 #### Business facts
 Humans approve gates and nothing closes silently: every new stop asks or parks, and no approval is assumed. The change adds no question to a normal resume.
+
+consequence · T1 · behaviour:material · governance:high
+
+review · T1 · Codex and Claude Sonnet, independent, one repair round plus one the owner allowed · behaviour:material · governance:high
+
+### 2026-12-29 | progress | T1 done, 4 of 4 boxes ticked by reading
+Both readers traced six resume, seven queue and seven closing cases on the old and new text. What they found and what was done, all in `skills/flow/SKILL.md` unless named:
+- A recorded failure was rerun before its ruling; a pass from a tree with uncommitted work could be reused; the commit id was impossible without git → fixed.
+- The queue call was not counted as Build; a named mode was replaced silently; G1 alone read as signed; the last closed queue sprint still started a run → fixed.
+- After the first reread: the line for a named mode comes first, and a failure the owner already accepted is not asked again. Owner, by popup: "Fix and reread once (Recommended)". The second reread found the skill text sound.
+- Its two changelog corrections were applied as the reader worded them and not reread.
+- Kept as designed: of two sign-offs the later one counts for a resume. One reader noted this can hide a commit made between them; a sprint-level sign-off on a member already in progress runs the same check first.
+The wording grew past the approved draft in these places: asking when `quick` or `mvp` is named on a queue, and closing on a failure the owner already accepted. No live run was made.
