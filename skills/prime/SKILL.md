@@ -36,8 +36,8 @@ locations second. Adapt the globs to the host project's layout.
 **README fallback.** Report its presence; read it in full only when CLAUDE.md or CONTEXT.md is missing. Stages load their own facts even without `/prime`.
 
 **Resolution** (v2 store): backlog = `docs/work/backlog/`. Active sprint = each `docs/sprint/SPRINT-NNN-<slug>.md`
-with `status: active` (a multi-stream repo has one per stream) — read only its frontmatter + `## Members`. A **queue** = every top-level sprint file, `active` or `planned`, whose frontmatter carries `queue:` or whose id another sprint's `queue:` line names (then its own missing `queue:` makes it unsigned); read the same two parts of each. Sprints with a different `queue:` line that names none of the same sprints form a separate queue, judged alone. A queue is signed when, in each of its sprints, every field
-`orchestrator/references/sprint-queue.md` § Signing asks for is there, `approval_envelope:` names all ten parts and the `@ <sha>` they are pinned to (`orchestrator/references/night-run.md` Part 1a, step 4b), none holds a placeholder, `gates_signed:` names G1 and G2, and the `queue:` and `queue-budget:` lines are the same in all of them. With no such sprint, skip the queue rules. Open bugs = `type: bug` items outside `done/`·`cancel/`, oldest = lowest id.
+with `status: active` (a multi-stream repo has one per stream) — read only its frontmatter + `## Members`. A `planned` or `active` sprint that carries `queue:` → read `orchestrator/references/mode-choice.md` § Queue membership and signature: it says
+which sprints are in a **queue** and whether it is signed. Read the same two parts of each. With no such sprint, skip the queue rules. Open bugs = `type: bug` items outside `done/`·`cancel/`, oldest = lowest id.
 Open DoD = count of `- [ ]` lines under `## Done when` in each member's task file — found **by id**
 (`docs/work/**/TASK-NNN-*.md`), never by the listed path, which goes stale once a member moves folder — summed per active
 sprint (report per stream when more than one, e.g. `Tasks: 5 open (main: 3 · payments: 2)`); no active
@@ -83,9 +83,9 @@ session's call. One row covers every skill (one version-scoped root). Out of sco
 4. Read the LATEST `handoff` entry (§ Handoff status), resolve its live path and recover questions (§ Questions before mode advice) — report only, never write.
 5. Emit the health report (below) — health check ONLY, no inline file summaries. Its first line — the banner itself — carries the **verdict** (ready · stale · blocked, why in one clause) and the next step, so the reader has both before reading a row.
 6. Emit one `Next:` line (with several active sprints, one per stream, each matched against the rungs on its own): uncertain-write reconciliation first, then any `Questions:` digest (§ above), then the advice below, where only the first matching rung fires (the coverage and unprofiled bullets add to it). The open-members rung's "other open work" is a task in `todo/` to `review/` outside any active sprint, never a backlog item:
-   - a **queue** → this rung alone for every sprint in it; the two active-sprint rungs below are for sprints without `queue:`. Signed → `/flow`, naming the queue and the state of each sprint in it: open members (how many), finished but still `active` (the queue's closing steps come next), or planned.
+   - a **queue** → this rung alone for every sprint in it; the two active-sprint rungs below are for ordinary sprints, which are in no queue. Signed → `/flow`, naming the queue and the state of each sprint in it: open members (how many), finished but still `active` (the queue's closing steps come next), or planned.
      `/flow` then continues by the queue's own rules, which also skip parked work; prime never works out which sprint runs. Never a single-task mode, never a direct close.
-     Unsigned → name each missing or differing field or envelope part, say that the owner completes them as § Signing describes, and offer no start. An ordinary active sprint in the same stream goes first in `Next:`, and the `Queue:` row then names the step that continues the queue after it.
+     Unsigned → name what is missing or differs, say that the owner completes them as § Signing describes, and offer no start. An ordinary active sprint in the same stream goes first in `Next:`, and the `Queue:` row then names the step that continues the queue after it.
    - an **active sprint** is finished — every member sits in `docs/work/done/` or `cancel/`; one elsewhere is open, even with every box ticked → `/lean-doc-generator close` for it, one line per stream
    - open members in an **active sprint** → name the mode `orchestrator/references/mode-choice.md` recommends from prime's allowed entry facts (member frontmatter + open-DoD counts). Advice only: name unknown facts for intake confirmation; priming never asks or launches. Other open work → `/orchestrator` intake.
    - no open tasks but the backlog has `state: ready` tasks → `/lean-doc-generator` to promote / close
@@ -130,7 +130,7 @@ base dir; otherwise report it, including `n/a`, so its absence is never mistaken
 ## Red flags
 
 ❌ **Reading files outside the declared slots** (beyond a referenced handoff, the plugin manifest the
-   freshness row compares against, `orchestrator/references/mode-choice.md` for advice, `orchestrator/references/sprint-queue.md` § Signing and `night-run.md` Part 1a step 4b when a queue exists, and the Execution Log / `HANDOFF-LEDGER.md` the Handoff row reads, and the active epics' § Closed when / the roadmap the Coverage row reads)
+   freshness row compares against, `orchestrator/references/mode-choice.md` for advice and queues, with the § Signing of `sprint-queue.md` and `night-run.md` Part 1a step 4b it points to when a queue exists, and the Execution Log / `HANDOFF-LEDGER.md` the Handoff row reads, and the active epics' § Closed when / the roadmap the Coverage row reads)
    — adds noise; not this skill's job.
 ❌ **Aborting on a missing file** — everything is optional; `[MISSING]` is the correct response.
 ❌ **Treating presence as loaded context** — emit the health check only; each downstream stage reads its own required sources, including when invoked without `/prime`.

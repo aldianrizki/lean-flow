@@ -20,6 +20,7 @@ Built in SPRINT-207. Independent readers compared the old and new text; no live 
 
 ### Fixed
 - `/prime` now recognises sprints signed as a queue. It names the queue and points to `/flow`, or lists what an unsigned one is missing; it no longer suggests a single-task mode or a direct close for them. Root cause: it looked only for active sprints and knew nothing about queues.
+- A queue whose signing stopped halfway is now recognised everywhere. `/flow` and `sprint-bulk` could treat its first sprint as an ordinary one and start it without the queue's limits. Root cause: each entry point had its own test for what belongs to a queue and what counts as signed; there is now one.
 - `/lean-doc-generator close` run on its own now stops when the sprint has no system-verify result that still counts and no owner ruling. A sprint in a queue also needs its combined review and nothing parked. Root cause: `/flow`, `sprint-bulk` and the queue rules asked for the check, the close procedure itself did not, and only `/flow` said when an earlier result may be reused. That rule now sits in one place, and all of them follow it.
 
 ### Changed

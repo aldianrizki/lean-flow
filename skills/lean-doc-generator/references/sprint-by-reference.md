@@ -185,7 +185,7 @@ Plan boxes (there are none to count) — and re-runs the freeze check above. A m
 `todo/`, `in_progress/` or `review/` blocks close; first finish it, move it to `cancel/` (`git mv` in the git case), or
 scope it out (a `scope-change` entry, then its `sprint:` cleared and its `## Members` line removed).
 
-**A sprint that carries `queue:`, or that another sprint's `queue:` line names,** closes only when
+**A sprint in a queue** (`orchestrator/references/mode-choice.md` § Queue membership and signature) closes only when
 `orchestrator/references/sprint-queue.md` § When a sprint has no runnable work left allows it, which means all three:
 - a system-verify result that still counts (`orchestrator/references/dispatch.md` § System verify): a pass or an accepted
   no-gate outcome, never a ruled `FAIL` or a ruled missing result;

@@ -29,7 +29,7 @@ Assess the current state first, then run only the stages whose precondition is u
 *active sprint* = a top-level `docs/sprint/SPRINT-*.md` (not `logs/` or `archive/`) with `status: active`; its
 members are its `## Members` paths ∪ every task file stamped `sprint: SPRINT-NNN`, whatever folder it sits in.
 
-**A queue comes before Feed, Plan and any mode offer** — an ordinary active sprint (one without `queue:`) in this stream goes on as usual. When there is none, and after Orient, look for top-level sprints in this stream that are `active` or `planned` and carry `queue:`; if there are any, read `orchestrator/references/sprint-queue.md`. Such a sprint is signed when every field its § Signing asks for is there, none holds a placeholder, and `gates_signed:` names both G1 and G2. An unsigned one never starts: name what it is missing. Take the first line that fits:
+**A queue comes before Feed, Plan and any mode offer** — an ordinary active sprint (one in no queue) in this stream goes on as usual. Which sprints are in a queue, and whether it is signed → `orchestrator/references/mode-choice.md` § Queue membership and signature. When there is none, and after Orient, look for a queue in this stream; if there is one, read `orchestrator/references/sprint-queue.md`. An unsigned queue never starts: name what it is missing. Take the first line that fits:
 - **None is signed** → stop after naming what is missing.
 - **Headless with no named mode** → `Next:` only, as in Build.
 - **`quick` or `mvp` was named** → never replace it silently: ask whether to run that one member or the queue, and do only what is picked (unattended → `Next:` only).
