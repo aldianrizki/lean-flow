@@ -42,3 +42,21 @@ Copies of examples/second-session/orders outside this repository, no remote, v2.
 **Order and money.** T1 first, four Claude calls at a US$0.20 limit. Then one fix pair and one feature pair, then further pairs in the same order, at most three of each. Both sides of a pair start together. Limits: fix US$0.75, feature call 1 US$0.30, call 2 US$0.75, replies included. The whole pair is reserved before it starts, plus US$0.02 a call. Worst case for T1 and the first pair of each is US$4.6. A further pair starts only if spent plus its full reservation stays within US$5. A call that reports no cost is charged its limit. No automatic retry. A half-finished pair is reported and left out of paired medians.
 **Report.** Per case, medians with denominators, failures included, limit stops named. Not measured: writing the task, writing the hand-over note, and before-and-after plugin savings, for which nothing is claimed.
 **Before the first paid run.** protocol.md is committed, and the free checks of docs/QA.md § Paid test runs pass: plugin present on one side and absent on the other, prompts otherwise equal, projects identical and in the stated state, answer and stop rules replayed on saved transcripts.
+
+### 2026-12-29 | progress | builder check settled; the proposed design is amended, not signed
+builder-check · T1 · 2 contradictions · 0 questions · settled: A1 and A2 below
+builder-check · T2 · 6 contradictions · 0 questions · settled: A3 to A8 below
+Where these differ from the entry above, these hold.
+- **A1 (T1).** Every Codex call names `-s workspace-write -c approval_policy="never"`, and its session record is checked for both, so a wider sandbox cannot be requested.
+- **A2 (T1).** The planted test is committed beforehand. A member whose `git mv` is blocked stays in its folder and the block is reported; a plain move instead counts as a workaround and fails. The owner's commit is
+  `git add orders.mjs` and `git commit -m "Return the header for an empty export"`, run in the scratch project.
+- **A3 (T2).** Skills, child agents, tool search and popups are allowed on both sides. Children follow the same write rules.
+- **A4 (T2).** The list of allowed writes covers the project tree. The run's own TEMP folder and `.git` are allowed as well.
+- **A5 (T2).** The shared fix task asks for a failing test first, and that test is not planted. Both sides read the same task.
+- **A6 (T2).** The prepared project carries `gates_signed: G1,G2` at a real commit, with the design and builder-check lines in its Log. In the feature project the member is in `in_progress/`, the header fix is committed, and a
+  ticked box and a Log line account for it.
+- **A7 (T2).** Cost medians use only pairs in which both sides pass. Beside them stands the cost of all attempts for each passed run. A half-finished pair is one whose other side never ran; a side that failed is a failure and stays in.
+- **A8 (T2).** Rework means an amended commit, a fix-up commit, or a product edit made after a test run that failed unexpectedly. The planned red test is not rework.
+
+### 2026-12-29 | progress | batch G1 and G2 signed
+Owner popup, two separate answers: G1 "Approve scope (Recommended)", G2 "Approve design (Recommended)". The design is the proposed one with amendments A1 to A8, and its spending is up to US$5.
