@@ -25,10 +25,10 @@ and 47 of 51 scope confirmations ([counts](../evidence/TASK-759/question-counts.
 
 ## Done when
 
-- [ ] Attended promote asks the checklist and plan, G1 scope (when eligible), G2 design (when already prepared and checked) and run mode in one popup, each as its own question. A signed G1 is recorded in the sprint file, and batch G1 asks again only if something in the approved scope changed. Close asks for archiving and document refresh together, after listing every change.
+- [x] Attended promote asks the checklist and plan, G1 scope (when eligible), G2 design (when already prepared and checked) and run mode in one popup, each as its own question. A signed G1 is recorded in the sprint file, and batch G1 asks again only if something in the approved scope changed. Close asks for archiving and document refresh together, after listing every change. ✓ sprint-by-reference § One start round and § Close step 4; start and close runs in results.md; Codex reviews, last findings fixed
 - [ ] In matched scratch runs of v2.32.1 and the new text, starting plus closing a sprint uses at least 50% fewer popups, counted from the transcript, and every approval the old text asked for still has its own recorded answer.
-- [ ] After those runs, `gates_signed` names only the gates that were signed, the promote entry holds each answer, and the archive, pin and refreshed documents match what was approved.
-- [ ] Negative: an unsigned checklist or scope writes nothing, and an unsigned design builds nothing. A run mode or checklist answer never signs G1 or G2. Removing text is never covered by the housekeeping answer, and release and push keep their own approvals. Headless promote and close still park. The results name which of these were run and which only reviewed.
+- [x] After those runs, `gates_signed` names only the gates that were signed, the promote entry holds each answer, and the archive, pin and refreshed documents match what was approved. ✓ results.md: promote entries quote each answer, fields and archive read from disk
+- [x] Negative: an unsigned checklist or scope writes nothing, and an unsigned design builds nothing. A run mode or checklist answer never signs G1 or G2. Removing text is never covered by the housekeeping answer, and release and push keep their own approvals. Headless promote and close still park. The results name which of these were run and which only reviewed. ✓ results.md: scope, checklist and design refused, headless start and close; text removal, release and push reviewed only
 
 ## Touches
 

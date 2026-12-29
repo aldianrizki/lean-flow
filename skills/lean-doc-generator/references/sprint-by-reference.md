@@ -20,7 +20,8 @@ docs' content**. It is a derived view, never hand-edited (lean-flow itself:
 
 ## One start round
 
-An attended promote asks its routine questions once, before it writes anything. Run the governance scan and draft the plan. First settle every
+An attended promote asks its routine questions once, before it writes the sprint, its moves or its stamps. (Repairs the governance review needs first, such as a learning
+promoted into a rule, follow their own approval and come earlier.) Run the governance scan and draft the plan. First settle every
 question whose answer changes the members, their order or their scope (a split, a debt item to pull in, an epic or stream choice, a coverage
 override). Then show the checklist with its findings, the members with their `## Done when`, what is out, and each block's `Layers:` and
 `Depends-on:`. Raise one popup with these as separate questions:
@@ -35,11 +36,12 @@ override). Then show the checklist with its findings, the members with their `##
 
 Each answer covers only its own question. Signing the checklist or choosing a mode never signs a gate, and approving the scope never signs the design.
 
-- **1 or 2 is refused or unanswered** → write nothing, and an approved design does not count yet. Make the change, show it, and ask the refused question again, plus each other one whose
+- **1 or 2 is refused or unanswered** → write no sprint, move or stamp, and an approved design does not count yet. Make the change, show it, and ask the refused question again, plus each other one whose
   facts changed. Keep the answers whose facts did not change.
 - **Signed** → promote. Quote every answer in the Log's `promote` entry. If 2 was approved, record `gates_signed: G1 @ <plan_commit sha>`
   (`@ <YYYY-MM-DD>` with no git) beside `plan_commit`. If 3 was approved too, record `G1,G2` and write the design with one `builder-check · Tn` line
-  each into the Log. If 3 was refused or not asked, `/orchestrator` asks G2 before any build and then extends the field. If 2 was not asked, omit it.
+  each into the Log. If 3 was refused, build nothing in any mode until the changed
+  design is approved. If it was not asked, `/orchestrator` asks G2 before the build in every mode that has one (`quick` has only G1). Either way extend the field then. If 2 was not asked, omit it.
 
 Unattended → no round: promote parks as the lifecycle section says.
 
