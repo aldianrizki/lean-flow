@@ -3,7 +3,7 @@ sprint: 206
 slug: reach-every-safety-step
 owner: Maintainer
 last_updated: 2026-12-29
-status: active
+status: closed
 plan_commit: b1ea5b25
 update_trigger: sprint execute/close events
 ---
@@ -72,10 +72,28 @@ The commit check sits only in `sprint-bulk` step 0, so a resumed `quick` or `mvp
 | File | Task | Change (WHY) | Risk | Test |
 |------|------|--------------|------|------|
 | `skills/orchestrator/SKILL.md` | T1 | Send `quick` and `mvp` to the member rules before G1 and any write | med | Two independent readers |
-| `skills/orchestrator/references/mode-choice.md` | T1 | A resumed member gets the existing commit check | med | Two independent readers |
-| `skills/flow/SKILL.md` | T1 | Queues reach the queue rules; a finished sprint is verified before close | med | Two independent readers, two rereads |
-| `CHANGELOG.md` | T1 | Tell users what changed, under Unreleased | low | Same readers; the last two clauses not reread |
+| `skills/orchestrator/references/mode-choice.md` | T1 | A resumed member gets the existing commit check | med | Two independent readers, one reread |
+| `skills/flow/SKILL.md` | T1 | Queues reach the queue rules; a finished sprint is verified before close | med | Two independent readers, rereads after each repair |
+| `CHANGELOG.md` | T1 | Tell users what changed, under Unreleased | low | Same readers; the last wording change not reread |
 
 ## Retro
 
-Written at close.
+**Goal: met, as far as reading can show.** The three ways in that skipped a safety step now lead to it, and the normal cases are unchanged: 0 of 3 skipped, from 3 of 3. Two independent readers traced 20 cases on the old and new text. No live session was run, so
+this does not show that every session follows the text.
+
+**Score:** 7.4 of 10, unchanged. No area rises on reading alone. This is the coordinator's judgment.
+
+**Cost:** US$0 of paid runs. Codex ran six times and Claude Sonnet three times as readers; the three finished Sonnet reports used about 289,000 tokens. Codex use was not recorded.
+
+**Worked**
+- Reading the task text before the plan was locked showed it could be met while closing over a failed check. Changing it then cost nothing.
+- Two readers of different makes found different faults: Codex the failed result and the missing git case, Sonnet the contradiction with the unattended rules and the replaced mode.
+
+**Friction**
+- Reusing an earlier system-verify result took most of the review rounds, because the first design did not say what makes a result current.
+- A small task of about 30 changed lines needed a plan review, a builder check, two reviews and three rereads.
+- The installed plugin is 2.30.5 and the repository is at 2.33.0, so the current procedure had to be read by hand.
+
+**Retrieval check:** yes. L-206 and L-201 already say that a verification needs a clean tree and a named commit, and the first design used neither.
+
+**Buckets routed:** Shipped → `CHANGELOG.md` Unreleased (3 fixes, each with its root cause). Tech debt → none. Follow-ups → TASK-778. Learnings → L-206 seen again, `failed`; no new entry.

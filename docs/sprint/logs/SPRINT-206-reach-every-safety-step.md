@@ -3,7 +3,7 @@ sprint: 206
 slug: reach-every-safety-step
 owner: Maintainer
 last_updated: 2026-12-29
-status: active
+status: closed
 update_trigger: an Execution Log entry is appended
 ---
 
@@ -86,3 +86,8 @@ The wording grew past the approved draft in these places: asking when `quick` or
 Owner message: "fix all findings once the second review lands". Both reviews were already in. This replaces the "Kept as designed" point above and the approved design's "latest recorded sign-off".
 - A resume now counts from the earliest sign-off this sprint recorded, never one from before `plan_commit`, so a commit made between two sign-offs is no longer hidden. Codex reread six cases: sound, boxes 1 and 4 still hold.
 - `CHANGELOG.md`: Codex reread the two unchecked clauses. One was sound. The other left out a missing check the owner had accepted; it was corrected as reported, and that last wording was not reread.
+
+### 2026-12-29 | close | 1 of 1 members delivered, 4 of 4 boxes
+Pre-close: TASK-777 is in `done/`, its Done when is unchanged since `b1ea5b25` apart from ticks, and no handoff entry is open. The integrated text was reviewed as the T1 entries above record. No system-verify command was run: this repository uses independent text review instead (`docs/QA.md`).
+Not reread: the last wording change in `CHANGELOG.md` (`9a1fb2d0`).
+See the [Retro](../SPRINT-206-reach-every-safety-step.md#retro).
