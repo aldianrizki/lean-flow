@@ -16,7 +16,7 @@ status: current
 
 ## v2.33.0 — routine questions once, approvals still separate (2026-12-29)
 
-**MINOR**: how a sprint asks its questions changes; no new skill, the roster stays at 16, and the standard stays spec 0.22.0. Built in SPRINT-203. Tried with Claude Code on one small scratch project, one run for each case; queues, the promote worker, `/flow` and removing text at close were reviewed, not run.
+**MINOR**: how a sprint asks its questions changes; no new skill, the roster stays at 16, and the standard stays spec 0.22.0. Built in SPRINT-203. Tried with Claude Code on one small scratch project, one run for each case; a scope changed after G1, launching unattended on G1 alone, queues, the promote worker, `/flow` and removing text at close were reviewed, not run.
 
 ### Changed
 - Starting a sprint asks its routine questions in one popup: the checklist and plan, the scope (G1), the design (G2) when it is already prepared and checked, and the run mode. Each stays its own question, so no answer signs another. A refused plan or scope creates nothing, and a refused design builds nothing (TASK-759).
