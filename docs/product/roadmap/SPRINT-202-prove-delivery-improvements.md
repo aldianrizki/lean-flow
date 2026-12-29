@@ -31,7 +31,7 @@ At close the Retro records met, missed or inconclusive, and that result sets the
 
 Proposed backlog items, with acceptance checklists in the linked task files.
 
-- [TASK-766 — Validate one measured improvement and decide release readiness](../../../docs/work/todo/TASK-766-validate-quality-and-savings.md)
+- [TASK-766 — Validate one measured improvement and decide release readiness](../../../docs/work/cancel/TASK-766-validate-quality-and-savings.md)
 
 ## Plan
 

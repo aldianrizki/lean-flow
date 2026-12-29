@@ -3,7 +3,7 @@ sprint: 205
 slug: cheaper-small-tasks
 owner: Maintainer
 last_updated: 2026-12-29
-status: active
+status: closed
 update_trigger: an Execution Log entry is appended
 ---
 
@@ -86,3 +86,15 @@ a correct solution and names each missing record on a stripped copy; the reserva
 **After.** `results.md` in `docs/work/evidence/TASK-766/` with a keep, revise or revert recommendation, then read by two independent agents against the raw data. If kept: CHANGELOG `Unreleased`. Release is the owner's later decision.
 
 builder-check · T1 · 5 contradictions · 6 questions · settled: second version of the design; the second look by owner ruling; Codex and one fresh reader, two rounds each, the last corrections not reread
+
+### 2026-12-29 | scope-change | TASK-766 is cancelled before any paid run
+What broke: the approved estimate. A draft built outside the repository took the startup text only from about 5,650 to 5,540 tokens, and the saved runs project about 15% of cost for a favourable version of this idea.
+Impact: the 30% target is not in sight, so a paid run was very unlikely to show success. US$0 was spent and `skills/` did not change. T1 is not delivered and none of its three boxes is ticked.
+Owner, by popup: "Stop, close as missed (Recommended)". For the next work: "Check it for free first (Recommended)", a count of what a fresh session after each finished sprint would save.
+consequence · T1 · behaviour:low · governance:low
+
+review · T1 · Codex and Claude Sonnet, independent, at close · behaviour:low · governance:low
+Five findings each, all settled: the projection was stated as a limit; the first count of finished sprints matched wrong commits and was repeated; one label, one cost figure and one owner box were corrected. The corrections were not reread.
+
+### 2026-12-29 | close | 0 of 1 members delivered, TASK-766 cancelled, 0 of 3 boxes
+See the [Retro](../SPRINT-205-cheaper-small-tasks.md#retro).

@@ -25,7 +25,7 @@ evidence, and the final comparison no longer waits for outside developers. The o
 | R201 — [SPRINT-201](roadmap/SPRINT-201-verify-execution-boundaries.md) | Keep authority bounded and recovery safe | R198 | Allowed and refused actions, replay records | done | TASK-760, TASK-761 |
 | R203 — [SPRINT-203](../sprint/archive/SPRINT-203-ask-once.md) | Ask routine sprint questions once | R200 | Matched popup counts, every approval still recorded | done | TASK-759 |
 | R204 — [SPRINT-204](../sprint/archive/SPRINT-204-measure-the-difference.md) | See what lean-flow costs and gains against plain Claude Code | R198, R200, R201 | Matched runs with failures included, Codex recovery after a commit | done | TASK-765, TASK-773 |
-| R202 — [SPRINT-205](../sprint/SPRINT-205-cheaper-small-tasks.md) | Assess delivery gains | R204 | Matched comparisons, independent review and a keep or revert decision | active | TASK-766 |
+| R202 — [SPRINT-205](../sprint/SPRINT-205-cheaper-small-tasks.md) | Assess delivery gains | R204 | Matched comparisons (SPRINT-204); the one candidate was dropped before a paid test, projected at about 15% | done | TASK-766 (cancelled) |
 | L1 — [Later](roadmap/later-observe-independent-use.md) | Test independent use | A published release, willing participants | Three completions and day-seven evidence | planned | TASK-763, TASK-764 |
 
 The order is for one stream. TASK-746 (remaining host rows) stays with [EPIC-028](../epic/EPIC-028-the-second-session.md), also unscheduled.
@@ -40,15 +40,15 @@ unknown. The Retro records met, missed or inconclusive, and that result sets the
 One weighted judgment, reported at every sprint close with its reasons. It has no fixed scoring levels, so it is not a measurement and gates nothing. An area
 rises only when a sprint adds evidence for it.
 
-| Area | Weight | After SPRINT-197 | After SPRINT-198 | After SPRINT-200 | After SPRINT-201 | After SPRINT-203 | After SPRINT-204 |
-|---|---:|---:|---:|---:|---:|---:|---:|
-| Authorization and safety | 25% | 8 | 8 | 8 | 8 | 8 | 8 |
-| Quality assurance | 15% | 8 | 8 | 8 | 8 | 8 | 8 |
-| Recovery | 15% | 7 | 8 | 8 | 9 | 9 | 9 |
-| Friction and token cost | 20% | 4 | 4 | 4 | 4 | 4 | 4 |
-| Measurement | 15% | 5 | 6 | 7 | 7 | 7 | 8 |
-| Host truthfulness | 10% | 7 | 7 | 7 | 8 | 8 | 9 |
-| **Total** | **100%** | **6.5** | **6.8** | **6.9** | **7.2** | **7.2** | **7.4** |
+| Area | Weight | After SPRINT-197 | After SPRINT-198 | After SPRINT-200 | After SPRINT-201 | After SPRINT-203 | After SPRINT-204 | After SPRINT-205 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Authorization and safety | 25% | 8 | 8 | 8 | 8 | 8 | 8 | 8 |
+| Quality assurance | 15% | 8 | 8 | 8 | 8 | 8 | 8 | 8 |
+| Recovery | 15% | 7 | 8 | 8 | 9 | 9 | 9 | 9 |
+| Friction and token cost | 20% | 4 | 4 | 4 | 4 | 4 | 4 | 4 |
+| Measurement | 15% | 5 | 6 | 7 | 7 | 7 | 8 | 8 |
+| Host truthfulness | 10% | 7 | 7 | 7 | 8 | 8 | 9 | 9 |
+| **Total** | **100%** | **6.5** | **6.8** | **6.9** | **7.2** | **7.2** | **7.4** | **7.4** |
 
 All columns are provisional, and totals are rounded down. The first is Codex's reassessment of 2026-12-24. The second is Claude's own estimate of 2026-12-28 and has no independent review yet: recovery rose for the kill, compaction
 and restart runs of SPRINT-198, and measurement for the older cost baseline.
@@ -57,6 +57,7 @@ The fourth is Claude's own as well: recovery rose for the interrupted runs of SP
 The fifth, also Claude's own, did not move: SPRINT-203 missed its popup target, and real sessions have to show the gain (TASK-774).
 The sixth is Claude's own too: measurement rose for the first matched comparison with plain Claude Code and host truthfulness for recovery and limits seen on both hosts. Cost stayed, although that comparison
 put lean-flow at 2.1 and 3.2 times the cost on two small jobs ([results](../work/evidence/TASK-765/results.md)). While cost stays at 4, the total cannot pass 8.0 even with 9 everywhere else.
+The seventh, Claude's own, did not move: SPRINT-205 stopped its change before a paid test, because the projected saving was too small ([results](../work/evidence/TASK-766/results.md)).
 
 ## Gates
 

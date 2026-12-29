@@ -3,7 +3,7 @@ sprint: 205
 slug: cheaper-small-tasks
 owner: Maintainer
 last_updated: 2026-12-29
-status: active
+status: closed
 plan_commit: 749302cf
 gates_signed: G1,G2 @ 749302cf
 update_trigger: sprint execute/close events
@@ -52,7 +52,7 @@ The start of `/orchestrator` adds about 7,000 tokens of its own text that every 
 ## Owner-action checklist
 
 - [x] Sign the checklist and plan, approve scope and design with up to US$5 of paid runs, and choose the run mode (owner popup, 2026-12-29).
-- [ ] Decide keep, revise or revert after the results and reviews.
+- [ ] Decide keep, revise or revert after the results and reviews. *Overtaken: the owner stopped the change before any run ("Stop, close as missed (Recommended)", 2026-12-29).*
 
 ## Decisions (pre-locked)
 
@@ -75,7 +75,26 @@ The start of `/orchestrator` adds about 7,000 tokens of its own text that every 
 
 | File | Task | Change (WHY) | Risk | Test |
 |------|------|--------------|------|------|
+| `docs/work/evidence/TASK-766/results.md` | T1 | Why the change was stopped, and where cost sits in real use | low | Two independent readers |
+| `.out-of-scope/light-path-small-tasks.md` | T1 | Rejection restored with new numbers and a new condition | low | Two independent readers |
 
 ## Retro
 
-<!-- Written at close. -->
+**Goal: missed.** No small task became cheaper. The approved change was stopped before a paid run, because moving text and dropping rule lookups projects to about 15% of cost at best, and the drafted text would have saved close to nothing. 30% fewer
+tokens: missed, not delivered. 25% less time: inconclusive, not run. Recovery and checks: unchanged, since no skill text changed.
+
+**Score:** 7.4 of 10, unchanged. Cost stays at 4. This is the coordinator's judgment.
+
+**Cost:** US$0 of US$5. Codex and sub-agents reviewed the design in two rounds each.
+
+**Worked**
+- The builder check stopped a first design that would have weakened review for larger work.
+- The test was dropped on numbers that were free to compute. The same free count showed where real cost sits: 90% in calls above 200,000 tokens of context.
+
+**Friction**
+- The owner was asked to approve 20 to 27% before the likely saving had been worked out from runs that were already saved (L-348, second time). It is due for a rule at the next promote.
+- One small idea took a scan worker, four design reviews and two popups before a simple calculation ended it.
+
+**Retrieval check:** yes. L-348 was read and quoted during planning, and still applied too late.
+
+**Buckets routed:** Shipped → none. Tech debt → none. Follow-ups → TASK-776 and TASK-777, plus TASK-775 from the promote. Learnings → L-348 counted twice.

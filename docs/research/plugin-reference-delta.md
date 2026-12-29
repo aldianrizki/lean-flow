@@ -40,7 +40,7 @@ universal effect size or show that more reviewers would help.
 [EPIC-023 D11–D13](../epic/archive/EPIC-023-specific-not-short.md) already routes the popup and over-scoped design failures to
 TASK-573/575, measured by TASK-574 in [SPRINT-156](../sprint/SPRINT-156-lean-flow-habits-a4a.md). D13 cancelled TASK-576: the
 proposed small-task light path could not remove overhead imposed by the trial protocol's separate sessions. Do not revive it
-without the recorded revisit condition (met and reopened on 2026-12-29 as [TASK-766](../work/todo/TASK-766-validate-quality-and-savings.md)).
+without the recorded revisit condition (met on 2026-12-29, then rejected again in [TASK-766](../work/cancel/TASK-766-validate-quality-and-savings.md)).
 
 ### Delta map
 
