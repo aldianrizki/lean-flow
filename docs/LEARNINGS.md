@@ -1,6 +1,6 @@
 ---
 owner: Maintainer
-last_updated: 2026-12-28
+last_updated: 2026-12-29
 update_trigger: A learning confirmed at Sprint Close, or a learning promoted to a durable rule
 status: current
 ---
@@ -150,6 +150,12 @@ A re-test whose key check already scores full marks cannot discriminate on corre
 A worker's nested `claude -p` can be refused by the host's classifier (SPRINT-165 T1: "Create Unsafe Agents", the box left open), and a child's default permissions can block its `Skill` call (SPRINT-180 T1, SPRINT-184 T8). The builder stages the proof only. At G2 name who launches it and how the child gets its tools, and take the owner's approval for each launch. Both are decisions, because no one route holds across hosts: SPRINT-180's classifier refused `--allowedTools` on the child and the owner ruled instead that the prompt name the export's skill folder; SPRINT-184's coordinator ran `--allowedTools Skill Read Glob Grep` with each launch owner-approved in manual mode. A before-run whose `Skill` call was blocked is void, since the model then works by hand (SPRINT-184: the first four before-runs); read the transcript for the call before trusting the run.
 
 ---
+
+## L-350 [tags: tooling] [status: active]: **Replay a test's stop rule over a saved transcript before it guards a paid run, and let it read the real files.** SPRINT-203's script searched command text for a source file name, found it inside the sprint file being written, and ended two paid runs at once (US$0.67). A transcript from an earlier run held the same command and would have shown it for free.
+- seen: 2026-12-29 (SPRINT-203 T1)
+- count: 1
+- promoted: no
+- related: L-349 · TASK-759
 
 ## L-349 [tags: tooling] [status: active]: **On Windows, ending a process tree does not prove its shell commands stopped; rehearse the stop for free and read the project's history afterwards.** SPRINT-201's test controller used `taskkill /T`, and in a dry run the Git Bash child kept going and made the commit the test was meant to prevent. The first repair matched processes by project name and ended the coordinator's own shell. Limit such a stop to processes started after the run, and exclude the caller's own parents.
 - seen: 2026-12-28 (SPRINT-201 T2)

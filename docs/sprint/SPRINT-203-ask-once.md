@@ -3,7 +3,7 @@ sprint: 203
 slug: ask-once
 owner: Maintainer
 last_updated: 2026-12-29
-status: active
+status: closed
 plan_commit: ee4f276a
 gates_signed: G1,G2 @ ee4f276a
 update_trigger: sprint execute/close events
@@ -57,8 +57,8 @@ These questions are independent of each other but arrive one by one, so the owne
 - **D1** — Sharing a popup never means sharing an answer. Each approval keeps its own question.
 - **D2** — A G1 signed at promote is recorded as `gates_signed: G1 @ <sha>`, because STANDARD § 9 reads an absent field as not signed. G2 extends it.
 - **D3** — The approved scope is everything shown for it: members, `## Done when`, what is out, and each block's `Layers:` and `Depends-on:`. If any of it changes, G1 is asked again.
-- **D5** — Owner ruling 2026-12-29: a design that is prepared and checked may join the start popup as its own question. The 50% popup target is recorded as missed and waived.
 - **D4** — Release preparation stays its own step after close and does not join the closing popup.
+- **D5** — Owner ruling 2026-12-29: a design that is prepared and checked may join the start popup as its own question. The 50% popup target is recorded as missed and waived.
 
 ## Assumptions
 
@@ -69,8 +69,30 @@ These questions are independent of each other but arrive one by one, so the owne
 
 | File | Task | Change |
 |---|---|---|
-| `docs/work/evidence/TASK-759/question-counts.md` | T1 | Counts of routine questions in real sessions |
+| `docs/work/evidence/TASK-759/` | T1 | Counts, protocol and results |
+| `skills/lean-doc-generator/references/sprint-by-reference.md` | T1 | § One start round; one closing round |
+| `skills/lean-doc-generator/SKILL.md`, `references/promote-brief.md`, `templates/SPRINT.md.template` | T1 | Point to the start round; record each gate by itself |
+| `skills/orchestrator/SKILL.md`, `references/mode-choice.md`, `sprint-bulk-run.md`, `sprint-queue.md`, `night-run.md` | T1 | Honour a gate signed at promote; G1 alone never launches a run |
+| `skills/flow/SKILL.md` | T1 | The same |
 
 ## Retro
 
-(written at close)
+**Goal:** at least 50% fewer popups, **missed** and waived by the owner. The old text used 1 in the matched test because one answer signed the checklist, G1 and G2, and the close asked in chat. The new text
+used 3, then 2 once a prepared design could join. No approval lost, **met**: every one has its own recorded answer, and a refused one stopped what it covers.
+
+**Score:** 7.2 of 10, unchanged, against an aim of 7.4. Real sprint starts took a median of 3 popups; fewer in real use would raise friction from 4 to 5 (TASK-774). This is the coordinator's judgment, not independently reviewed.
+
+**Cost:** US$3.75 of US$4 for 13 Claude runs, US$0.67 of it lost to a mistake in the test script. Three Codex reviews.
+
+**Worked**
+- Real logs showed a problem that the short tests of SPRINT-198 had missed.
+- The matched run showed something nobody was looking for: the old text could sign three approvals with one answer.
+- This sprint was itself started with one popup of four separate questions.
+
+**Friction**
+- The target compared popup counts without checking first that the old text asked separate questions.
+- A stop rule in the test script was not replayed on a saved run (L-350).
+
+**Limits:** one small project, one model, one run each. Queues, the promote worker, `/flow`, a changed scope after G1 and removing text at close were reviewed, not run.
+
+**Buckets routed:** Shipped → CHANGELOG `Unreleased`. Tech debt → none. Follow-ups → TASK-774. Learnings → L-350.

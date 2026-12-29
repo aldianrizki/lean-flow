@@ -14,6 +14,17 @@ status: current
 
 ---
 
+## Unreleased
+
+Built in SPRINT-203. Tried with Claude Code on one small scratch project, one run for each case; queues, the promote worker, `/flow` and removing text at close were reviewed, not run.
+
+### Changed
+- Starting a sprint asks its routine questions in one popup: the checklist and plan, the scope (G1), the design (G2) when it is already prepared and checked, and the run mode. Each stays its own question, so no answer signs another. A refused plan or scope creates nothing, and a refused design builds nothing (TASK-759).
+- An approval given there is saved in the sprint file and not asked again unless what you approved changes. `gates_signed` can now name G1 alone, and an unattended run does not start on it.
+- Closing a sprint asks about archiving and document refresh in one popup that lists every change. Deleting or compacting text is always a separate question, and release keeps its own step.
+
+---
+
 ## v2.32.1 — safer resumes (2026-12-28)
 
 **PATCH**: two fixes to resuming work; no new skill. The commit check was tried in Claude Code on a small scratch project, one run each for a commit to the task's code file and an unrelated commit. A commit to the task or sprint file was not tried; the wording for signed queues was reviewed, not run, and Codex was not tried with it.

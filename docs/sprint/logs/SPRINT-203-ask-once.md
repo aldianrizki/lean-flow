@@ -3,7 +3,7 @@ sprint: 203
 slug: ask-once
 owner: Maintainer
 last_updated: 2026-12-29
-status: active
+status: closed
 update_trigger: an Execution Log entry is appended
 ---
 
@@ -46,3 +46,12 @@ Owner popup, two answers: "Yes, add it (Recommended)" and "Record as missed (Rec
 Impact: when the design and its builder check are finished on the draft plan, the start popup carries G2 as its own fourth question. This answer re-confirms G2 for the changed design. TASK-759's first box gains the design
 question, and its Negative box now says a refused design builds nothing. Its second box (50% fewer popups) stays unticked and is waived by the owner as missed. `docs/work/evidence/TASK-759/` holds the count.
 D1 stands: no answer covers another question.
+
+### 2026-12-29 | progress | T1 done: a prepared design joins the start popup
+review · T1 · Codex · behaviour:material · governance:high
+Review of 958359ce: two findings, both fixed: governance repairs may come before the round, and G2 is asked only in modes that have it. The two fixes were not reviewed again; the last runs used the text with them.
+Four more paid runs, US$1.44, US$3.75 in total. Two ended early through the script's own stop rule and are invalid. The repeats pass: four separate answers in one popup, then a build with nothing asked again; and a
+refused design left every source file unchanged. Box 2 stays unticked, waived by the owner on 2026-12-29 ("Record as missed").
+
+### 2026-12-29 | close | 1 member done, 3 of 4 boxes ticked, 1 waived; see the Retro
+System check: independent text review per `docs/QA.md`; no repository script was run.
