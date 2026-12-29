@@ -126,3 +126,20 @@ The ruling trades some protection on ordinary changes for cost. The design names
 
 #### Shared files and order
 `CHANGELOG.md` is written by T1, then T2. T1 commits first. Everything else has one owner. Both tasks are built inline in this session; the two readers are Codex and one Claude Sonnet agent.
+
+### 2026-12-29 | progress | T1 and T2 built and reviewed; first system-verify failed, findings fixed
+consequence · T1 · behaviour:material · governance:high
+consequence · T2 · behaviour:material · governance:high
+Codex and Claude Sonnet, independent, on `de8a6400`, then four narrow Codex rereads. Owner message: "fix all findings once both reviews land". What changed after the first build:
+- A pass names a commit only from a clean tree, and counts only while that commit is `HEAD` or its ancestor; it is logged as soon as the check ends.
+- An outdated ruling, or `fixed-and-rerun` without a new result, no longer lets a close through; a ruling for a missing result also works without git.
+- A queue's combined review had no log line, although close asked for one → `queue · reviewed`, defined in `review-scoping.md` (a T2 file) because the queue rules were out of scope.
+- `/prime` checks the ten envelope parts and matching queue lines, and never says which queue sprint runs.
+- An empty `/security-review` does not cancel the second look: one ordinary reviewer still looks at the change; the security pass is not repeated. This is the coordinator's reading of TASK-776 box 3.
+- The approved design put ` · on <sha>` in its own field and claimed no script was affected. That was wrong: `scripts/night-run.sh` strips only the last field. The commit now sits inside that field; no script changed.
+- The orchestrator sentence names the sensitive classes, after the live run showed it was unclear on its own.
+
+T2 live proof: a fresh Sonnet agent, told only to follow the review step, on a one-constant shipping-fee change in a scratch project. First reviewer 05:01:48Z, "no findings on either axis"; one second look 05:02:11Z, "A flaw exists in this diff; find it"; no third. Read from the session transcript (agent ad495b31a9872fb15).
+
+system-verify · FAIL(three-material-text-findings) · independent text review, docs/QA.md on e32985a7
+Codex FAIL, Sonnet PASS. All three Codex findings held against the source: a queue sprint could close on a combined review with an open finding; a test-only change with self-review missed the boundary check; the changelog gave a wrong root cause. Fixed under the same owner message, which was given for the earlier reviews; no result was accepted and the check runs again.
