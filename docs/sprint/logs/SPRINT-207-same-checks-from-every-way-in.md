@@ -159,3 +159,10 @@ Sonnet PASS, Codex FAIL. A session that stops before any queue field is written 
 system-verify · FAIL(no-way-to-drop-a-queue) · independent text review, docs/QA.md on c59f3854
 owner-ruling: system-verify — fixed-and-rerun: owner popup of 2026-12-29, "Fix now, then close (Recommended)", told that this adds to how queues are promoted
 Sonnet PASS, Codex FAIL. An owner who drops a half-signed queue had no written way back to ordinary sprints. `sprint-by-reference.md` § Promoting a queue now has one, and `mode-choice.md` and `/prime` name it.
+
+### 2026-12-29 | progress | system-verify passed; T1 and T2 done, 7 of 7 boxes
+system-verify · PASS · independent text review, docs/QA.md on 3353fd04
+Codex and Claude Sonnet both PASS on the last difference; both had read the full text at 30218d36, and QA.md lets findings stand for unchanged text.
+review · T1 · scoped-reviewer · behaviour:material · governance:high
+review · T2 · scoped-reviewer · behaviour:material · governance:high
+The build went past the approved design in three places: `/flow` and `sprint-bulk` use the new shared queue definition, promote writes the queue line earlier, and there is a way to drop a queue (owner popup).
