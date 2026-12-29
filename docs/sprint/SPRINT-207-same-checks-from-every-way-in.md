@@ -3,7 +3,7 @@ sprint: 207
 slug: same-checks-from-every-way-in
 owner: Maintainer
 last_updated: 2026-12-29
-status: active
+status: closed
 gates_signed: G1,G2 @ 579c3977
 plan_commit: 9a9a09d1
 update_trigger: sprint execute/close events
@@ -68,7 +68,34 @@ The rule sits at the end of a reference file and fires on every empty review. It
 
 | File | Task | Change (WHY) | Risk | Test |
 |------|------|--------------|------|------|
+| `skills/prime/SKILL.md` | T1 | Name queues and their next step | med | Two independent readers |
+| `skills/lean-doc-generator/references/sprint-by-reference.md` | T1 | Close needs a result that counts; queue line written at promote; how to drop a queue | med | Two independent readers |
+| `skills/orchestrator/references/dispatch.md` | T1 | The one rule for when a system-verify result counts | med | Two independent readers |
+| `skills/orchestrator/references/mode-choice.md` | T1 | The one definition of a queue and its signature | med | Two independent readers |
+| `skills/orchestrator/references/night-run.md` | T1 | The result line may name its commit | low | Two readers; the launcher's parser checked on a sample line |
+| `skills/flow/SKILL.md` | T1 | Use both shared rules instead of its own copies | med | Two independent readers |
+| `skills/orchestrator/SKILL.md` | T2 | Say the second-look rule where the reviewer is sent; use the queue definition | med | Two readers and one live run |
+| `skills/orchestrator/references/review-scoping.md` | T2 | Limit the second look; ask for untested branches first; log a queue's combined review | med | Two readers and one live run |
+| `packs/verification.md` | T2 | Same review rule for people who use the pack alone | low | Two independent readers |
+| `CHANGELOG.md` | T1, T2 | Tell users what changed, under Unreleased | low | Same readers |
 
 ## Retro
 
-Written at close.
+**Goal: met, as far as reading can show.** 0 of 4 gaps are left, from 4 of 4. The second look was also seen in one live run on a small billing change. The queue and close changes were not run live.
+
+**Score:** 7.4 of 10, unchanged. One live run on a scratch change is not enough to raise an area. This is the coordinator's judgment.
+
+**Cost:** US$0 of paid API runs. Nine Claude Sonnet agents used about 941,000 tokens. Codex ran 14 times; its use was not recorded. For two small tasks that is high: SPRINT-206 used about 289,000 Sonnet tokens.
+
+**Worked**
+- Two readers of different makes: in four of the five system-verify rounds one passed and the other failed, or each found a different fault. Every fault held against the source.
+- Telling the live agent nothing about the second look. It found the rule by itself, and showed that the sentence was unclear on its own.
+
+**Friction**
+- System-verify failed four times. Three of those failures were about the same thing, which sprints belong to a queue and whether it is signed. Each entry point had its own test, and two repairs passed before there was one definition.
+- The approved design said no script reads the new part of the result line. One checker had been looked at, not every reader; the overnight launcher would have misread it.
+- The session ran plugin 2.30.5 against a repository at 2.33.1, so the procedure was read by hand again.
+
+**Retrieval check:** yes. L-188 already says that when review rounds keep finding faults in the same small area, the design is the fault. It was not applied until the third failure.
+
+**Buckets routed:** Shipped → `CHANGELOG.md` Unreleased (3 fixes with root causes, 1 change). Tech debt → none. Follow-ups → TASK-779. Learnings → L-188 seen again, `failed`; no new entry.

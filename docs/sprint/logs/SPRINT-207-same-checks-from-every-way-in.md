@@ -3,7 +3,7 @@ sprint: 207
 slug: same-checks-from-every-way-in
 owner: Maintainer
 last_updated: 2026-12-29
-status: active
+status: closed
 update_trigger: an Execution Log entry is appended
 ---
 
@@ -166,3 +166,7 @@ Codex and Claude Sonnet both PASS on the last difference; both had read the full
 review · T1 · scoped-reviewer · behaviour:material · governance:high
 review · T2 · scoped-reviewer · behaviour:material · governance:high
 The build went past the approved design in three places: `/flow` and `sprint-bulk` use the new shared queue definition, promote writes the queue line earlier, and there is a way to drop a queue (owner popup).
+
+### 2026-12-29 | close | 2 of 2 members delivered, 7 of 7 boxes
+Pre-close: both members are in `done/`, their Done when is unchanged since `9a9a09d1` apart from ticks, no handoff entry is open, and the system-verify result on `3353fd04` still counts: only sprint records changed since. Owner message: "fix any new findings, then close the sprint".
+See the [Retro](../SPRINT-207-same-checks-from-every-way-in.md#retro).
