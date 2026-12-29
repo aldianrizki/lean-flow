@@ -3,7 +3,7 @@ id: TASK-778
 title: "Reach system-verify and queues from prime and a direct close"
 type: feature
 priority: P3
-size: S
+size: M
 risk: med
 autonomy: HITL
 class: execution
@@ -22,18 +22,19 @@ SPRINT-206 connected `/flow` and left two other ways in as they were. `/prime` c
 
 ## Done when
 
-- [ ] `/prime` with no active sprint names a signed planned queue and its next step, and for a finished sprint in a queue it points to the queue's closing steps, not to a direct close.
-- [ ] `/lean-doc-generator close` run on its own finds a system-verify result that still counts, or says it is missing and how to get it, before it writes the close.
-- [ ] Negative: `/prime` still writes nothing and starts nothing, a close reached through `/flow`, `sprint-bulk` or a queue does not ask or verify twice, and an ordinary active sprint gets the same advice as before.
+- [ ] `/prime` handles every sprint that carries `queue:`. Signed and planned, active with open members, or finished: it names the queue and the step that continues it, never a single-task mode or a direct close. Unsigned: it names what is missing and offers no start.
+- [ ] `/lean-doc-generator close` run on its own writes no close until the sprint has a system-verify result that still counts, or an owner ruling on a failed or missing one. Without either it says what is missing and how to get it, then stops (unattended: parks). A sprint in a queue closes only when all of the queue's own closing conditions hold, and a ruling never replaces them; otherwise it stops and is pointed to the queue's closing steps.
+- [ ] One place says how a system-verify result is recorded and when it still counts, with and without git. `/flow`, `sprint-bulk`, a queue and a direct close all use it, so a clean pass recorded by any of them is not asked for or run again at close, and an outdated one or a later failure is never reused.
+- [ ] Negative: `/prime` still writes nothing and starts nothing, and an ordinary active or finished sprint gets the same advice as before.
 
 ## Touches
 
-`skills/prime/SKILL.md` · `skills/lean-doc-generator/references/sprint-by-reference.md`
+`skills/prime/SKILL.md` · `skills/lean-doc-generator/references/sprint-by-reference.md` · `skills/orchestrator/references/dispatch.md` · `skills/orchestrator/references/mode-choice.md` · `skills/orchestrator/references/night-run.md` · `skills/flow/SKILL.md` · `CHANGELOG.md`
 
 ## Assumes
 
 - Each gap is confirmed against the current text before it is changed.
-- What counts as a current result is already written in `skills/flow/SKILL.md` stage 5; this task points there or moves it to one shared place, never copies it.
+- What counts as a current result is already written in `skills/flow/SKILL.md` stage 5; this task moves it to `dispatch.md` § System verify, never copies it.
 
 ## Tracker
 

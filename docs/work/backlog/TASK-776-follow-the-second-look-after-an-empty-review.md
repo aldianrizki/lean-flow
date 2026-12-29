@@ -1,20 +1,20 @@
 ---
 id: TASK-776
-title: "Follow the second look after an empty review, or change the rule"
+title: "Limit the second look after an empty review to high-consequence changes"
 type: feature
 priority: P2
 size: S
 risk: med
 autonomy: HITL
-class: decision
+class: execution
 tier: P
 authority: J2
 origin: close-retro
-state: needs-info
+state: ready
 depends-on: []
 ---
 
-# TASK-776 — Follow the second look after an empty review, or change the rule
+# TASK-776 — Limit the second look after an empty review to high-consequence changes
 
 ## Why
 
@@ -22,18 +22,18 @@ depends-on: []
 
 ## Done when
 
-- [ ] The owner has chosen: keep the rule for every review, or limit it to named cases. The choice is recorded.
-- [ ] The text the session reads when it sends a reviewer states the chosen rule at that point, and a run whose reviewer finds nothing on a covered change shows the second look in its transcript.
-- [ ] Negative: a review with findings, or one outside the chosen cases, does not get a second look, and no other review rule becomes weaker.
+- [ ] The first review of a diff that finds nothing gets one second look when the change is `governance:high`, falls in any named material class except an ordinary behaviour change (auth or permission, input validation, data write or migration, API contract, integration, deployment, security surface, financial or business calculation), touches secrets or data exposure, or gets the full `/code-review`. An unclear case counts as covered. The ruling and the cases are recorded in one place.
+- [ ] The text the session reads when it sends a reviewer states the rule at that point, and a run whose reviewer finds nothing on a covered change shows the second look in its transcript. If no review in this sprint is both covered and empty, one is observed on a small scratch change.
+- [ ] Negative: a review with findings, or an ordinary small behaviour change, gets no second look. The rule adds none to `/security-review`, draft reviews or the re-review after a fix, and removes no review that another rule requires. A test-touching change without a second look still gets the untested-branch and boundary check, in its first review.
 
 ## Touches
 
-`skills/orchestrator/SKILL.md` · `skills/orchestrator/references/review-scoping.md`
+`skills/orchestrator/SKILL.md` · `skills/orchestrator/references/review-scoping.md` · `CHANGELOG.md`
 
 ## Assumes
 
 - The cost of a second look is not measured. A first look cost 19,000 to 44,000 weighted tokens on a small change (SPRINT-204).
-- **open:** keep the rule for every review, or only for some changes?
+- Owner ruling, 2026-12-29 popup, "Only high-consequence (Recommended)": "Second look only when the change has high governance or high behaviour consequence, or touches auth, secrets or data. The orchestrator says so at the point where it sends the reviewer. Keeps it where a miss hurts and avoids the extra cost on small work."
 
 ## Tracker
 
