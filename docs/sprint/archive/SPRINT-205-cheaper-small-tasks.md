@@ -5,6 +5,7 @@ owner: Maintainer
 last_updated: 2026-12-29
 status: closed
 plan_commit: 749302cf
+close_commit: 52fd06ba
 gates_signed: G1,G2 @ 749302cf
 update_trigger: sprint execute/close events
 ---
@@ -13,7 +14,7 @@ update_trigger: sprint execute/close events
 
 > **Theme:** a small signed task costs less with lean-flow, and every check still runs. SPRINT-204 measured 2.1 and 3.2 times the cost of plain Claude Code, so this comes before other work.
 
-[Roadmap R202](../product/roadmap.md#delivery-sequence)
+[Roadmap R202](../../product/roadmap.md#delivery-sequence)
 
 ## Goal and measure
 
@@ -26,7 +27,7 @@ update_trigger: sprint execute/close events
 
 The old version runs again beside the new one. At close the Retro records met, missed or inconclusive for each target, and that result sets the next sprint's order.
 
-Score: about 7.4 now ([Score](../product/roadmap.md#score)). Cost moves from 4 to 5 only if the new text is kept and median US$ falls at least 15% in both the fix and the feature. The total would then be 7.6.
+Score: about 7.4 now ([Score](../../product/roadmap.md#score)). Cost moves from 4 to 5 only if the new text is kept and median US$ falls at least 15% in both the fix and the feature. The total would then be 7.6.
 
 ## Scope
 

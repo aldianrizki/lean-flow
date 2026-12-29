@@ -11,7 +11,7 @@ update_trigger: Scope, dependencies or evidence change before promotion
 
 > The owner can compare delivery costs and evidence of correctness to decide whether to keep an optimization.
 
-[Roadmap R202](../roadmap.md#delivery-sequence) · Promoted on 2026-12-29; the live plan is [the sprint file](../../sprint/SPRINT-205-cheaper-small-tasks.md).
+[Roadmap R202](../roadmap.md#delivery-sequence) · Promoted on 2026-12-29; the live plan is [the sprint file](../../sprint/archive/SPRINT-205-cheaper-small-tasks.md).
 
 ## Goal and measure
 
