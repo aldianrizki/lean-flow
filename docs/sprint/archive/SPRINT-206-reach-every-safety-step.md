@@ -5,6 +5,7 @@ owner: Maintainer
 last_updated: 2026-12-29
 status: closed
 plan_commit: b1ea5b25
+close_commit: ba29eb5e
 update_trigger: sprint execute/close events
 ---
 
