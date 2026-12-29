@@ -4,7 +4,7 @@ slug: measure-the-difference
 owner: Maintainer
 last_updated: 2026-12-29
 status: active
-plan_commit: PENDING
+plan_commit: 9980223f
 update_trigger: sprint execute/close events
 ---
 
