@@ -4,6 +4,7 @@ slug: same-checks-from-every-way-in
 owner: Maintainer
 last_updated: 2026-12-29
 status: active
+gates_signed: G1,G2 @ 579c3977
 plan_commit: 9a9a09d1
 update_trigger: sprint execute/close events
 ---
@@ -38,7 +39,7 @@ What counts as a current result sits in `/flow` stage 5, and only `/flow` writes
 **Acceptance:** Both readers reach the right next step from `/prime` for each kind of queued sprint, and a result, a ruling or a stop from a direct close. A clean pass from each caller is reused once at close.
 
 ### T2 — Limit the second look to high-consequence changes `[size: S · risk: med · class: execution · HITL · J2]`
-Layers: `skills/orchestrator/SKILL.md` · `skills/orchestrator/references/review-scoping.md` · `CHANGELOG.md`
+Layers: `skills/orchestrator/SKILL.md` · `skills/orchestrator/references/review-scoping.md` · `packs/verification.md` · `CHANGELOG.md`
 Depends-on: T1
 Cites: TASK-776 · `skills/orchestrator/references/dispatch.md`
 The rule sits at the end of a reference file and fires on every empty review. It gets a trigger built from classes the review step already uses, and one line where the reviewer is sent.
@@ -47,7 +48,7 @@ The rule sits at the end of a reference file and fires on every empty review. It
 ## Owner-action checklist
 
 - [x] Sign the checklist and plan, and choose the run mode (owner popup, 2026-12-29).
-- [ ] Approve scope (G1) and design (G2) in `/orchestrator`, because both tasks came from a Retro and not from the intake questions.
+- [x] Approve scope (G1) and design (G2) in `/orchestrator`, because both tasks came from a Retro and not from the intake questions (owner popup, 2026-12-29).
 
 ## Decisions (pre-locked)
 - **D1** — `dispatch.md` § System verify is the one place for recording a result and for when it still counts.
@@ -57,7 +58,7 @@ The rule sits at the end of a reference file and fires on every empty review. It
 
 ## Assumptions
 - **A1** — All four gaps are in the text at 593c8e1d. Confirmed by both plan readers.
-- **A2** — For T1, reading shows that the text leads to the step, not that a session always follows it. Confirm: the owner at G2.
+- **A2** — For T1, reading shows that the text leads to the step, not that a session always follows it. Confirmed by the owner at G1.
 
 ## Execution Log
 

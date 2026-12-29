@@ -29,7 +29,7 @@ depends-on: []
 
 ## Touches
 
-`skills/orchestrator/SKILL.md` · `skills/orchestrator/references/review-scoping.md` · `CHANGELOG.md`
+`skills/orchestrator/SKILL.md` · `skills/orchestrator/references/review-scoping.md` · `packs/verification.md` · `CHANGELOG.md`
 
 ## Assumes
 
