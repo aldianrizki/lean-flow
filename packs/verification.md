@@ -27,7 +27,8 @@
       interface contract, integration, deployment, security surface, money or business calculation). Governance impact: the
       change alters a rule, contract or decision that other work is measured against. When unclear, it is material.
    2. Choose depth by consequence, never by file type → the chosen depth (decision). Low on both: the maker's self-review
-      checklist only. Governance impact at any size, or a small or medium material change: one independent reviewer. Large or
+      checklist only, which lists the untested branches and boundary cases when the change touches tests. Governance impact at
+      any size, or a small or medium material change: one independent reviewer. Large or
       high-risk (broad blast radius, core abstraction): a fuller multi-reviewer pass. A security surface gets its own separate
       pass.
    3. Brief the reviewer: the difference, the changed files, their direct callers, the earliest artifact for the Spec axis, the
