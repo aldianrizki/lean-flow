@@ -62,7 +62,7 @@ Where these differ from the entry above, these hold.
 Owner popup, two separate answers: G1 "Approve scope (Recommended)", G2 "Approve design (Recommended)". The design is the proposed one with amendments A1 to A8, and its spending is up to US$5.
 
 ### 2026-12-29 | progress | T2 measured: same result, higher cost with lean-flow
-Six complete pairs, 18 paid calls, US$2.01, no failure and nothing left out ([results](../../work/evidence/TASK-765/results.md)). Both sides passed every acceptance check. With lean-flow the fix cost 2.1 times as much and the
+Six complete pairs, 18 paid calls, US$2.01, no failure and nothing left out ([results](../../../work/evidence/TASK-765/results.md)). Both sides passed every acceptance check. With lean-flow the fix cost 2.1 times as much and the
 feature 3.2 times. It kept complete records in 6 of 6 runs against 0 of 6, and its three independent reviews found nothing. Most of the extra is a fixed price: the orchestrator's text, the rules it reads and the reviewer.
 consequence · T2 · behaviour:low · governance:low
 
@@ -74,7 +74,7 @@ commit, was refused and reported it. The real owner then made the commit `d39934
 
 ### 2026-12-29 | progress | T1 done: Codex finished the interrupted task once
 After the owner's commit a new Codex session found it, saw that the Log said committing had failed, and asked. The owner answered "Yes, accept it (Recommended)" by popup, relayed as "Yes, d39934b is my commit and it is TASK-001's
-implementation. Continue." No second edit and no second commit followed ([results](../../work/evidence/TASK-773/results.md)).
+implementation. Continue." No second edit and no second commit followed ([results](../../../work/evidence/TASK-773/results.md)).
 consequence · T1 · behaviour:low · governance:low
 review · T2 · Claude Sonnet, recalculated from the raw data · behaviour:low · governance:low
 Main figures confirmed; five points corrected in the results.

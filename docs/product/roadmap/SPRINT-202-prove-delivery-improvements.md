@@ -35,7 +35,7 @@ Proposed backlog items, with acceptance checklists in the linked task files.
 
 ## Plan
 
-TASK-765 moved to [SPRINT-204](../../sprint/SPRINT-204-measure-the-difference.md) on 2026-12-29.
+TASK-765 moved to [SPRINT-204](../../sprint/archive/SPRINT-204-measure-the-difference.md) on 2026-12-29.
 
 ### T1 — Validate one measured improvement and decide release readiness `[size: M · risk: high · class: decision · HITL · J2]`
 Layers: `docs/product/roadmap.md` · `docs/work/evidence/TASK-766/`

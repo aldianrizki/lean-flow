@@ -24,7 +24,7 @@ evidence, and the final comparison no longer waits for outside developers. The o
 | R200 — [SPRINT-200](roadmap/SPRINT-200-fix-the-biggest-waste.md) | Fix the biggest measured waste | R198 | Same measure before and after, controls preserved | done | TASK-756, TASK-771, TASK-757, TASK-758 |
 | R201 — [SPRINT-201](roadmap/SPRINT-201-verify-execution-boundaries.md) | Keep authority bounded and recovery safe | R198 | Allowed and refused actions, replay records | done | TASK-760, TASK-761 |
 | R203 — [SPRINT-203](../sprint/archive/SPRINT-203-ask-once.md) | Ask routine sprint questions once | R200 | Matched popup counts, every approval still recorded | done | TASK-759 |
-| R204 — [SPRINT-204](../sprint/SPRINT-204-measure-the-difference.md) | See what lean-flow costs and gains against plain Claude Code | R198, R200, R201 | Matched runs with failures included, Codex recovery after a commit | done | TASK-765, TASK-773 |
+| R204 — [SPRINT-204](../sprint/archive/SPRINT-204-measure-the-difference.md) | See what lean-flow costs and gains against plain Claude Code | R198, R200, R201 | Matched runs with failures included, Codex recovery after a commit | done | TASK-765, TASK-773 |
 | R202 — [SPRINT-202](roadmap/SPRINT-202-prove-delivery-improvements.md) | Assess delivery gains | R199, R204 | Matched comparisons, independent review and a keep or revert decision | planned | TASK-766 |
 | L1 — [Later](roadmap/later-observe-independent-use.md) | Test independent use | A published release, willing participants | Three completions and day-seven evidence | planned | TASK-763, TASK-764 |
 

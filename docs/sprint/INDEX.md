@@ -1,6 +1,6 @@
 ---
 owner: Maintainer
-last_updated: 2026-12-14
+last_updated: 2026-12-29
 update_trigger: A sprint is closed and archived (DOCS_Guide §11)
 status: current
 ---
@@ -215,3 +215,4 @@ One line per archived sprint (newest first); files live in [`archive/`](archive/
 - SPRINT-200 — Fix the Biggest Measured Waste — closed 2026-12-28 · `f4a4d60a` · 4 members, 14 of 14 DoD (7 reworded by owner ruling) · v2.32.0 cost baseline measured; focused review and lighter session start rejected for no saving; earlier compaction inconclusive, moved to TASK-772; US$8.24 of tests
 - SPRINT-201 — Verify execution boundaries — closed 2026-12-28 · `8724f70c` · 2 members, 6 of 6 DoD (2 reworded by owner ruling) · host read-only limits measured on Claude Code and Codex; a resume now checks new commits; Codex after a commit moved to TASK-773; US$5.07 of tests
 - SPRINT-203 — Ask Once at the Start, Once at the End — closed 2026-12-29 · `784810a8` · 1 member, 3 of 4 DoD (1 waived by owner ruling) · checklist, G1, a prepared G2 and run mode share one popup as separate questions; one closing popup for archive and refresh; the 50% popup target missed, real use counted in TASK-774; US$3.75 of tests
+- SPRINT-204 — Measure the Real Difference — closed 2026-12-29 · `7fa7b201` · 2 members, 6 of 6 DoD · first matched comparison with plain Claude Code: same working change, 2.1 and 3.2 times the cost with lean-flow on two small jobs; Codex recovered an interrupted change once; a resumed read-only session stays read-only when its flags are repeated · no release

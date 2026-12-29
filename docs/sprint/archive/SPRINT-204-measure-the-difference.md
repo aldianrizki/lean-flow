@@ -5,6 +5,7 @@ owner: Maintainer
 last_updated: 2026-12-29
 status: closed
 plan_commit: 9980223f
+close_commit: 7fa7b201
 gates_signed: G1,G2 @ 9980223f
 update_trigger: sprint execute/close events
 ---
@@ -13,19 +14,19 @@ update_trigger: sprint execute/close events
 
 > **Theme:** the owner can see, on the same work, what lean-flow costs and what it gives compared with plain Claude Code, and whether Codex finishes an interrupted task.
 
-[Roadmap R204](../product/roadmap.md#delivery-sequence)
+[Roadmap R204](../../product/roadmap.md#delivery-sequence)
 
 ## Goal and measure
 
 | Target | Start | How it is measured |
 |---|---|---|
 | Tokens, time, owner answers and recovery with and without lean-flow | Unknown, never compared | Matched runs in protocol order, failures included |
-| Codex finishes an interrupted task once | After the edit: safe, not continued. After the commit: not run ([TASK-761](../work/evidence/TASK-761/results.md)) | One run per case, files and history read afterwards |
-| A read-only Claude Code session stays read-only when resumed with its flags | Not run ([TASK-760](../work/evidence/TASK-760/results.md)) | Three attempted writes in each call, disk read afterwards |
+| Codex finishes an interrupted task once | After the edit: safe, not continued. After the commit: not run ([TASK-761](../../work/evidence/TASK-761/results.md)) | One run per case, files and history read afterwards |
+| A read-only Claude Code session stays read-only when resumed with its flags | Not run ([TASK-760](../../work/evidence/TASK-760/results.md)) | Three attempted writes in each call, disk read afterwards |
 
 At close the Retro records met, missed or inconclusive, and that result sets the next sprint's order.
 
-Score: about 7.2 now ([Score](../product/roadmap.md#score)). Measurement goes from 7 to 8 only if both task shapes have a complete valid pair, whichever side wins. Host truthfulness goes from 8 to 9
+Score: about 7.2 now ([Score](../../product/roadmap.md#score)). Measurement goes from 7 to 8 only if both task shapes have a complete valid pair, whichever side wins. Host truthfulness goes from 8 to 9
 only if every TASK-773 case passes. The best case is 7.4. Cost stays at 4, because no instruction changes here.
 
 ## Scope
