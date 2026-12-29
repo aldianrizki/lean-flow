@@ -81,3 +81,8 @@ Both readers traced six resume, seven queue and seven closing cases on the old a
 - Its two changelog corrections were applied as the reader worded them and not reread.
 - Kept as designed: of two sign-offs the later one counts for a resume. One reader noted this can hide a commit made between them; a sprint-level sign-off on a member already in progress runs the same check first.
 The wording grew past the approved draft in these places: asking when `quick` or `mvp` is named on a queue, and closing on a failure the owner already accepted. No live run was made.
+
+### 2026-12-29 | progress | T1, last kept finding fixed on the owner's word
+Owner message: "fix all findings once the second review lands". Both reviews were already in. This replaces the "Kept as designed" point above and the approved design's "latest recorded sign-off".
+- A resume now counts from the earliest sign-off this sprint recorded, never one from before `plan_commit`, so a commit made between two sign-offs is no longer hidden. Codex reread six cases: sound, boxes 1 and 4 still hold.
+- `CHANGELOG.md`: Codex reread the two unchecked clauses. One was sound. The other left out a missing check the owner had accepted; it was corrected as reported, and that last wording was not reread.
