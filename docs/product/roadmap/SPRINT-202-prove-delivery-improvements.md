@@ -11,7 +11,7 @@ update_trigger: Scope, dependencies or evidence change before promotion
 
 > The owner can compare delivery costs and evidence of correctness to decide whether to keep an optimization.
 
-[Roadmap R202](../roadmap.md#delivery-sequence) · Proposed sequence only. The owner reviews scope, file ownership and governance before promotion.
+[Roadmap R202](../roadmap.md#delivery-sequence) · Promoted on 2026-12-29; the live plan is [the sprint file](../../sprint/SPRINT-205-cheaper-small-tasks.md).
 
 ## Goal and measure
 
@@ -31,7 +31,7 @@ At close the Retro records met, missed or inconclusive, and that result sets the
 
 Proposed backlog items, with acceptance checklists in the linked task files.
 
-- [TASK-766 — Validate one measured improvement and decide release readiness](../../../docs/work/backlog/TASK-766-validate-quality-and-savings.md)
+- [TASK-766 — Validate one measured improvement and decide release readiness](../../../docs/work/todo/TASK-766-validate-quality-and-savings.md)
 
 ## Plan
 

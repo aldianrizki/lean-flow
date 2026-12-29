@@ -9,6 +9,7 @@ autonomy: HITL
 class: decision
 tier: P
 authority: J2
+sprint: SPRINT-205
 origin: decomposer
 state: ready
 depends-on: [TASK-765]
@@ -28,7 +29,7 @@ A target score cannot justify removing checks or concealing slower or failed wor
 
 ## Touches
 
-`docs/product/roadmap.md` · `docs/work/evidence/TASK-766/`
+`skills/orchestrator/SKILL.md` · `skills/orchestrator/references/` · `CHANGELOG.md` · `docs/product/roadmap.md` · `docs/work/evidence/TASK-766/`
 
 ## Assumes
 
