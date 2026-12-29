@@ -20,7 +20,7 @@ Built in SPRINT-207. Independent readers compared the old and new text; no live 
 
 ### Fixed
 - `/prime` now recognises sprints signed as a queue. It names the queue and points to `/flow`, or lists what an unsigned one is missing; it no longer suggests a single-task mode or a direct close for them. Root cause: it looked only for active sprints and knew nothing about queues.
-- `/lean-doc-generator close` run on its own now stops when the sprint has no system-verify result that still counts and no owner ruling. A sprint in a queue also needs its combined review and nothing parked. Root cause: only `/flow` and `sprint-bulk` mentioned the check, and only `/flow` said when an earlier result may be reused. That rule now sits in one place, and all of them follow it.
+- `/lean-doc-generator close` run on its own now stops when the sprint has no system-verify result that still counts and no owner ruling. A sprint in a queue also needs its combined review and nothing parked. Root cause: `/flow`, `sprint-bulk` and the queue rules asked for the check, the close procedure itself did not, and only `/flow` said when an earlier result may be reused. That rule now sits in one place, and all of them follow it.
 
 ### Changed
 - A review that finds nothing gets a second look only when the change is high-consequence: a rule or contract change, a sensitive area such as permissions, data, money or deployment, secrets, or a change large or risky enough for the full `/code-review`. An ordinary small change no longer needs one. The orchestrator now says this where it sends the reviewer; before, the rule asked for a second look every time and was skipped. Untested branches and boundary cases are now asked for in the first review of any change that touches tests.

@@ -185,13 +185,17 @@ Plan boxes (there are none to count) — and re-runs the freeze check above. A m
 `todo/`, `in_progress/` or `review/` blocks close; first finish it, move it to `cancel/` (`git mv` in the git case), or
 scope it out (a `scope-change` entry, then its `sprint:` cleared and its `## Members` line removed).
 
-**A sprint that carries `queue:`, or that another sprint's `queue:` line names,** closes only when `orchestrator/references/sprint-queue.md` § When a sprint has no
-runnable work left allows it: system verify as that section accepts it (a pass, or an accepted no-gate outcome, never a
-ruled `FAIL` or a ruled missing result), a `queue · reviewed` line in the Log for the sprint's **combined** diff that
-ends at `HEAD` or an ancestor of it and covers its last work commit, with nothing outside the sprint's records uncommitted (no git: a dated one, with no file outside the sprint's records changed since, in the session
-that logged it; `review · Tn` lines for single tasks do not show it), and nothing parked. When the queue
-itself calls close, those steps have just run and are not repeated. No ruling stands in for one of these. Any of them
-missing → write nothing, name it, point to that section and stop (unattended → park).
+**A sprint that carries `queue:`, or that another sprint's `queue:` line names,** closes only when
+`orchestrator/references/sprint-queue.md` § When a sprint has no runnable work left allows it, which means all three:
+- a system-verify result that still counts (`orchestrator/references/dispatch.md` § System verify): a pass or an accepted
+  no-gate outcome, never a ruled `FAIL` or a ruled missing result;
+- the latest `queue · reviewed` line in its Log says `clear` for the sprint's **combined** diff, ends at `HEAD` or an
+  ancestor of it and covers its last work commit, with nothing outside the sprint's records uncommitted. No git: a dated
+  line, logged in this session, with no file outside those records changed since. `review · Tn` lines do not show this;
+- nothing parked.
+
+When the queue itself calls close, those steps have just run and are not repeated. No ruling stands in for one of these.
+Any of them missing → write nothing, name it, point to that section and stop (unattended → park).
 
 **Any other sprint: system-verify comes first, whoever called close.** Apply `orchestrator/references/dispatch.md`
 § System verify, **When a recorded result still counts**. A result or a ruling that counts → go on, without asking.
